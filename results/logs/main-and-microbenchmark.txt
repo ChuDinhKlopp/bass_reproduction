@@ -1,0 +1,573 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+
+0.00s - to python to disable frozen modules.
+
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+
+0.00s - to python to disable frozen modules.
+
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+transformers: 5.20.2
+
+torch: 2.11.0+cu130
+
+Restored frozen timing inputs: experiments/frozen_timing_inputs.json
+
+Writing bass/__init__.py
+
+Writing bass/integration.py
+
+Writing bass/pad_assisted_decoding.py
+
+Writing bass/split_assisted_decoding.py
+
+Writing legacy/__init__.py
+
+Writing legacy/batch_shortest_prefix_diagnostic.py
+
+Writing experiments/__init__.py
+
+Writing experiments/dual_gpu.py
+
+Writing experiments/dual_gpu_worker.py
+
+Writing experiments/correctness_common.py
+
+Writing experiments/split_controlled_semantics.py
+
+Writing experiments/split_assistant_cache_validation.py
+
+Writing experiments/split_isolation_invariants.py
+
+Writing experiments/causal_offset_oracle.py
+
+Writing experiments/split_correctness_32.py
+
+Writing experiments/mismatch_evidence_32.py
+
+RUN PROFILE: final 18-configuration timing and performance report
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Target device: cuda:0
+
+Assistant device: cuda:0
+
+Patch usage generation skipped by the selected run profile.
+
+Enabled experiments: ['performance_tables', 'split_attention_microbenchmark', 'timing_benchmark']
+
+Continue after experiment failure: False
+
+  [disabled] correctness_bs1: Recovered 32-prompt suite: first 8 requests at batch size 1
+
+  [disabled] correctness_bs4: Recovered 32-prompt suite: next 8 requests in batches of 4
+
+  [disabled] correctness_bs8: Recovered 32-prompt suite: final 16 requests in batches of 8
+
+  [disabled] case0_diagnostic: AR/upstream/BATCH/PAD first-mismatch diagnostic at token 14
+
+  [disabled] mismatch_diagnostic: Two-pass BS4 first-mismatch diagnostic for cases 12-15
+
+  [disabled] mismatch_evidence_32: All-32 first-mismatch logits, cache, geometry, and attention evidence
+
+  [disabled] pad_stopping: Physical width versus per-request EOS/output-limit diagnostic
+
+  [disabled] acceptance_semantics: Natural correction, bonus, and cache catch-up assertions
+
+  [disabled] assistant_cache_validation: Assistant K/V value and synchronization oracle
+
+  [disabled] sequence_comparison: 32-prompt AR/BATCH/PAD/SPLIT side-by-side text comparison
+
+  [disabled] flow_diagnostic: Upstream/PAD/SPLIT tensor and attention-flow trace
+
+  [disabled] controlled_rejection_eos: Controlled rejection and three EOS-source cases
+
+  [disabled] pad_remaining_invariants: Cache reset, K/V poisoning, permutation, and mixed batch
+
+  [disabled] causal_offset_oracle: Per-request attention reference for drafting and verification offsets
+
+  [disabled] split_controlled_semantics: Direct SPLIT rejection, EOS, bonus, and cache-catch-up cases
+
+  [disabled] split_assistant_cache_validation: Assistant K/V value oracle with SPLIT active
+
+  [disabled] split_isolation_invariants: SPLIT invalid-tail poisoning and batch permutation isolation
+
+  [disabled] split_correctness_32: Complete 32-input exact-token SPLIT correctness suite
+
+  [disabled] adaptive_draft_length: BASS Algorithm 1 transitions and PAD/SPLIT changing-gamma correctness
+
+  [disabled] adaptive_fixed_regression: Fixed-gamma output regression with adaptive mode disabled
+
+  [disabled] adaptive_bs8_benchmark: Required PAD BS8 development gamma sweep and adaptive test comparison
+
+  [ENABLED ] split_attention_microbenchmark: PAD/SPLIT/reference attention timing and custom-CUDA need assessment
+
+  [disabled] padding_warning_regression: Finished-row PAD placeholder and right-padding warning regression
+
+  [ENABLED ] timing_benchmark: Assignment 18-configuration correctness-qualified timing protocol
+
+  [ENABLED ] performance_tables: Render assignment main and attention tables plus figures
+
+SKIP EXPERIMENT: acceptance_semantics
+
+SKIP EXPERIMENT: assistant_cache_validation
+
+SKIP EXPERIMENT: sequence_comparison
+
+SKIP EXPERIMENT: flow_diagnostic
+
+SKIP EXPERIMENT: controlled_rejection_eos
+
+SKIP EXPERIMENT: pad_remaining_invariants
+
+SKIP EXPERIMENT: correctness_bs1
+
+SKIP EXPERIMENT: correctness_bs4
+
+SKIP EXPERIMENT: correctness_bs8
+
+SKIP EXPERIMENT: case0_diagnostic
+
+SKIP EXPERIMENT: mismatch_diagnostic
+
+SKIP EXPERIMENT: mismatch_evidence_32
+
+SKIP EXPERIMENT: pad_stopping
+
+SKIP EXPERIMENT: causal_offset_oracle
+
+SKIP EXPERIMENT: split_controlled_semantics
+
+SKIP EXPERIMENT: split_assistant_cache_validation
+
+SKIP EXPERIMENT: split_isolation_invariants
+
+SKIP EXPERIMENT: split_correctness_32
+
+SKIP EXPERIMENT: adaptive_draft_length
+
+SKIP EXPERIMENT: adaptive_fixed_regression
+
+RUN EXPERIMENT: split_attention_microbenchmark — PAD/SPLIT/reference attention timing and custom-CUDA need assessment
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 4, "pattern": "uniform", "kv_lengths": [512, 512, 512, 512], "query_length": 1, "padding_fraction": 0.0, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 0.7255315399169922, "streamed_split_ms": 3.0309957885742187, "sequential_split_ms": 2.565205078125, "streamed_split_over_pad": 4.177620987946291, "streamed_over_sequential": 1.181580301092216, "pad_relative_l2": 1.3525170743378112e-06, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 4}
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 4, "pattern": "uniform", "kv_lengths": [512, 512, 512, 512], "query_length": 5, "padding_fraction": 0.0, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 0.6980121612548829, "streamed_split_ms": 3.0988287353515624, "sequential_split_ms": 2.6742782592773438, "streamed_split_over_pad": 4.439505365895779, "streamed_over_sequential": 1.1587532915101149, "pad_relative_l2": 0.0, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 4}
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 4, "pattern": "mixed", "kv_lengths": [128, 256, 640, 1024], "query_length": 1, "padding_fraction": 0.5, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 1.0168275451660156, "streamed_split_ms": 3.0778546142578125, "sequential_split_ms": 2.487928924560547, "streamed_split_over_pad": 3.0269189981033575, "streamed_over_sequential": 1.2371151699204859, "pad_relative_l2": 0.0, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 4}
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 4, "pattern": "mixed", "kv_lengths": [128, 256, 640, 1024], "query_length": 5, "padding_fraction": 0.5, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 1.0395238494873047, "streamed_split_ms": 3.00478515625, "sequential_split_ms": 2.6386297607421874, "streamed_split_over_pad": 2.89053989259791, "streamed_over_sequential": 1.1387672499399164, "pad_relative_l2": 9.99174517346546e-07, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 4}
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 8, "pattern": "uniform", "kv_lengths": [512, 512, 512, 512, 512, 512, 512, 512], "query_length": 1, "padding_fraction": 0.0, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 0.973565444946289, "streamed_split_ms": 5.985640869140625, "sequential_split_ms": 5.2864752197265625, "streamed_split_over_pad": 6.148164871926868, "streamed_over_sequential": 1.1322555427489975, "pad_relative_l2": 1.5175883163465187e-05, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 8}
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 8, "pattern": "uniform", "kv_lengths": [512, 512, 512, 512, 512, 512, 512, 512], "query_length": 5, "padding_fraction": 0.0, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 1.0459232330322266, "streamed_split_ms": 6.382684326171875, "sequential_split_ms": 5.3603125, "streamed_split_over_pad": 6.102440527750677, "streamed_over_sequential": 1.1907298923657668, "pad_relative_l2": 1.5616098608006723e-05, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 8}
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 8, "pattern": "mixed", "kv_lengths": [128, 256, 640, 1024, 128, 256, 640, 1024], "query_length": 1, "padding_fraction": 0.5, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 1.8758041381835937, "streamed_split_ms": 5.990684814453125, "sequential_split_ms": 5.0948095703125, "streamed_split_over_pad": 3.1936622233140572, "streamed_over_sequential": 1.175840771235278, "pad_relative_l2": 9.198037878377363e-05, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 8}
+
+SPLIT ATTENTION MICROBENCH: {"batch_size": 8, "pattern": "mixed", "kv_lengths": [128, 256, 640, 1024, 128, 256, 640, 1024], "query_length": 5, "padding_fraction": 0.5, "dtype": "torch.bfloat16", "heads": 12, "kv_heads": 2, "head_dim": 128, "pad_ms": 2.0333477783203127, "streamed_split_ms": 5.957713623046875, "sequential_split_ms": 5.168927612304688, "streamed_split_over_pad": 2.930002278296122, "streamed_over_sequential": 1.1526014813719723, "pad_relative_l2": 1.1768756849050988e-05, "split_relative_l2": 0.0, "pad_attention_launches_per_call": 1, "split_attention_launches_per_call": 8}
+
+CUSTOM CUDA NEED ASSESSMENT
+
+mixed SPLIT/PAD ratios: [3.0269189981033575, 2.89053989259791, 3.1936622233140572, 2.930002278296122]
+
+custom CUDA optimization recommended: True
+
+Interpretation: a recommendation means launch/compaction overhead still outweighs saved padded attention in every mixed-length case; it does not claim a custom kernel is implemented.
+
+SPLIT ATTENTION MICROBENCHMARK: PASS
+
+PASS EXPERIMENT: split_attention_microbenchmark
+
+SKIP EXPERIMENT: adaptive_bs8_benchmark
+
+SKIP EXPERIMENT: padding_warning_regression
+
+RUN EXPERIMENT: timing_benchmark — Assignment 18-configuration correctness-qualified timing protocol
+
+Reusing frozen timing inputs: experiments/frozen_timing_inputs.json
+
+Frozen timing inputs: experiments/frozen_timing_inputs.json
+
+Input SHA256: 7fad591da4b71650a4e9b87eb7ce5230c1443ff95911cce889d37c8df5db8fb6
+
+Similar input lengths: 512 512
+
+Mixed input lengths (first batch of four): [128, 256, 640, 1024]
+
+TIMING PROFILE: main selected pairs= [('mixed', 1), ('mixed', 4), ('mixed', 8), ('similar', 1), ('similar', 4), ('similar', 8)] test inputs= 64 timed batches/configuration= None repetitions= 3
+
+WARMUP START method=ar batch=1 workload=similar
+
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+
+
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+WARMUP COMPLETE method=ar batch=1 workload=similar
+
+TIMING method=ar batch=1 workload=similar rep=0 tok/s=24.1669 exact_pending peak=4241728000
+
+TIMING method=ar batch=1 workload=similar rep=1 tok/s=24.0914 exact_pending peak=4241728000
+
+TIMING method=ar batch=1 workload=similar rep=2 tok/s=24.0877 exact_pending peak=4241728000
+
+WARMUP START method=pad batch=1 workload=similar
+
+[transformers] Passing `generation_config` together with generation-related arguments=({'max_new_tokens', 'use_cache', 'min_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+
+
+
+[transformers] Passing `generation_config` together with generation-related arguments=({'max_new_tokens', 'use_cache', 'min_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+
+WARMUP COMPLETE method=pad batch=1 workload=similar
+
+TIMING method=pad batch=1 workload=similar rep=0 tok/s=13.0356 exact_pending peak=4251102720
+
+TIMING method=pad batch=1 workload=similar rep=1 tok/s=13.0316 exact_pending peak=4251102720
+
+TIMING method=pad batch=1 workload=similar rep=2 tok/s=12.9575 exact_pending peak=4251102720
+
+WARMUP START method=split batch=1 workload=similar
+
+WARMUP COMPLETE method=split batch=1 workload=similar
+
+TIMING method=split batch=1 workload=similar rep=0 tok/s=11.8229 exact_pending peak=4253593088
+
+TIMING method=split batch=1 workload=similar rep=1 tok/s=11.8001 exact_pending peak=4253593088
+
+TIMING method=split batch=1 workload=similar rep=2 tok/s=11.8425 exact_pending peak=4253593088
+
+WARMUP START method=ar batch=4 workload=similar
+
+WARMUP COMPLETE method=ar batch=4 workload=similar
+
+TIMING method=ar batch=4 workload=similar rep=0 tok/s=26.4726 exact_pending peak=4428188160
+
+TIMING method=ar batch=4 workload=similar rep=1 tok/s=26.5006 exact_pending peak=4428188160
+
+TIMING method=ar batch=4 workload=similar rep=2 tok/s=26.5005 exact_pending peak=4428188160
+
+WARMUP START method=pad batch=4 workload=similar
+
+WARMUP COMPLETE method=pad batch=4 workload=similar
+
+TIMING method=pad batch=4 workload=similar rep=0 tok/s=28.6114 exact_pending peak=4512614400
+
+TIMING method=pad batch=4 workload=similar rep=1 tok/s=28.6388 exact_pending peak=4512614400
+
+TIMING method=pad batch=4 workload=similar rep=2 tok/s=28.6149 exact_pending peak=4512614400
+
+WARMUP START method=split batch=4 workload=similar
+
+WARMUP COMPLETE method=split batch=4 workload=similar
+
+TIMING method=split batch=4 workload=similar rep=0 tok/s=16.5011 exact_pending peak=4452812800
+
+TIMING method=split batch=4 workload=similar rep=1 tok/s=16.4827 exact_pending peak=4452812800
+
+TIMING method=split batch=4 workload=similar rep=2 tok/s=16.4766 exact_pending peak=4452812800
+
+WARMUP START method=ar batch=8 workload=similar
+
+WARMUP COMPLETE method=ar batch=8 workload=similar
+
+TIMING method=ar batch=8 workload=similar rep=0 tok/s=40.7499 exact_pending peak=4680985088
+
+TIMING method=ar batch=8 workload=similar rep=1 tok/s=40.7538 exact_pending peak=4680985088
+
+TIMING method=ar batch=8 workload=similar rep=2 tok/s=40.6951 exact_pending peak=4680985088
+
+WARMUP START method=pad batch=8 workload=similar
+
+WARMUP COMPLETE method=pad batch=8 workload=similar
+
+TIMING method=pad batch=8 workload=similar rep=0 tok/s=38.8601 exact_pending peak=4798646784
+
+TIMING method=pad batch=8 workload=similar rep=1 tok/s=38.8194 exact_pending peak=4798646784
+
+TIMING method=pad batch=8 workload=similar rep=2 tok/s=38.7893 exact_pending peak=4798646784
+
+WARMUP START method=split batch=8 workload=similar
+
+WARMUP COMPLETE method=split batch=8 workload=similar
+
+TIMING method=split batch=8 workload=similar rep=0 tok/s=18.7529 exact_pending peak=4679143424
+
+TIMING method=split batch=8 workload=similar rep=1 tok/s=18.8117 exact_pending peak=4679143424
+
+TIMING method=split batch=8 workload=similar rep=2 tok/s=18.7001 exact_pending peak=4679143424
+
+WARMUP START method=ar batch=1 workload=mixed
+
+WARMUP COMPLETE method=ar batch=1 workload=mixed
+
+TIMING method=ar batch=1 workload=mixed rep=0 tok/s=23.5238 exact_pending peak=4363131392
+
+TIMING method=ar batch=1 workload=mixed rep=1 tok/s=23.5018 exact_pending peak=4363131392
+
+TIMING method=ar batch=1 workload=mixed rep=2 tok/s=23.5407 exact_pending peak=4363131392
+
+WARMUP START method=pad batch=1 workload=mixed
+
+WARMUP COMPLETE method=pad batch=1 workload=mixed
+
+TIMING method=pad batch=1 workload=mixed rep=0 tok/s=12.5797 exact_pending peak=4380216320
+
+TIMING method=pad batch=1 workload=mixed rep=1 tok/s=12.5809 exact_pending peak=4380216320
+
+TIMING method=pad batch=1 workload=mixed rep=2 tok/s=12.5830 exact_pending peak=4380216320
+
+WARMUP START method=split batch=1 workload=mixed
+
+WARMUP COMPLETE method=split batch=1 workload=mixed
+
+TIMING method=split batch=1 workload=mixed rep=0 tok/s=11.3954 exact_pending peak=4384351232
+
+TIMING method=split batch=1 workload=mixed rep=1 tok/s=11.4765 exact_pending peak=4384351232
+
+TIMING method=split batch=1 workload=mixed rep=2 tok/s=11.5053 exact_pending peak=4384351232
+
+WARMUP START method=ar batch=4 workload=mixed
+
+WARMUP COMPLETE method=ar batch=4 workload=mixed
+
+TIMING method=ar batch=4 workload=mixed rep=0 tok/s=18.1814 exact_pending peak=4935789056
+
+TIMING method=ar batch=4 workload=mixed rep=1 tok/s=18.1787 exact_pending peak=4935789056
+
+TIMING method=ar batch=4 workload=mixed rep=2 tok/s=18.1902 exact_pending peak=4935789056
+
+WARMUP START method=pad batch=4 workload=mixed
+
+WARMUP COMPLETE method=pad batch=4 workload=mixed
+
+TIMING method=pad batch=4 workload=mixed rep=0 tok/s=19.0726 exact_pending peak=5041837056
+
+TIMING method=pad batch=4 workload=mixed rep=1 tok/s=19.0705 exact_pending peak=5041837056
+
+TIMING method=pad batch=4 workload=mixed rep=2 tok/s=19.0768 exact_pending peak=5041837056
+
+WARMUP START method=split batch=4 workload=mixed
+
+WARMUP COMPLETE method=split batch=4 workload=mixed
+
+TIMING method=split batch=4 workload=mixed rep=0 tok/s=12.7486 exact_pending peak=4671541760
+
+TIMING method=split batch=4 workload=mixed rep=1 tok/s=12.7814 exact_pending peak=4671541760
+
+TIMING method=split batch=4 workload=mixed rep=2 tok/s=12.7837 exact_pending peak=4671541760
+
+WARMUP START method=ar batch=8 workload=mixed
+
+WARMUP COMPLETE method=ar batch=8 workload=mixed
+
+TIMING method=ar batch=8 workload=mixed rep=0 tok/s=23.6943 exact_pending peak=5697235456
+
+TIMING method=ar batch=8 workload=mixed rep=1 tok/s=23.6835 exact_pending peak=5697235456
+
+TIMING method=ar batch=8 workload=mixed rep=2 tok/s=23.6879 exact_pending peak=5697235456
+
+WARMUP START method=pad batch=8 workload=mixed
+
+WARMUP COMPLETE method=pad batch=8 workload=mixed
+
+TIMING method=pad batch=8 workload=mixed rep=0 tok/s=22.5121 exact_pending peak=5829492224
+
+TIMING method=pad batch=8 workload=mixed rep=1 tok/s=22.5025 exact_pending peak=5829492224
+
+TIMING method=pad batch=8 workload=mixed rep=2 tok/s=22.5180 exact_pending peak=5829492224
+
+WARMUP START method=split batch=8 workload=mixed
+
+WARMUP COMPLETE method=split batch=8 workload=mixed
+
+TIMING method=split batch=8 workload=mixed rep=0 tok/s=14.0943 exact_pending peak=5088903680
+
+TIMING method=split batch=8 workload=mixed rep=1 tok/s=14.1366 exact_pending peak=5088903680
+
+TIMING method=split batch=8 workload=mixed rep=2 tok/s=14.0741 exact_pending peak=5088903680
+
+Timing results: /kaggle/working/bass_main_timing_results.json
+
+TIMING SUMMARY ar BS=1 similar median=24.0914 tok/s range=[24.087744321801182, 24.166858685909038] speedup=1.0000 exact_AR=True
+
+TIMING SUMMARY pad BS=1 similar median=13.0316 tok/s range=[12.957522763492715, 13.035645542377948] speedup=0.5409 exact_AR=False
+
+TIMING SUMMARY split BS=1 similar median=11.8229 tok/s range=[11.80007715026393, 11.842512692441002] speedup=0.4908 exact_AR=False
+
+TIMING SUMMARY ar BS=4 similar median=26.5005 tok/s range=[26.472632592471317, 26.500594611247898] speedup=1.0000 exact_AR=True
+
+TIMING SUMMARY pad BS=4 similar median=28.6149 tok/s range=[28.611356681685674, 28.638836415226812] speedup=1.0798 exact_AR=False
+
+TIMING SUMMARY split BS=4 similar median=16.4827 tok/s range=[16.476642407128363, 16.501149244047426] speedup=0.6220 exact_AR=False
+
+TIMING SUMMARY ar BS=8 similar median=40.7499 tok/s range=[40.695074871559356, 40.7538293679249] speedup=1.0000 exact_AR=True
+
+TIMING SUMMARY pad BS=8 similar median=38.8194 tok/s range=[38.78931269200765, 38.86013493255402] speedup=0.9526 exact_AR=False
+
+TIMING SUMMARY split BS=8 similar median=18.7529 tok/s range=[18.700075855254465, 18.811731345334028] speedup=0.4602 exact_AR=False
+
+TIMING SUMMARY ar BS=1 mixed median=23.5238 tok/s range=[23.501782872546315, 23.540692148643373] speedup=1.0000 exact_AR=True
+
+TIMING SUMMARY pad BS=1 mixed median=12.5809 tok/s range=[12.579737434626805, 12.583038370013957] speedup=0.5348 exact_AR=False
+
+TIMING SUMMARY split BS=1 mixed median=11.4765 tok/s range=[11.395391715584998, 11.50531517668578] speedup=0.4879 exact_AR=False
+
+TIMING SUMMARY ar BS=4 mixed median=18.1814 tok/s range=[18.178663239041978, 18.19019593369956] speedup=1.0000 exact_AR=True
+
+TIMING SUMMARY pad BS=4 mixed median=19.0726 tok/s range=[19.070465354747533, 19.07684233974427] speedup=1.0490 exact_AR=False
+
+TIMING SUMMARY split BS=4 mixed median=12.7814 tok/s range=[12.748603677445708, 12.7837317960235] speedup=0.7030 exact_AR=False
+
+TIMING SUMMARY ar BS=8 mixed median=23.6879 tok/s range=[23.68351737639317, 23.694255425306448] speedup=1.0000 exact_AR=True
+
+TIMING SUMMARY pad BS=8 mixed median=22.5121 tok/s range=[22.502487300992797, 22.518044957805163] speedup=0.9504 exact_AR=False
+
+TIMING SUMMARY split BS=8 mixed median=14.0943 tok/s range=[14.074057247610105, 14.136639811421759] speedup=0.5950 exact_AR=False
+
+TIMING RESULTS ARE NOT CORRECTNESS-QUALIFIED: [('pad', 1, 'similar'), ('split', 1, 'similar'), ('pad', 4, 'similar'), ('split', 4, 'similar'), ('pad', 8, 'similar'), ('split', 8, 'similar'), ('pad', 1, 'mixed'), ('split', 1, 'mixed'), ('pad', 4, 'mixed'), ('split', 4, 'mixed'), ('pad', 8, 'mixed'), ('split', 8, 'mixed')]
+
+PASS EXPERIMENT: timing_benchmark
+
+RUN EXPERIMENT: performance_tables — Render assignment main and attention tables plus figures
+
+
+
+TABLE 1 — MAIN EXPERIMENT (18 CONFIGURATIONS)
+
+| Workload | Method | Batch | Gamma | Padding % | Rep 1 tok/s | Rep 2 tok/s | Rep 3 tok/s | Median tok/s | Range | Speedup vs AR | Mean completion s | Peak GiB | Exact AR |
+
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+| similar | AR | 1 | — | 0.00 | 24.167 | 24.091 | 24.088 | 24.091 | 24.088–24.167 | 1.000× | 4.1059 | 3.950 | reference |
+
+| similar | PAD | 1 | 4 | 0.00 | 13.036 | 13.032 | 12.958 | 13.032 | 12.958–13.036 | 0.541× | 7.5991 | 3.959 | No |
+
+| similar | SPLIT | 1 | 4 | 0.00 | 11.823 | 11.800 | 11.843 | 11.823 | 11.800–11.843 | 0.491× | 8.3759 | 3.961 | No |
+
+| similar | AR | 4 | — | 0.00 | 26.473 | 26.501 | 26.501 | 26.501 | 26.473–26.501 | 1.000× | 12.7653 | 4.124 | reference |
+
+| similar | PAD | 4 | 4 | 0.00 | 28.611 | 28.639 | 28.615 | 28.615 | 28.611–28.639 | 1.080× | 11.7692 | 4.203 | No |
+
+| similar | SPLIT | 4 | 4 | 0.00 | 16.501 | 16.483 | 16.477 | 16.483 | 16.477–16.501 | 0.622× | 19.6395 | 4.147 | No |
+
+| similar | AR | 8 | — | 0.00 | 40.750 | 40.754 | 40.695 | 40.750 | 40.695–40.754 | 1.000× | 16.5935 | 4.360 | reference |
+
+| similar | PAD | 8 | 4 | 0.00 | 38.860 | 38.819 | 38.789 | 38.819 | 38.789–38.860 | 0.953× | 17.0436 | 4.469 | No |
+
+| similar | SPLIT | 8 | 4 | 0.00 | 18.753 | 18.812 | 18.700 | 18.753 | 18.700–18.812 | 0.460× | 33.0176 | 4.358 | No |
+
+| mixed | AR | 1 | — | 0.00 | 23.524 | 23.502 | 23.541 | 23.524 | 23.502–23.541 | 1.000× | 3.7042 | 4.063 | reference |
+
+| mixed | PAD | 1 | 4 | 0.00 | 12.580 | 12.581 | 12.583 | 12.581 | 12.580–12.583 | 0.535× | 6.9000 | 4.079 | No |
+
+| mixed | SPLIT | 1 | 4 | 0.00 | 11.395 | 11.476 | 11.505 | 11.476 | 11.395–11.505 | 0.488× | 7.5640 | 4.083 | No |
+
+| mixed | AR | 4 | — | 50.00 | 18.181 | 18.179 | 18.190 | 18.181 | 18.179–18.190 | 1.000× | 15.5043 | 4.597 | reference |
+
+| mixed | PAD | 4 | 4 | 50.00 | 19.073 | 19.070 | 19.077 | 19.073 | 19.070–19.077 | 1.049× | 15.3504 | 4.696 | No |
+
+| mixed | SPLIT | 4 | 4 | 50.00 | 12.749 | 12.781 | 12.784 | 12.781 | 12.749–12.784 | 0.703× | 21.0967 | 4.351 | No |
+
+| mixed | AR | 8 | — | 50.00 | 23.694 | 23.684 | 23.688 | 23.688 | 23.684–23.694 | 1.000× | 22.8884 | 5.306 | reference |
+
+| mixed | PAD | 8 | 4 | 50.00 | 22.512 | 22.502 | 22.518 | 22.512 | 22.502–22.518 | 0.950× | 24.6198 | 5.429 | No |
+
+| mixed | SPLIT | 8 | 4 | 50.00 | 14.094 | 14.137 | 14.074 | 14.094 | 14.074–14.137 | 0.595× | 36.2895 | 4.739 | No |
+
+
+
+TABLE 2 — PAD/SPLIT ATTENTION MICROBENCHMARK
+
+| Batch | KV pattern | KV lengths | Query | Padding % | Backend | Time µs | Relative L2 | Launches | Time/PAD |
+
+|---|---|---|---|---|---|---|---|---|---|
+
+| 4 | uniform | [512, 512, 512, 512] | 1 | 0.00 | PAD | 725.53 | 1.35252e-06 | 1 | 1.000× |
+
+| 4 | uniform | [512, 512, 512, 512] | 1 | 0.00 | SPLIT | 3031.00 | 0 | 4 | 4.178× |
+
+| 4 | uniform | [512, 512, 512, 512] | 1 | 0.00 | Per-row reference | 2565.21 | 0 | 4 | 3.536× |
+
+| 4 | uniform | [512, 512, 512, 512] | 5 | 0.00 | PAD | 698.01 | 0 | 1 | 1.000× |
+
+| 4 | uniform | [512, 512, 512, 512] | 5 | 0.00 | SPLIT | 3098.83 | 0 | 4 | 4.440× |
+
+| 4 | uniform | [512, 512, 512, 512] | 5 | 0.00 | Per-row reference | 2674.28 | 0 | 4 | 3.831× |
+
+| 4 | mixed | [128, 256, 640, 1024] | 1 | 50.00 | PAD | 1016.83 | 0 | 1 | 1.000× |
+
+| 4 | mixed | [128, 256, 640, 1024] | 1 | 50.00 | SPLIT | 3077.85 | 0 | 4 | 3.027× |
+
+| 4 | mixed | [128, 256, 640, 1024] | 1 | 50.00 | Per-row reference | 2487.93 | 0 | 4 | 2.447× |
+
+| 4 | mixed | [128, 256, 640, 1024] | 5 | 50.00 | PAD | 1039.52 | 9.99175e-07 | 1 | 1.000× |
+
+| 4 | mixed | [128, 256, 640, 1024] | 5 | 50.00 | SPLIT | 3004.79 | 0 | 4 | 2.891× |
+
+| 4 | mixed | [128, 256, 640, 1024] | 5 | 50.00 | Per-row reference | 2638.63 | 0 | 4 | 2.538× |
+
+| 8 | uniform | [512, 512, 512, 512, 512, 512, 512, 512] | 1 | 0.00 | PAD | 973.57 | 1.51759e-05 | 1 | 1.000× |
+
+| 8 | uniform | [512, 512, 512, 512, 512, 512, 512, 512] | 1 | 0.00 | SPLIT | 5985.64 | 0 | 8 | 6.148× |
+
+| 8 | uniform | [512, 512, 512, 512, 512, 512, 512, 512] | 1 | 0.00 | Per-row reference | 5286.48 | 0 | 8 | 5.430× |
+
+| 8 | uniform | [512, 512, 512, 512, 512, 512, 512, 512] | 5 | 0.00 | PAD | 1045.92 | 1.56161e-05 | 1 | 1.000× |
+
+| 8 | uniform | [512, 512, 512, 512, 512, 512, 512, 512] | 5 | 0.00 | SPLIT | 6382.68 | 0 | 8 | 6.102× |
+
+| 8 | uniform | [512, 512, 512, 512, 512, 512, 512, 512] | 5 | 0.00 | Per-row reference | 5360.31 | 0 | 8 | 5.125× |
+
+| 8 | mixed | [128, 256, 640, 1024, 128, 256, 640, 1024] | 1 | 50.00 | PAD | 1875.80 | 9.19804e-05 | 1 | 1.000× |
+
+| 8 | mixed | [128, 256, 640, 1024, 128, 256, 640, 1024] | 1 | 50.00 | SPLIT | 5990.68 | 0 | 8 | 3.194× |
+
+| 8 | mixed | [128, 256, 640, 1024, 128, 256, 640, 1024] | 1 | 50.00 | Per-row reference | 5094.81 | 0 | 8 | 2.716× |
+
+| 8 | mixed | [128, 256, 640, 1024, 128, 256, 640, 1024] | 5 | 50.00 | PAD | 2033.35 | 1.17688e-05 | 1 | 1.000× |
+
+| 8 | mixed | [128, 256, 640, 1024, 128, 256, 640, 1024] | 5 | 50.00 | SPLIT | 5957.71 | 0 | 8 | 2.930× |
+
+| 8 | mixed | [128, 256, 640, 1024, 128, 256, 640, 1024] | 5 | 50.00 | Per-row reference | 5168.93 | 0 | 8 | 2.542× |
+
+
+
+Performance table JSON: /kaggle/working/bass_performance_tables.json
+
+Performance table Markdown: /kaggle/working/bass_performance_tables.md
+
+Main throughput figure: /kaggle/working/bass_main_throughput.png
+
+Attention microbenchmark figure: /kaggle/working/bass_attention_microbenchmark.png
+
+PASS EXPERIMENT: performance_tables
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+
+[NbConvertApp] Writing 980312 bytes to __notebook__.ipynb
+
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+
+[NbConvertApp] Writing 1788192 bytes to __results__.html

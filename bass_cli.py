@@ -4,19 +4,15 @@
 Examples:
 
     uv run python bass_cli.py generate --method pad --prompt "Explain KV caches."
-    uv run python bass_cli.py smoke --batch-size 4 --max-new-tokens 32
-    uv run python bass_cli.py benchmark \
-        --input inputs-similar.json --workload similar \
-        --methods ar,pad,split --batch-sizes 1,4,8 --repetitions 3 \
-        --output results-similar.json
-    uv run python bass_cli.py adaptive \
-        --dev-input inputs-similar-dev.json \
-        --test-input inputs-similar-test.json \
-        --workload similar --output adaptive-similar.json
+    uv run python bass_cli.py smoke --batch-size 4 --max-new-tokens 8
+    uv run python bass_cli.py --config configs/smoke.json
+    uv run python bass_cli.py --config configs/main.json
+    uv run python bass_cli.py --config configs/adaptive.json
 
 Input files may be a JSON list of strings, a JSON object with a ``prompts``
-list, JSON records containing ``prompt``/``text`` fields, or a text file with
-one non-empty prompt per line.
+list, JSON records containing ``prompt``/``text`` fields, a text file with one
+prompt per line, or the frozen BASS input format containing ``similar_ids`` and
+``mixed_ids``. Command-line flags after ``--config`` override config values.
 """
 
 from __future__ import annotations
@@ -24,8 +20,10 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import random
 import statistics
+import subprocess
 import sys
 import time
 from dataclasses import dataclass
@@ -58,8 +56,12 @@ except ModuleNotFoundError as error:
 
 TARGET_MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 ASSISTANT_MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
+TARGET_MODEL_REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+ASSISTANT_MODEL_REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
 DEFAULT_SEED = 1234
 DEFAULT_GAMMA = 4
+
+InputItem = str | list[int]
 
 DEFAULT_SMOKE_PROMPTS = [
     "Explain in one sentence why GPUs are useful for matrix multiplication.",
@@ -93,7 +95,12 @@ def _int_csv(value: str) -> list[int]:
     return [int(item) for item in _csv(value)]
 
 
-def _load_prompts(path: str | Path) -> list[str]:
+def _load_inputs(
+    path: str | Path,
+    *,
+    workload: str | None = None,
+    split: str = "all",
+) -> list[InputItem]:
     source = Path(path)
     text = source.read_text()
     if source.suffix.lower() in {".json", ".jsonl"}:
@@ -101,11 +108,36 @@ def _load_prompts(path: str | Path) -> list[str]:
             payload: Any = [json.loads(line) for line in text.splitlines() if line.strip()]
         else:
             payload = json.loads(text)
-        if isinstance(payload, dict):
-            payload = payload.get("prompts", payload.get("records", payload))
+        if isinstance(payload, dict) and isinstance(payload.get("records"), list):
+            records = payload["records"]
+            frozen = bool(records) and isinstance(records[0], dict) and {
+                "similar_ids",
+                "mixed_ids",
+            }.issubset(records[0])
+            if frozen:
+                if workload not in {"similar", "mixed"}:
+                    raise ValueError(
+                        f"{source}: frozen token IDs require workload=similar or workload=mixed"
+                    )
+                dev_count = int(payload.get("dev_count", 0))
+                test_count = int(payload.get("test_count", len(records) - dev_count))
+                if split == "dev":
+                    records = records[:dev_count]
+                elif split == "test":
+                    records = records[dev_count : dev_count + test_count]
+                elif split != "all":
+                    raise ValueError(f"unknown input split: {split}")
+                key = f"{workload}_ids"
+                inputs = [[int(token_id) for token_id in record[key]] for record in records]
+                if not inputs:
+                    raise ValueError(f"{source}: no {split} inputs found")
+                return inputs
+            payload = records
+        elif isinstance(payload, dict):
+            payload = payload.get("prompts", payload)
         if not isinstance(payload, list):
             raise ValueError(f"{source}: expected a JSON list or prompts/records object")
-        prompts = []
+        prompts: list[InputItem] = []
         for item in payload:
             if isinstance(item, str):
                 prompts.append(item)
@@ -118,7 +150,10 @@ def _load_prompts(path: str | Path) -> list[str]:
                 else:
                     raise ValueError(f"{source}: record has no prompt/text field: {item!r}")
                 continue
-            raise ValueError(f"{source}: unsupported prompt record: {item!r}")
+            if isinstance(item, list) and all(isinstance(value, int) for value in item):
+                prompts.append([int(value) for value in item])
+                continue
+            raise ValueError(f"{source}: unsupported input record: {item!r}")
     else:
         prompts = [line.strip() for line in text.splitlines() if line.strip()]
     if not prompts:
@@ -129,7 +164,10 @@ def _load_prompts(path: str | Path) -> list[str]:
 def _resolve_prompts(args: argparse.Namespace) -> list[str]:
     prompts: list[str] = []
     if getattr(args, "input", None):
-        prompts.extend(_load_prompts(args.input))
+        loaded = _load_inputs(args.input)
+        if not all(isinstance(item, str) for item in loaded):
+            raise ValueError("generate/smoke prompt files must contain text, not frozen token IDs")
+        prompts.extend(loaded)
     if getattr(args, "prompt", None):
         prompts.extend(args.prompt)
     if not prompts:
@@ -156,17 +194,28 @@ def _device(value: str) -> torch.device:
 def _load_stack(args: argparse.Namespace, need_assistant: bool = True) -> ModelStack:
     _require_runtime()
     device = _device(args.device)
-    tokenizer = AutoTokenizer.from_pretrained(args.target_model)
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.target_model,
+        revision=args.tokenizer_revision,
+    )
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token_id = tokenizer.eos_token_id
     tokenizer.padding_side = "left"
 
     load_kwargs = {"dtype": args.dtype, "attn_implementation": args.attention_backend}
-    target = AutoModelForCausalLM.from_pretrained(args.target_model, **load_kwargs)
+    target = AutoModelForCausalLM.from_pretrained(
+        args.target_model,
+        revision=args.target_revision,
+        **load_kwargs,
+    )
     target = target.to(device).eval()
     assistant = None
     if need_assistant:
-        assistant = AutoModelForCausalLM.from_pretrained(args.assistant_model, **load_kwargs)
+        assistant = AutoModelForCausalLM.from_pretrained(
+            args.assistant_model,
+            revision=args.assistant_revision,
+            **load_kwargs,
+        )
         assistant = assistant.to(device).eval()
         if type(target) is not type(assistant):
             raise TypeError("Target and assistant must use the same Transformers model class")
@@ -181,8 +230,23 @@ def _load_stack(args: argparse.Namespace, need_assistant: bool = True) -> ModelS
     return ModelStack(tokenizer, target, assistant, device)
 
 
-def _encode(stack: ModelStack, prompts: list[str], raw_text: bool) -> Any:
-    if raw_text:
+def _encode(stack: ModelStack, prompts: list[InputItem], raw_text: bool) -> Any:
+    if prompts and isinstance(prompts[0], list):
+        if not all(isinstance(item, list) for item in prompts):
+            raise ValueError("a batch cannot mix text prompts and frozen token IDs")
+        width = max(len(item) for item in prompts)
+        input_ids = torch.full(
+            (len(prompts), width),
+            stack.tokenizer.pad_token_id,
+            dtype=torch.long,
+        )
+        attention_mask = torch.zeros((len(prompts), width), dtype=torch.long)
+        for row, token_ids in enumerate(prompts):
+            length = len(token_ids)
+            input_ids[row, width - length :] = torch.tensor(token_ids, dtype=torch.long)
+            attention_mask[row, width - length :] = 1
+        encoded = {"input_ids": input_ids, "attention_mask": attention_mask}
+    elif raw_text:
         encoded = stack.tokenizer(prompts, padding=True, return_tensors="pt")
     else:
         conversations = [[{"role": "user", "content": prompt}] for prompt in prompts]
@@ -266,7 +330,7 @@ def _extract_generated(
 
 def _run_batch(
     stack: ModelStack,
-    prompts: list[str],
+    prompts: list[InputItem],
     *,
     method: str,
     max_new_tokens: int,
@@ -306,14 +370,14 @@ def _run_batch(
     return _extract_generated(stack, output, encoded, max_new_tokens), elapsed
 
 
-def _batches(prompts: list[str], batch_size: int) -> Iterable[list[str]]:
+def _batches(prompts: list[InputItem], batch_size: int) -> Iterable[list[InputItem]]:
     for start in range(0, len(prompts), batch_size):
         yield prompts[start : start + batch_size]
 
 
 def _measure(
     stack: ModelStack,
-    prompts: list[str],
+    prompts: list[InputItem],
     *,
     method: str,
     batch_size: int,
@@ -384,20 +448,41 @@ def _environment(stack: ModelStack, args: argparse.Namespace) -> dict[str, Any]:
         "device": str(stack.device),
         "gpu": torch.cuda.get_device_name(stack.device) if stack.device.type == "cuda" else None,
         "target_model": args.target_model,
+        "target_revision": args.target_revision,
         "assistant_model": args.assistant_model,
+        "assistant_revision": args.assistant_revision,
+        "tokenizer_revision": args.tokenizer_revision,
         "target_dtype": str(next(stack.target.parameters()).dtype),
         "assistant_dtype": (
             str(next(stack.assistant.parameters()).dtype) if stack.assistant is not None else None
         ),
         "attention_backend": args.attention_backend,
         "seed": args.seed,
+        "git_commit": _git_commit(),
     }
+
+
+def _git_commit() -> str | None:
+    injected_commit = os.environ.get("BASS_SOURCE_COMMIT")
+    if injected_commit:
+        return injected_commit
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 def _write_result(payload: dict[str, Any], output: str | None) -> None:
     rendered = json.dumps(payload, indent=2, ensure_ascii=False)
     if output:
-        Path(output).write_text(rendered + "\n")
+        destination = Path(output)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(rendered + "\n")
         print(f"Wrote {output}")
     else:
         print(rendered)
@@ -473,18 +558,21 @@ def command_smoke(args: argparse.Namespace) -> int:
 
 
 def command_benchmark(args: argparse.Namespace) -> int:
-    prompts = _load_prompts(args.input)
     methods = _csv(args.methods)
     invalid = set(methods) - {"ar", "pad", "split"}
     if invalid:
         raise ValueError(f"unknown methods: {sorted(invalid)}")
     stack = _load_stack(args, need_assistant=any(method != "ar" for method in methods))
+    workloads = ("similar", "mixed") if args.workload == "both" else (args.workload,)
     records = []
-    for batch_size in _int_csv(args.batch_sizes):
-        for method in methods:
-            print(f"RUN method={method} batch={batch_size} workload={args.workload}", flush=True)
-            records.append(
-                _measure(
+    input_counts = {}
+    for workload in workloads:
+        prompts = _load_inputs(args.input, workload=workload, split=args.split)
+        input_counts[workload] = len(prompts)
+        for batch_size in _int_csv(args.batch_sizes):
+            for method in methods:
+                print(f"RUN method={method} batch={batch_size} workload={workload}", flush=True)
+                result = _measure(
                     stack,
                     prompts,
                     method=method,
@@ -496,22 +584,23 @@ def command_benchmark(args: argparse.Namespace) -> int:
                     repetitions=args.repetitions,
                     seed=args.seed,
                 )
-            )
+                result["workload"] = workload
+                records.append(result)
     ar_by_batch = {
-        record["batch_size"]: record["median_output_tokens_per_second"]
+        (record["workload"], record["batch_size"]): record["median_output_tokens_per_second"]
         for record in records
         if record["method"] == "ar"
     }
     for record in records:
-        baseline = ar_by_batch.get(record["batch_size"])
+        baseline = ar_by_batch.get((record["workload"], record["batch_size"]))
         record["speedup_over_same_batch_ar"] = (
             record["median_output_tokens_per_second"] / baseline if baseline else None
         )
     _write_result(
         {
             "environment": _environment(stack, args),
-            "workload": args.workload,
-            "input_count": len(prompts),
+            "workloads": list(workloads),
+            "input_counts": input_counts,
             "max_new_tokens": args.max_new_tokens,
             "records": records,
         },
@@ -521,56 +610,64 @@ def command_benchmark(args: argparse.Namespace) -> int:
 
 
 def command_adaptive(args: argparse.Namespace) -> int:
-    development = _load_prompts(args.dev_input)
-    test = _load_prompts(args.test_input)
     stack = _load_stack(args, need_assistant=True)
-    sweep = []
-    for gamma in range(1, 9):
-        print(f"DEV gamma={gamma} workload={args.workload}", flush=True)
-        sweep.append(
-            _measure(
+    workloads = ("similar", "mixed") if args.workload == "both" else (args.workload,)
+    workload_results = []
+    for workload in workloads:
+        development = _load_inputs(args.dev_input, workload=workload, split="dev")
+        test = _load_inputs(args.test_input, workload=workload, split="test")
+        sweep = []
+        for gamma in range(1, 9):
+            print(f"DEV gamma={gamma} workload={workload}", flush=True)
+            sweep.append(
+                _measure(
+                    stack,
+                    development,
+                    method="pad",
+                    batch_size=8,
+                    max_new_tokens=args.max_new_tokens,
+                    gamma=gamma,
+                    adaptive=False,
+                    raw_text=args.raw_text,
+                    repetitions=args.development_repetitions,
+                    seed=args.seed,
+                )
+            )
+        selected = max(sweep, key=lambda row: row["median_output_tokens_per_second"])["gamma"]
+        comparisons = []
+        for label, gamma, adaptive in (
+            ("selected_fixed", int(selected), False),
+            ("adaptive_algorithm_1", 4, True),
+        ):
+            print(f"TEST policy={label} workload={workload}", flush=True)
+            result = _measure(
                 stack,
-                development,
+                test,
                 method="pad",
                 batch_size=8,
                 max_new_tokens=args.max_new_tokens,
                 gamma=gamma,
-                adaptive=False,
+                adaptive=adaptive,
                 raw_text=args.raw_text,
-                repetitions=args.development_repetitions,
+                repetitions=args.repetitions,
                 seed=args.seed,
             )
+            result["policy"] = label
+            comparisons.append(result)
+        workload_results.append(
+            {
+                "workload": workload,
+                "development_input_count": len(development),
+                "test_input_count": len(test),
+                "development_sweep": sweep,
+                "selected_fixed_gamma": selected,
+                "test_comparison": comparisons,
+            }
         )
-    selected = max(sweep, key=lambda row: row["median_output_tokens_per_second"])["gamma"]
-    comparisons = []
-    for label, gamma, adaptive in (
-        ("selected_fixed", int(selected), False),
-        ("adaptive_algorithm_1", 4, True),
-    ):
-        print(f"TEST policy={label} workload={args.workload}", flush=True)
-        result = _measure(
-            stack,
-            test,
-            method="pad",
-            batch_size=8,
-            max_new_tokens=args.max_new_tokens,
-            gamma=gamma,
-            adaptive=adaptive,
-            raw_text=args.raw_text,
-            repetitions=args.repetitions,
-            seed=args.seed,
-        )
-        result["policy"] = label
-        comparisons.append(result)
     _write_result(
         {
             "environment": _environment(stack, args),
-            "workload": args.workload,
-            "development_input_count": len(development),
-            "test_input_count": len(test),
-            "development_sweep": sweep,
-            "selected_fixed_gamma": selected,
-            "test_comparison": comparisons,
+            "workloads": workload_results,
         },
         args.output,
     )
@@ -579,7 +676,10 @@ def command_adaptive(args: argparse.Namespace) -> int:
 
 def _common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--target-model", default=TARGET_MODEL_ID)
+    parser.add_argument("--target-revision", default=TARGET_MODEL_REVISION)
     parser.add_argument("--assistant-model", default=ASSISTANT_MODEL_ID)
+    parser.add_argument("--assistant-revision", default=ASSISTANT_MODEL_REVISION)
+    parser.add_argument("--tokenizer-revision", default=TARGET_MODEL_REVISION)
     parser.add_argument("--device", default="auto", help="auto, cpu, cuda, or cuda:N")
     parser.add_argument("--dtype", default="auto", help="Transformers dtype argument")
     parser.add_argument("--attention-backend", default="sdpa")
@@ -613,7 +713,8 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark = subparsers.add_parser("benchmark", help="fixed-gamma end-to-end benchmark")
     _common(benchmark)
     benchmark.add_argument("--input", required=True)
-    benchmark.add_argument("--workload", choices=("similar", "mixed"), required=True)
+    benchmark.add_argument("--workload", choices=("similar", "mixed", "both"), required=True)
+    benchmark.add_argument("--split", choices=("dev", "test", "all"), default="test")
     benchmark.add_argument("--methods", default="ar,pad,split")
     benchmark.add_argument("--batch-sizes", default="1,4,8")
     benchmark.add_argument("--gamma", type=int, default=DEFAULT_GAMMA)
@@ -624,15 +725,45 @@ def build_parser() -> argparse.ArgumentParser:
     _common(adaptive)
     adaptive.add_argument("--dev-input", required=True)
     adaptive.add_argument("--test-input", required=True)
-    adaptive.add_argument("--workload", choices=("similar", "mixed"), required=True)
+    adaptive.add_argument("--workload", choices=("similar", "mixed", "both"), required=True)
     adaptive.add_argument("--development-repetitions", type=int, default=1)
     adaptive.add_argument("--repetitions", type=int, default=3)
     adaptive.set_defaults(handler=command_adaptive)
     return parser
 
 
+def _expand_config_argv(argv: list[str]) -> list[str]:
+    if "--config" not in argv:
+        return argv
+    index = argv.index("--config")
+    try:
+        path = argv[index + 1]
+    except IndexError as error:
+        raise ValueError("--config requires a JSON file") from error
+    payload = json.loads(Path(path).read_text())
+    if not isinstance(payload, dict) or not isinstance(payload.get("command"), str):
+        raise ValueError("config must be a JSON object with a command field")
+    command = payload.pop("command")
+    remaining = argv[:index] + argv[index + 2 :]
+    if remaining and remaining[0] in {"generate", "smoke", "benchmark", "adaptive"}:
+        if remaining[0] != command:
+            raise ValueError("config command conflicts with the command-line subcommand")
+        remaining = remaining[1:]
+    config_args = [command]
+    for key, value in payload.items():
+        flag = "--" + key.replace("_", "-")
+        if isinstance(value, bool):
+            if value:
+                config_args.append(flag)
+        elif isinstance(value, list):
+            config_args.extend((flag, ",".join(str(item) for item in value)))
+        elif value is not None:
+            config_args.extend((flag, str(value)))
+    return config_args + remaining
+
+
 def main() -> int:
-    args = build_parser().parse_args()
+    args = build_parser().parse_args(_expand_config_argv(sys.argv[1:]))
     return int(args.handler(args))
 
 

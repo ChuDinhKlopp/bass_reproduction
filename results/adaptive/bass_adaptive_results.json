@@ -1,0 +1,2434 @@
+{
+  "protocol": {
+    "method": "PAD",
+    "batch_size": 8,
+    "workloads": [
+      "similar",
+      "mixed"
+    ],
+    "development_fixed_gammas": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "development_repetitions": 1,
+    "test_repetitions": 3,
+    "max_new_tokens": 128,
+    "timing_boundary": "fresh caches immediately before prefill through synchronized batch completion",
+    "trace_timing": "separate and excluded"
+  },
+  "environment": {
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "target": "Qwen/Qwen2.5-1.5B-Instruct",
+    "assistant": "Qwen/Qwen2.5-0.5B-Instruct",
+    "target_dtype": "torch.bfloat16",
+    "assistant_dtype": "torch.bfloat16",
+    "seed": 1234,
+    "input_sha256": "7fad591da4b71650a4e9b87eb7ce5230c1443ff95911cce889d37c8df5db8fb6"
+  },
+  "development_sweep": [
+    {
+      "workload": "similar",
+      "gamma": 1,
+      "elapsed_seconds": 40.553357421875,
+      "output_tokens": 1678,
+      "output_tokens_per_second": 41.37758515389567
+    },
+    {
+      "workload": "similar",
+      "gamma": 2,
+      "elapsed_seconds": 43.192490234375,
+      "output_tokens": 1665,
+      "output_tokens_per_second": 38.54836780572795
+    },
+    {
+      "workload": "similar",
+      "gamma": 3,
+      "elapsed_seconds": 42.095359375,
+      "output_tokens": 1592,
+      "output_tokens_per_second": 37.818895565611264
+    },
+    {
+      "workload": "similar",
+      "gamma": 4,
+      "elapsed_seconds": 43.89273046875,
+      "output_tokens": 1666,
+      "output_tokens_per_second": 37.95617137981722
+    },
+    {
+      "workload": "similar",
+      "gamma": 5,
+      "elapsed_seconds": 46.900943359375006,
+      "output_tokens": 1663,
+      "output_tokens_per_second": 35.457708968823624
+    },
+    {
+      "workload": "similar",
+      "gamma": 6,
+      "elapsed_seconds": 47.345865234375,
+      "output_tokens": 1655,
+      "output_tokens_per_second": 34.95553395861068
+    },
+    {
+      "workload": "similar",
+      "gamma": 7,
+      "elapsed_seconds": 52.398537109375,
+      "output_tokens": 1635,
+      "output_tokens_per_second": 31.20316119870206
+    },
+    {
+      "workload": "similar",
+      "gamma": 8,
+      "elapsed_seconds": 59.323476562500005,
+      "output_tokens": 1637,
+      "output_tokens_per_second": 27.59447178176325
+    },
+    {
+      "workload": "mixed",
+      "gamma": 1,
+      "elapsed_seconds": 66.7021640625,
+      "output_tokens": 1420,
+      "output_tokens_per_second": 21.288664617679547
+    },
+    {
+      "workload": "mixed",
+      "gamma": 2,
+      "elapsed_seconds": 63.051646484375,
+      "output_tokens": 1384,
+      "output_tokens_per_second": 21.950259464564066
+    },
+    {
+      "workload": "mixed",
+      "gamma": 3,
+      "elapsed_seconds": 63.467755859375,
+      "output_tokens": 1368,
+      "output_tokens_per_second": 21.55425194221561
+    },
+    {
+      "workload": "mixed",
+      "gamma": 4,
+      "elapsed_seconds": 67.749,
+      "output_tokens": 1421,
+      "output_tokens_per_second": 20.974479328108167
+    },
+    {
+      "workload": "mixed",
+      "gamma": 5,
+      "elapsed_seconds": 69.2319765625,
+      "output_tokens": 1431,
+      "output_tokens_per_second": 20.66963953727578
+    },
+    {
+      "workload": "mixed",
+      "gamma": 6,
+      "elapsed_seconds": 74.82223046875,
+      "output_tokens": 1397,
+      "output_tokens_per_second": 18.670921613108902
+    },
+    {
+      "workload": "mixed",
+      "gamma": 7,
+      "elapsed_seconds": 71.0079609375,
+      "output_tokens": 1358,
+      "output_tokens_per_second": 19.124616198953923
+    },
+    {
+      "workload": "mixed",
+      "gamma": 8,
+      "elapsed_seconds": 83.37908203125,
+      "output_tokens": 1381,
+      "output_tokens_per_second": 16.562907222730146
+    }
+  ],
+  "selected_fixed_gamma": {
+    "similar": 1,
+    "mixed": 2
+  },
+  "test_comparison": [
+    {
+      "workload": "similar",
+      "policy": "selected_fixed",
+      "gamma": 1,
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 169.24567773437502,
+          "output_tokens": 6296,
+          "output_tokens_per_second": 37.20035917183861
+        },
+        {
+          "repetition": 1,
+          "elapsed_seconds": 169.11592968749997,
+          "output_tokens": 6296,
+          "output_tokens_per_second": 37.22889979456124
+        },
+        {
+          "repetition": 2,
+          "elapsed_seconds": 169.019107421875,
+          "output_tokens": 6296,
+          "output_tokens_per_second": 37.25022629710771
+        }
+      ],
+      "median_output_tokens_per_second": 37.22889979456124,
+      "range_output_tokens_per_second": [
+        37.20035917183861,
+        37.25022629710771
+      ],
+      "deterministic": true,
+      "output_lengths": [
+        87,
+        85,
+        99,
+        116,
+        128,
+        125,
+        85,
+        52,
+        116,
+        114,
+        97,
+        118,
+        116,
+        100,
+        75,
+        74,
+        95,
+        128,
+        122,
+        58,
+        64,
+        125,
+        99,
+        105,
+        87,
+        111,
+        80,
+        95,
+        128,
+        128,
+        66,
+        99,
+        128,
+        112,
+        77,
+        128,
+        103,
+        119,
+        104,
+        51,
+        128,
+        94,
+        128,
+        90,
+        96,
+        128,
+        88,
+        64,
+        122,
+        66,
+        77,
+        64,
+        128,
+        128,
+        128,
+        116,
+        89,
+        98,
+        90,
+        48,
+        62,
+        101,
+        77,
+        87
+      ],
+      "output_sha256": "24725eea42132c465df0b16eb0ed555d8eb831fac1c0de83ca50c12534ff77be"
+    },
+    {
+      "workload": "similar",
+      "policy": "adaptive",
+      "gamma": "BASS Algorithm 1 (initial 4)",
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 220.082705078125,
+          "output_tokens": 6219,
+          "output_tokens_per_second": 28.25755889265528
+        },
+        {
+          "repetition": 1,
+          "elapsed_seconds": 220.1765546875,
+          "output_tokens": 6219,
+          "output_tokens_per_second": 28.24551419122133
+        },
+        {
+          "repetition": 2,
+          "elapsed_seconds": 220.195701171875,
+          "output_tokens": 6219,
+          "output_tokens_per_second": 28.24305818370961
+        }
+      ],
+      "median_output_tokens_per_second": 28.24551419122133,
+      "range_output_tokens_per_second": [
+        28.24305818370961,
+        28.25755889265528
+      ],
+      "deterministic": true,
+      "output_lengths": [
+        87,
+        85,
+        126,
+        112,
+        128,
+        126,
+        85,
+        52,
+        116,
+        103,
+        97,
+        118,
+        116,
+        100,
+        70,
+        74,
+        85,
+        107,
+        122,
+        58,
+        73,
+        128,
+        99,
+        105,
+        87,
+        111,
+        64,
+        128,
+        128,
+        128,
+        61,
+        128,
+        128,
+        119,
+        77,
+        128,
+        96,
+        61,
+        104,
+        48,
+        84,
+        81,
+        128,
+        87,
+        96,
+        119,
+        100,
+        73,
+        128,
+        99,
+        82,
+        63,
+        128,
+        128,
+        128,
+        116,
+        89,
+        98,
+        79,
+        48,
+        62,
+        101,
+        47,
+        87
+      ],
+      "output_sha256": "7c0b10b24b64381f8b2e299ba4ec1f27d6614a3e1e5a98333e8566da44dc7427",
+      "exact_selected_fixed_output": false,
+      "speedup_over_selected_fixed": 0.758698601008556
+    },
+    {
+      "workload": "mixed",
+      "policy": "selected_fixed",
+      "gamma": 2,
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 257.01011328124997,
+          "output_tokens": 5549,
+          "output_tokens_per_second": 21.590590071168318
+        },
+        {
+          "repetition": 1,
+          "elapsed_seconds": 257.398923828125,
+          "output_tokens": 5549,
+          "output_tokens_per_second": 21.55797669031933
+        },
+        {
+          "repetition": 2,
+          "elapsed_seconds": 257.38272460937503,
+          "output_tokens": 5549,
+          "output_tokens_per_second": 21.5593335116862
+        }
+      ],
+      "median_output_tokens_per_second": 21.5593335116862,
+      "range_output_tokens_per_second": [
+        21.55797669031933,
+        21.590590071168318
+      ],
+      "deterministic": true,
+      "output_lengths": [
+        61,
+        103,
+        92,
+        106,
+        46,
+        65,
+        121,
+        80,
+        23,
+        86,
+        128,
+        128,
+        23,
+        65,
+        63,
+        63,
+        52,
+        113,
+        92,
+        113,
+        89,
+        74,
+        99,
+        128,
+        70,
+        84,
+        97,
+        128,
+        64,
+        79,
+        128,
+        123,
+        59,
+        80,
+        117,
+        128,
+        90,
+        106,
+        128,
+        77,
+        31,
+        72,
+        128,
+        128,
+        45,
+        51,
+        77,
+        90,
+        31,
+        64,
+        114,
+        128,
+        53,
+        115,
+        128,
+        87,
+        37,
+        128,
+        96,
+        95,
+        23,
+        87,
+        93,
+        77
+      ],
+      "output_sha256": "4f9dcd76e36e0482738e42e811b6d14863e5c12495cf7e4ae358dd21b07af2c0"
+    },
+    {
+      "workload": "mixed",
+      "policy": "adaptive",
+      "gamma": "BASS Algorithm 1 (initial 4)",
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 306.94170703125,
+          "output_tokens": 5565,
+          "output_tokens_per_second": 18.130478434569408
+        },
+        {
+          "repetition": 1,
+          "elapsed_seconds": 306.85079296874994,
+          "output_tokens": 5565,
+          "output_tokens_per_second": 18.135850151010516
+        },
+        {
+          "repetition": 2,
+          "elapsed_seconds": 307.15544140625,
+          "output_tokens": 5565,
+          "output_tokens_per_second": 18.1178623257389
+        }
+      ],
+      "median_output_tokens_per_second": 18.130478434569408,
+      "range_output_tokens_per_second": [
+        18.1178623257389,
+        18.135850151010516
+      ],
+      "deterministic": true,
+      "output_lengths": [
+        62,
+        90,
+        92,
+        107,
+        47,
+        65,
+        128,
+        80,
+        23,
+        79,
+        105,
+        128,
+        23,
+        65,
+        63,
+        63,
+        70,
+        113,
+        88,
+        114,
+        89,
+        74,
+        99,
+        128,
+        70,
+        86,
+        96,
+        128,
+        64,
+        79,
+        128,
+        119,
+        59,
+        103,
+        123,
+        128,
+        90,
+        119,
+        116,
+        77,
+        31,
+        66,
+        118,
+        128,
+        45,
+        56,
+        85,
+        104,
+        31,
+        64,
+        114,
+        128,
+        53,
+        115,
+        128,
+        85,
+        37,
+        128,
+        96,
+        95,
+        23,
+        87,
+        81,
+        87
+      ],
+      "output_sha256": "cebbab3f6ac3b9191d55688b9c05bfeaa5284a2161388ba9ffee26c66c1b7066",
+      "exact_selected_fixed_output": false,
+      "speedup_over_selected_fixed": 0.8409572784215158
+    }
+  ],
+  "gamma_traces": {
+    "similar": [
+      {
+        "round": 0,
+        "gamma_before": 4,
+        "accepted_draft_counts": [
+          4,
+          2,
+          1,
+          1,
+          4,
+          4,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          5,
+          3,
+          2,
+          2,
+          5,
+          5,
+          1,
+          1
+        ],
+        "maximum_accepted_drafts": 4,
+        "branch": "increase",
+        "gamma_after": 6,
+        "state_after": 0
+      },
+      {
+        "round": 1,
+        "gamma_before": 6,
+        "accepted_draft_counts": [
+          6,
+          0,
+          0,
+          1,
+          4,
+          2,
+          6,
+          3
+        ],
+        "actual_tokens_advanced": [
+          7,
+          1,
+          1,
+          2,
+          5,
+          3,
+          7,
+          4
+        ],
+        "maximum_accepted_drafts": 6,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 2,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          3,
+          1,
+          8,
+          1,
+          1,
+          8,
+          2,
+          1
+        ],
+        "actual_tokens_advanced": [
+          4,
+          2,
+          9,
+          2,
+          2,
+          9,
+          3,
+          2
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 3,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          3,
+          0,
+          5,
+          0,
+          3,
+          3,
+          8,
+          1
+        ],
+        "actual_tokens_advanced": [
+          4,
+          1,
+          6,
+          1,
+          4,
+          4,
+          9,
+          2
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 4,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          2,
+          7,
+          0,
+          6,
+          3,
+          8,
+          0,
+          3
+        ],
+        "actual_tokens_advanced": [
+          3,
+          8,
+          1,
+          7,
+          4,
+          9,
+          1,
+          4
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 5,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          1,
+          0,
+          0,
+          3,
+          0,
+          8,
+          8,
+          8
+        ],
+        "actual_tokens_advanced": [
+          2,
+          1,
+          1,
+          4,
+          1,
+          9,
+          9,
+          9
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 6,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          3,
+          8,
+          0,
+          8,
+          4,
+          0,
+          5
+        ],
+        "actual_tokens_advanced": [
+          1,
+          4,
+          9,
+          1,
+          9,
+          5,
+          1,
+          6
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 7,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          1,
+          2,
+          8,
+          2,
+          1,
+          2,
+          1,
+          8
+        ],
+        "actual_tokens_advanced": [
+          2,
+          3,
+          9,
+          3,
+          2,
+          3,
+          2,
+          9
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 8,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          7,
+          3,
+          1,
+          6,
+          3,
+          3,
+          0,
+          4
+        ],
+        "actual_tokens_advanced": [
+          8,
+          4,
+          2,
+          7,
+          4,
+          4,
+          1,
+          5
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 9,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          1,
+          4,
+          7,
+          0,
+          1,
+          7,
+          2,
+          5
+        ],
+        "actual_tokens_advanced": [
+          2,
+          5,
+          8,
+          1,
+          2,
+          8,
+          3,
+          6
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 10,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          4,
+          3,
+          1,
+          0,
+          5,
+          2,
+          0
+        ],
+        "actual_tokens_advanced": [
+          1,
+          5,
+          4,
+          2,
+          1,
+          6,
+          3,
+          1
+        ],
+        "maximum_accepted_drafts": 5,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 11,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          0,
+          3,
+          0,
+          4,
+          0,
+          3,
+          0,
+          2
+        ],
+        "actual_tokens_advanced": [
+          1,
+          4,
+          1,
+          5,
+          1,
+          4,
+          1,
+          3
+        ],
+        "maximum_accepted_drafts": 4,
+        "branch": "decrease",
+        "gamma_after": 5,
+        "state_after": 1
+      },
+      {
+        "round": 12,
+        "gamma_before": 5,
+        "accepted_draft_counts": [
+          5,
+          0,
+          5,
+          5,
+          0,
+          2,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          6,
+          1,
+          6,
+          6,
+          1,
+          3,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 5,
+        "branch": "increase",
+        "gamma_after": 7,
+        "state_after": 0
+      },
+      {
+        "round": 13,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        "actual_tokens_advanced": [
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          8,
+          0
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 14,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          7,
+          1,
+          0,
+          8,
+          2,
+          1,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          8,
+          2,
+          1,
+          9,
+          3,
+          2,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 15,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          8,
+          3,
+          4,
+          1,
+          0,
+          8,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          9,
+          4,
+          5,
+          2,
+          1,
+          9,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 16,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          2,
+          0,
+          0,
+          1,
+          3,
+          8,
+          8,
+          0
+        ],
+        "actual_tokens_advanced": [
+          3,
+          1,
+          1,
+          2,
+          4,
+          9,
+          9,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 17,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          1,
+          2,
+          0,
+          1,
+          4,
+          0,
+          3,
+          0
+        ],
+        "actual_tokens_advanced": [
+          2,
+          3,
+          1,
+          2,
+          5,
+          1,
+          4,
+          0
+        ],
+        "maximum_accepted_drafts": 4,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 18,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          1,
+          2,
+          7,
+          5,
+          0,
+          0,
+          1,
+          0
+        ],
+        "actual_tokens_advanced": [
+          2,
+          3,
+          8,
+          6,
+          1,
+          1,
+          2,
+          0
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 19,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          8,
+          1,
+          2,
+          8,
+          6,
+          0,
+          1,
+          0
+        ],
+        "actual_tokens_advanced": [
+          9,
+          2,
+          3,
+          9,
+          7,
+          1,
+          2,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 20,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          1,
+          2,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          2,
+          3,
+          5,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 4,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 21,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          1,
+          1,
+          7,
+          1,
+          4,
+          7,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          2,
+          2,
+          8,
+          2,
+          5,
+          8,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 22,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          4,
+          8,
+          3,
+          8,
+          0,
+          8,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          5,
+          9,
+          4,
+          9,
+          1,
+          9,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 23,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          2,
+          1,
+          8,
+          2,
+          3,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          3,
+          2,
+          9,
+          3,
+          4,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 24,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          1,
+          4,
+          8,
+          7,
+          5,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          2,
+          5,
+          9,
+          8,
+          6,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 25,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          3,
+          0,
+          2,
+          1,
+          8,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          4,
+          1,
+          3,
+          2,
+          9,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 26,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          1,
+          1,
+          5,
+          5,
+          0,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 4,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 27,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          0,
+          0,
+          7,
+          5,
+          2,
+          0,
+          1,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          1,
+          8,
+          5,
+          3,
+          0,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 28,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          0,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          1,
+          2,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 29,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          5,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 4,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 30,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          5,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 5,
+        "branch": "decrease",
+        "gamma_after": 5,
+        "state_after": 1
+      },
+      {
+        "round": 31,
+        "gamma_before": 5,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 2,
+        "branch": "decrease",
+        "gamma_after": 3,
+        "state_after": 1
+      },
+      {
+        "round": 32,
+        "gamma_before": 3,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 0,
+        "branch": "decrease",
+        "gamma_after": 1,
+        "state_after": 1
+      },
+      {
+        "round": 33,
+        "gamma_before": 1,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 0,
+        "branch": "decrease",
+        "gamma_after": 1,
+        "state_after": 1
+      },
+      {
+        "round": 34,
+        "gamma_before": 1,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 1,
+        "branch": "increase",
+        "gamma_after": 3,
+        "state_after": 0
+      },
+      {
+        "round": 35,
+        "gamma_before": 3,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 2,
+        "branch": "decrease",
+        "gamma_after": 2,
+        "state_after": 1
+      },
+      {
+        "round": 36,
+        "gamma_before": 2,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 2,
+        "branch": "increase",
+        "gamma_after": 4,
+        "state_after": 0
+      },
+      {
+        "round": 37,
+        "gamma_before": 4,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 2,
+        "branch": "decrease",
+        "gamma_after": 3,
+        "state_after": 1
+      },
+      {
+        "round": 38,
+        "gamma_before": 3,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 1,
+        "branch": "decrease",
+        "gamma_after": 1,
+        "state_after": 1
+      }
+    ],
+    "mixed": [
+      {
+        "round": 0,
+        "gamma_before": 4,
+        "accepted_draft_counts": [
+          1,
+          2,
+          1,
+          3,
+          0,
+          1,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          2,
+          3,
+          2,
+          4,
+          1,
+          2,
+          1,
+          1
+        ],
+        "maximum_accepted_drafts": 3,
+        "branch": "decrease",
+        "gamma_after": 3,
+        "state_after": 1
+      },
+      {
+        "round": 1,
+        "gamma_before": 3,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          3
+        ],
+        "actual_tokens_advanced": [
+          1,
+          1,
+          1,
+          1,
+          4,
+          4,
+          1,
+          4
+        ],
+        "maximum_accepted_drafts": 3,
+        "branch": "increase",
+        "gamma_after": 5,
+        "state_after": 0
+      },
+      {
+        "round": 2,
+        "gamma_before": 5,
+        "accepted_draft_counts": [
+          1,
+          2,
+          5,
+          2,
+          4,
+          1,
+          2,
+          3
+        ],
+        "actual_tokens_advanced": [
+          2,
+          3,
+          6,
+          3,
+          5,
+          2,
+          3,
+          4
+        ],
+        "maximum_accepted_drafts": 5,
+        "branch": "increase",
+        "gamma_after": 7,
+        "state_after": 0
+      },
+      {
+        "round": 3,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          7,
+          4,
+          7,
+          7,
+          5,
+          7,
+          0,
+          3
+        ],
+        "actual_tokens_advanced": [
+          8,
+          5,
+          8,
+          8,
+          6,
+          8,
+          1,
+          4
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 4,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          8,
+          2,
+          0,
+          1,
+          3,
+          4,
+          8,
+          4
+        ],
+        "actual_tokens_advanced": [
+          9,
+          3,
+          1,
+          2,
+          4,
+          5,
+          9,
+          5
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 5,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          1,
+          0,
+          0,
+          8,
+          5,
+          8,
+          5,
+          8
+        ],
+        "actual_tokens_advanced": [
+          2,
+          1,
+          1,
+          9,
+          6,
+          9,
+          6,
+          9
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 6,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          3,
+          2,
+          0,
+          7,
+          4,
+          0,
+          8,
+          8
+        ],
+        "actual_tokens_advanced": [
+          4,
+          3,
+          1,
+          8,
+          5,
+          1,
+          9,
+          9
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 7,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          6,
+          0,
+          8,
+          0,
+          0,
+          0,
+          4,
+          5
+        ],
+        "actual_tokens_advanced": [
+          7,
+          1,
+          9,
+          1,
+          1,
+          1,
+          5,
+          6
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 8,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          4,
+          8,
+          0,
+          3,
+          6,
+          1,
+          5
+        ],
+        "actual_tokens_advanced": [
+          1,
+          5,
+          9,
+          1,
+          4,
+          7,
+          2,
+          6
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 9,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          2,
+          8,
+          1,
+          0,
+          6,
+          8,
+          0,
+          4
+        ],
+        "actual_tokens_advanced": [
+          3,
+          9,
+          2,
+          1,
+          7,
+          9,
+          1,
+          5
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 10,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          4,
+          0,
+          8,
+          2,
+          0,
+          3,
+          8,
+          8
+        ],
+        "actual_tokens_advanced": [
+          5,
+          1,
+          9,
+          3,
+          1,
+          4,
+          9,
+          9
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 11,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          8,
+          5,
+          2,
+          4,
+          3,
+          3,
+          8,
+          8
+        ],
+        "actual_tokens_advanced": [
+          9,
+          6,
+          3,
+          5,
+          3,
+          4,
+          9,
+          9
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 12,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          8,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "actual_tokens_advanced": [
+          9,
+          3,
+          1,
+          2,
+          0,
+          1,
+          1,
+          3
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 13,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          8,
+          3,
+          1,
+          0,
+          0,
+          8,
+          6
+        ],
+        "actual_tokens_advanced": [
+          0,
+          9,
+          4,
+          2,
+          0,
+          1,
+          9,
+          6
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 14,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          0,
+          2,
+          4,
+          0,
+          7,
+          8,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          1,
+          3,
+          5,
+          0,
+          7,
+          9,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 15,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          1,
+          1,
+          9,
+          0,
+          0,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 16,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          2,
+          3,
+          4,
+          0,
+          0,
+          8,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          3,
+          4,
+          5,
+          0,
+          0,
+          9,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 17,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          2,
+          1,
+          5,
+          0,
+          0,
+          6,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          3,
+          2,
+          6,
+          0,
+          0,
+          7,
+          0
+        ],
+        "maximum_accepted_drafts": 6,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 18,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          0,
+          4,
+          7,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          5,
+          8,
+          4,
+          0,
+          0,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 19,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          1,
+          9,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 20,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          4,
+          2,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        "maximum_accepted_drafts": 8,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 21,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          3,
+          6,
+          4,
+          0,
+          0,
+          3,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          4,
+          6,
+          5,
+          0,
+          0,
+          4,
+          0
+        ],
+        "maximum_accepted_drafts": 6,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 22,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "maximum_accepted_drafts": 2,
+        "branch": "decrease",
+        "gamma_after": 5,
+        "state_after": 1
+      },
+      {
+        "round": 23,
+        "gamma_before": 5,
+        "accepted_draft_counts": [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          6,
+          0,
+          1,
+          0,
+          0,
+          6,
+          0
+        ],
+        "maximum_accepted_drafts": 5,
+        "branch": "increase",
+        "gamma_after": 7,
+        "state_after": 0
+      },
+      {
+        "round": 24,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          8,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 25,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          1,
+          0
+        ],
+        "maximum_accepted_drafts": 5,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      },
+      {
+        "round": 26,
+        "gamma_before": 7,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          7,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          7,
+          0
+        ],
+        "maximum_accepted_drafts": 7,
+        "branch": "increase",
+        "gamma_after": 8,
+        "state_after": 0
+      },
+      {
+        "round": 27,
+        "gamma_before": 8,
+        "accepted_draft_counts": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_tokens_advanced": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_accepted_drafts": 4,
+        "branch": "decrease",
+        "gamma_after": 7,
+        "state_after": 1
+      }
+    ]
+  }
+}

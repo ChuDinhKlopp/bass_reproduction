@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Full Kaggle downloads and profiler traces stay outside the submission tree.
+kaggle-output/
+
+# Supplied references and private working handoff (not submission artifacts)
+BASS_Reproduction_Assignment.pdf
+bass (qian et al., 2024).pdf
+BASS_BATCH_PAD_agent_handoff.md
+*.pt.trace.json
+*.trace.json.gz
+
+# Local model/dataset caches and generated scratch output.
+.cache/
+results/generated/

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bass-reproduction"
+version = "0.1.0"
+description = "Hugging Face based reproduction of BASS PAD and SPLIT decoding"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "datasets>=4.0,<5",
+  "matplotlib>=3.10,<4",
+  "numpy>=2.0,<3",
+  "torch==2.11.0",
+  "transformers==5.20.2",
+]
+
+[project.optional-dependencies]
+notebook = [
+  "ipykernel>=7,<8",
+  "jupyter>=1.1,<2",
+  "nbconvert>=7.16,<8",
+]
+kaggle = ["kaggle>=1.7,<2"]
+
+[project.scripts]
+bass = "bass_cli:main"
+bass-plot = "plot_results:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bass"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"bass_cli.py" = "bass_cli.py"
+"plot_results.py" = "plot_results.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

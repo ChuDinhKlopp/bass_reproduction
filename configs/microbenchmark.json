@@ -1,0 +1,15 @@
+{
+  "runner": "notebook",
+  "selector": "split_attention_microbenchmark",
+  "device": "one fixed CUDA GPU",
+  "dtype": "bfloat16",
+  "batch_sizes": [4, 8],
+  "query_lengths": [1, 5],
+  "uniform_kv_lengths_bs4": [512, 512, 512, 512],
+  "mixed_kv_lengths_bs4": [128, 256, 640, 1024],
+  "repeat_pattern_for_bs8": true,
+  "warmup_iterations": 10,
+  "timed_iterations": 50,
+  "methods": ["pad", "split", "per-row reference"],
+  "metrics": ["elapsed time", "relative L2 error", "padding fraction", "launch count"]
+}

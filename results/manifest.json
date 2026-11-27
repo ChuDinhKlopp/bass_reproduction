@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "core_implementation_commit": "7805631082eeb45aa9125634cbca7daa388e0ab6",
+  "note": "The measurements predate Git initialization. Raw artifacts are unchanged and are associated with the first commit containing the measured PAD/SPLIT source.",
+  "environment": {
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "precision": "bfloat16",
+    "attention_backend": "sdpa",
+    "seed": 1234,
+    "target_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "target_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "assistant_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "assistant_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "input_sha256": "7fad591da4b71650a4e9b87eb7ce5230c1443ff95911cce889d37c8df5db8fb6",
+    "frozen_input_file_sha256": "c883760ee76399fd3269706c952837e2e933827b941f20a27758296ab16f7ff3"
+  },
+  "artifacts": [
+    {
+      "path": "main/bass_main_timing_results.json",
+      "run": "20261126-102115",
+      "sha256": "a68504378fc1f1a36615df0e944f6f7e178f5cc98f66f7082c722f3f5ea37275"
+    },
+    {
+      "path": "main/bass_performance_tables.json",
+      "run": "20261126-102115",
+      "sha256": "f5ee8842859050ae8961bd9e1aff662fb88b675975842d41be43ffc78a512f73"
+    },
+    {
+      "path": "correctness/bass_mismatch_evidence_32.json",
+      "run": "20261125-204555",
+      "sha256": "ea3688f0a1a2e6f1379180f82fe70906a42065b853d0d07ed366a75543e63c50"
+    },
+    {
+      "path": "adaptive/bass_adaptive_results.json",
+      "run": "20261125-161737",
+      "sha256": "2d82d29e49c0019f7ede396ffc1f7eab15d76ed99fa3adfb3b3cc32afe8ebdb6"
+    },
+    {
+      "path": "bottleneck/bass_trace_timing_results.json",
+      "run": "20261126-215010",
+      "sha256": "51b1b785933b28c356057005a56a140ec097a360eb6973f3b94d12e0780df42c"
+    }
+  ]
+}

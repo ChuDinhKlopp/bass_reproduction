@@ -1,0 +1,16 @@
+{
+  "command": "benchmark",
+  "device": "cuda",
+  "dtype": "auto",
+  "attention_backend": "sdpa",
+  "input": "experiments/frozen_timing_inputs.json",
+  "split": "test",
+  "workload": "both",
+  "methods": ["ar", "pad", "split"],
+  "batch_sizes": [1, 4, 8],
+  "gamma": 4,
+  "max_new_tokens": 128,
+  "repetitions": 3,
+  "seed": 1234,
+  "output": "results/generated/main.json"
+}

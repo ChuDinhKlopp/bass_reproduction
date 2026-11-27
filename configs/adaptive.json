@@ -1,0 +1,14 @@
+{
+  "command": "adaptive",
+  "device": "cuda",
+  "dtype": "auto",
+  "attention_backend": "sdpa",
+  "dev_input": "experiments/frozen_timing_inputs.json",
+  "test_input": "experiments/frozen_timing_inputs.json",
+  "workload": "both",
+  "max_new_tokens": 128,
+  "development_repetitions": 1,
+  "repetitions": 3,
+  "seed": 1234,
+  "output": "results/generated/adaptive.json"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cchutun/bass-pad-batch-correctness",
+  "title": "BASS PAD BATCH correctness",
+  "code_file": "hf_transformers_pad_batch_1_4_8_twice_all_diffs.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

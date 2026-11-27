@@ -1,0 +1,9 @@
+{
+  "target_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "target_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "assistant_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "assistant_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "tokenizer_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "resolved_on": "2026-11-28"
+}

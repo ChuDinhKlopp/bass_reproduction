@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" modified="2026-11-28T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="update-generation-state" name="Update generation state">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="frame" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#4B4B4B;fillColor=none;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="760" height="970" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="&lt;b&gt;UPDATE GENERATION STATE — BATCH SIZE 4&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d80073;fontColor=#ffffff;strokeColor=#A50040;fontFamily=Google Sans;fontSize=15;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="760" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inputs" value="&lt;b&gt;Inputs from commit + target-cache packing&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot;&gt;input_ids              [4,11]&lt;br&gt;packed_attention_mask  [4,11]&lt;br&gt;outputs.past_key_values[4,Hkv,10,D]&lt;br&gt;max_accepted = 5&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Google Sans;align=left;spacingLeft=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="90" width="660" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arrow1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4B4B4B;">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="190" as="sourcePoint"/><mxPoint x="420" y="220" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="hfbox" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="90" y="220" width="660" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="hfpill" value="&lt;b&gt;HF PRESERVED&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007FFF;strokeColor=none;fontColor=#FFFFFF;fontFamily=Google Sans;align=center;" vertex="1" parent="1">
+          <mxGeometry x="105" y="235" width="110" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="hftitle" value="&lt;b&gt;_update_model_kwargs_for_generation(..., num_new_tokens=5)&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot;&gt;model_kwargs[&amp;quot;past_key_values&amp;quot;] = outputs.past_key_values&lt;/font&gt;&lt;br&gt;Temporarily extends every old attention row by five ones." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Google Sans;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="225" y="234" width="505" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="hfmasks" value="&lt;font face=&quot;Courier New&quot;&gt;temporary HF attention_mask [4,11]&lt;br&gt;R0  1 1 1 1 1 1 | 1 1 1 1 1&lt;br&gt;R1  0 1 1 1 1 1 | 1 1 1 1 1&lt;br&gt;R2  0 0 1 1 1 1 | 1 1 1 1 1&lt;br&gt;R3  0 0 0 1 1 1 | 1 1 1 1 1&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="215" y="302" width="415" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arrow2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4B4B4B;">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="386" as="sourcePoint"/><mxPoint x="420" y="416" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="maskbox" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="90" y="416" width="660" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="maskpill" value="&lt;b&gt;PAD&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#60a917;strokeColor=none;fontColor=#FFFFFF;fontFamily=Google Sans;align=center;" vertex="1" parent="1">
+          <mxGeometry x="105" y="431" width="70" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="masktitle" value="&lt;b&gt;Replace uniform extension with packed per-request validity&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot;&gt;model_kwargs[&amp;quot;attention_mask&amp;quot;] = packed_attention_mask&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="190" y="430" width="530" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="packedmasks" value="&lt;font face=&quot;Courier New&quot;&gt;actual packed attention_mask [4,11]&lt;br&gt;R0  1 1 1 1 1 1 1 1 1 1 1&lt;br&gt;R1  0 0 1 1 1 1 1 1 1 1 1&lt;br&gt;R2  0 0 0 0 0 1 1 1 1 1 1&lt;br&gt;R3  0 0 0 0 0 0 0 1 1 1 1&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="215" y="490" width="415" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arrow3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4B4B4B;">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="592" as="sourcePoint"/><mxPoint x="420" y="622" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="posbox" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="90" y="622" width="660" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="pospill" value="&lt;b&gt;PAD&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#60a917;strokeColor=none;fontColor=#FFFFFF;fontFamily=Google Sans;align=center;" vertex="1" parent="1">
+          <mxGeometry x="105" y="637" width="70" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="postitle" value="&lt;b&gt;Recompute logical RoPE positions from each row’s valid tokens&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot;&gt;position_ids = (mask.cumsum(-1) − 1).masked_fill(~mask, 0)&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="190" y="636" width="530" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="positions" value="&lt;font face=&quot;Courier New&quot;&gt;logical position_ids [4,11]&lt;br&gt;R0  0 1 2 3 4 5 6 7 8 9 10&lt;br&gt;R1  0 0 0 1 2 3 4 5 6 7 8&lt;br&gt;R2  0 0 0 0 0 0 1 2 3 4 5&lt;br&gt;R3  0 0 0 0 0 0 0 0 1 2 3&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Google Sans;" vertex="1" parent="1">
+          <mxGeometry x="215" y="696" width="445" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arrow4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4B4B4B;">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="798" as="sourcePoint"/><mxPoint x="420" y="828" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="output" value="&lt;b&gt;State carried into the next speculative round&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot;&gt;input_ids                 [4,11]  (already packed)&lt;br&gt;model_kwargs.attention_mask[4,11]  (per-row valid history)&lt;br&gt;model_kwargs.position_ids  [4,11]  (logical RoPE positions)&lt;br&gt;model_kwargs.past_key_values[4,Hkv,10,D] (target cache)&lt;/font&gt;&lt;br&gt;&lt;i&gt;The newest committed correction/bonus token is the uncached 11th token.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Google Sans;align=left;spacingLeft=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="828" width="660" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="code" value="Code: bass/pad_assisted_decoding.py:830–842 · _pad_position_ids():64–67" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Google Sans;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="120" y="964" width="600" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
