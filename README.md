@@ -48,6 +48,9 @@ Transformers generate()
 See `PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md` for the upstream-to-PAD/SPLIT
 block-by-block comparison.
 
+The required concise paper overview and implementation design are in
+`PAPER_SUMMARY_AND_DESIGN_NOTE.md`.
+
 ## Command interface
 
 Show all commands:
