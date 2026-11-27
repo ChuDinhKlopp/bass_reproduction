@@ -142,6 +142,15 @@ interface. Use `configs/smoke.json`, `configs/main.json`, and
 `configs/microbenchmark.json` for the attention-only experiment. The notebook
 remains the full diagnostic harness.
 
+### Committed CLI GPU smoke — 2026-11-28
+
+The packaged CLI was run in a fresh subprocess on a Tesla T4 using source
+commit `60c1006840b3c69f0ae130f67dcc4d7e92f26601`, Transformers `5.20.2`,
+PyTorch `2.11.0+cu130`, BF16 and SDPA. At batch size 4, AR, PAD and SPLIT
+produced identical token IDs for all four rows over eight generated tokens.
+Evidence: `results/smoke/bass_cli_smoke.json` and
+`results/logs/cli-smoke.txt`.
+
 ### Latest right-padding warning regression — 2026-11-25
 
 The focused PAD/SPLIT regression passed for both finished and unfinished

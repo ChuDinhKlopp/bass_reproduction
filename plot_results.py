@@ -20,6 +20,18 @@ def _matplotlib():
     return plt
 
 
+def _throughput(row: dict) -> float:
+    """Read throughput from either notebook or standalone-CLI result schemas."""
+    for key in ("median_output_tokens_per_second", "output_tokens_per_second"):
+        if key in row:
+            return float(row[key])
+    runs = row.get("runs") or row.get("repetitions")
+    if runs:
+        values = sorted(float(run["output_tokens_per_second"]) for run in runs)
+        return values[len(values) // 2]
+    raise KeyError("result row has no output-token throughput field")
+
+
 def plot_main(source: Path, destination: Path) -> None:
     plt = _matplotlib()
     payload = json.loads(source.read_text())
@@ -41,7 +53,7 @@ def plot_main(source: Path, destination: Path) -> None:
                 continue
             axis.plot(
                 [int(row["batch_size"]) for row in rows],
-                [float(row["median_output_tokens_per_second"]) for row in rows],
+                [_throughput(row) for row in rows],
                 marker="o",
                 label=METHOD_LABELS[method],
                 color=METHOD_COLORS[method],
@@ -85,7 +97,7 @@ def plot_adaptive(source: Path, destination: Path) -> None:
         rows = sorted(workload["development_sweep"], key=lambda row: int(row["gamma"]))
         axes[0].plot(
             [int(row["gamma"]) for row in rows],
-            [float(row["median_output_tokens_per_second"]) for row in rows],
+            [_throughput(row) for row in rows],
             marker="o",
             label=workload["workload"].title(),
         )
@@ -102,8 +114,8 @@ def plot_adaptive(source: Path, destination: Path) -> None:
         by_policy = {row["policy"]: row for row in workload["test_comparison"]}
         fixed_row = by_policy.get("selected_fixed")
         adaptive_row = by_policy.get("adaptive", by_policy.get("adaptive_algorithm_1"))
-        fixed.append(float(fixed_row["median_output_tokens_per_second"]))
-        adaptive.append(float(adaptive_row["median_output_tokens_per_second"]))
+        fixed.append(_throughput(fixed_row))
+        adaptive.append(_throughput(adaptive_row))
     positions = list(range(len(labels)))
     axes[1].bar([position - 0.18 for position in positions], fixed, 0.36, label="Selected fixed γ")
     axes[1].bar([position + 0.18 for position in positions], adaptive, 0.36, label="Algorithm 1")

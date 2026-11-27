@@ -1,0 +1,23 @@
+{
+  "environment": {
+    "transformers": "5.20.2",
+    "torch": "2.11.0+cu130",
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "target_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "target_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "assistant_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "assistant_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "target_dtype": "torch.bfloat16",
+    "assistant_dtype": "torch.bfloat16",
+    "attention_backend": "sdpa",
+    "seed": 1234,
+    "git_commit": "60c1006840b3c69f0ae130f67dcc4d7e92f26601"
+  },
+  "batch_size": 4,
+  "max_new_tokens": 8,
+  "gamma": 4,
+  "failures": [],
+  "passed": true
+}

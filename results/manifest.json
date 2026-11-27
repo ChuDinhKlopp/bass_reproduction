@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
   "core_implementation_commit": "7805631082eeb45aa9125634cbca7daa388e0ab6",
-  "note": "The measurements predate Git initialization. Raw artifacts are unchanged and are associated with the first commit containing the measured PAD/SPLIT source.",
+  "packaged_source_commit": "60c1006840b3c69f0ae130f67dcc4d7e92f26601",
+  "note": "The main measurements predate Git initialization. Their raw artifacts are unchanged and are associated with the first commit containing the measured PAD/SPLIT source. The CLI smoke artifact records its packaged source commit directly.",
   "environment": {
     "gpu": "Tesla T4",
     "torch": "2.11.0+cu130",
@@ -41,6 +42,18 @@
       "path": "bottleneck/bass_trace_timing_results.json",
       "run": "20261126-215010",
       "sha256": "51b1b785933b28c356057005a56a140ec097a360eb6973f3b94d12e0780df42c"
+    },
+    {
+      "path": "smoke/bass_cli_smoke.json",
+      "run": "20261128-061957",
+      "source_commit": "60c1006840b3c69f0ae130f67dcc4d7e92f26601",
+      "sha256": "f3bd13ce09687d02ef1f9370a69c5ab05951fb673f785d23995448530da25db6"
+    },
+    {
+      "path": "logs/cli-smoke.txt",
+      "run": "20261128-061957",
+      "source_commit": "60c1006840b3c69f0ae130f67dcc4d7e92f26601",
+      "sha256": "7f17857e3b1d13962784060b993ddd9017067fff092d09fa345965547e89b7bc"
     }
   ]
 }

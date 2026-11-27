@@ -66,6 +66,11 @@ The smoke command compares exact generated token IDs and exits non-zero on any
 AR/PAD/SPLIT difference. BF16 near-tie differences must be investigated, not
 silently accepted.
 
+The documented smoke command was rerun on a Tesla T4 against packaged source
+commit `60c1006840b3c69f0ae130f67dcc4d7e92f26601`. AR, PAD, and SPLIT matched for
+all four rows over eight generated tokens; see
+`results/smoke/bass_cli_smoke.json`.
+
 Full 18-configuration main experiment using the frozen test inputs:
 
 ```bash
@@ -156,8 +161,12 @@ not part of the production PAD/SPLIT patch. No copied Transformers
 
 - Core implementation commit used to identify the curated runs:
   `7805631082eeb45aa9125634cbca7daa388e0ab6`.
+- Packaged source commit used by the GPU CLI smoke:
+  `60c1006840b3c69f0ae130f67dcc4d7e92f26601`.
 - New CLI runs record the current Git commit, model/tokenizer revisions,
   software versions, dtype, GPU, backend, and seed in their output JSON.
+- Kaggle launches inject `BASS_SOURCE_COMMIT` because Kaggle kernel uploads do
+  not include the local `.git` directory.
 - The curated runs predate repository initialization; their immutable raw JSON
   is associated with the core implementation commit through
   `results/manifest.json` rather than being rewritten after measurement.
