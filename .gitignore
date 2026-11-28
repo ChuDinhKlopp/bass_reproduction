@@ -8,6 +8,11 @@ dist/
 .ruff_cache/
 .ipynb_checkpoints/
 
+# Local presentation sources and slide-editing scratch files. The exported
+# presentation PDF is the repository deliverable.
+*.drawio
+.codex-slides-lv-lab/
+
 # Full Kaggle downloads and profiler traces stay outside the submission tree.
 kaggle-output/
 

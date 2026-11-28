@@ -51,6 +51,22 @@ block-by-block comparison.
 The required concise paper overview and implementation design are in
 `PAPER_SUMMARY_AND_DESIGN_NOTE.md`.
 
+## Reports and presentation
+
+- [Five-page technical report](TECHNICAL_REPORT.pdf)
+- [Technical report Markdown source](TECHNICAL_REPORT.md)
+- [Presentation deck](<presentation/LV-LAB_ BASS REPRODUCTION.pdf>)
+
+The repository contains the exported presentation PDF, but intentionally
+excludes local Draw.io source files and slide-editing scratch artifacts.
+
+Rebuild the technical report with:
+
+```bash
+uv sync --extra report
+uv run python build_technical_report.py
+```
+
 ## Command interface
 
 Show all commands:

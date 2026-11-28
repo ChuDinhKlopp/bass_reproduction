@@ -23,6 +23,7 @@ notebook = [
   "nbconvert>=7.16,<8",
 ]
 kaggle = ["kaggle>=1.7,<2"]
+report = ["reportlab>=5.1,<6"]
 
 [project.scripts]
 bass = "bass_cli:main"
