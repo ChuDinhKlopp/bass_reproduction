@@ -76,7 +76,7 @@ The 32-prompt diagnostic found 47 first mismatches against target-only AR: 25 PA
 | Mixed | 8 | 23.688 | 22.512 (0.950×) | 14.094 (0.595×) |
 
 <figure>
-<img src="results/figures/bass_main_throughput.png" alt="Main throughput results" />
+<img src="../results/figures/bass_main_throughput.png" alt="Main throughput results" />
 <figcaption>Figure 5. Median committed output throughput; error bars show the range across three repetitions.</figcaption>
 </figure>
 
@@ -85,14 +85,14 @@ PAD provides a small gain at batch size four but does not surpass AR at batch si
 SPLIT additionally pays for Python indexing, one attention launch per row, CUDA stream submission/join and output concatenation. The attention microbenchmark makes this cost explicit. At batch eight, Q=1, PAD takes 974 μs on uniform K/V and 1876 μs on mixed K/V, whereas SPLIT takes 5986 and 5991 μs. Q=5 shows the same pattern. SPLIT exactly matches the per-row attention oracle; PAD's maximum microbenchmark relative L2 difference is about 9.2×10⁻⁵, but PAD is far faster because it executes one fused batched SDPA call.
 
 <figure>
-<img src="results/figures/bass_attention_microbenchmark.png" alt="PAD and SPLIT attention microbenchmark" />
+<img src="../results/figures/bass_attention_microbenchmark.png" alt="PAD and SPLIT attention microbenchmark" />
 <figcaption>Figure 6. Attention latency and numerical error for batch sizes four/eight, query lengths one/five and uniform/mixed K/V lengths.</figcaption>
 </figure>
 
 The adaptive development sweep selects fixed γ=1 for similar inputs and γ=2 for mixed inputs. On the held-out test, the selected fixed policies reach 37.23 and 21.56 tokens/s; Algorithm 1 reaches 28.25 and 18.13 tokens/s, or 0.759× and 0.841× the fixed policies. The adaptive mechanism is implemented and validated, but its parameters are not optimal for this model pair and T4 execution regime.
 
 <figure>
-<img src="results/figures/adaptive_results.png" alt="Adaptive draft results" />
+<img src="../results/figures/adaptive_results.png" alt="Adaptive draft results" />
 <figcaption>Figure 7. Fixed-γ development sweep, held-out fixed-versus-adaptive comparison and representative γ traces.</figcaption>
 </figure>
 

@@ -21,7 +21,7 @@ from reportlab.platypus import (
 
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "TECHNICAL_REPORT.pdf"
+OUTPUT = ROOT / "docs" / "TECHNICAL_REPORT.pdf"
 MAGENTA = colors.HexColor("#DB006D")
 BLUE = colors.HexColor("#4C78A8")
 ORANGE = colors.HexColor("#F58518")
@@ -140,7 +140,7 @@ story += [
     Spacer(1, 4),
     p("<b>Preserved upstream path.</b> <font name='Courier'>GenerationMixin.generate()</font> validates the request, prepares model inputs and cache state, selects assisted decoding, and creates an <font name='Courier'>AssistedCandidateGenerator</font>. Every speculative round retains the same sequence: assistant candidates → target input preparation → target verification → consecutive-match acceptance → commit correction/bonus token → crop rejected cache entries → update state and stop. The upstream scalar match and cache lengths cannot express ragged batches, so the reproduction vectorizes only the state and operations required for per-request advancement."),
 ]
-story += figure("report_assets/pad_execution_flow.png", 176 * mm, 72 * mm,
+story += figure("docs/report_assets/pad_execution_flow.png", 176 * mm, 72 * mm,
                 "Figure 1. PAD preserves the assisted-decoding loop. Gray: unchanged HF; blue: HF operations generalized per request; green: PAD additions.")
 story.append(PageBreak())
 
@@ -152,7 +152,7 @@ story += [
     p("<b>Target and assistant caches.</b> Target verification temporarily caches every candidate position, including rejected drafts. <font name='Courier'>_pad_pack_dynamic_cache()</font> applies each row's committed-validity mask to every layer's K/V tensors and packs the survivors. The assistant cache is synchronized separately: rejected draft entries and the uncached accepted tail are handled so the next assistant call replays the required accepted tail plus correction/bonus token. A fresh-prefill fallback is available when synchronization cannot be guaranteed."),
     p("<b>Generation state and stopping.</b> PAD replaces HF's temporary uniform mask with the packed mask, updates model kwargs, increments each generated count by its valid committed count, and clears <font name='Courier'>unfinished_sequences[i]</font> only when request <i>i</i> commits EOS or reaches 128 generated tokens. Physical tensor width is never used as a logical stopping count."),
 ]
-story += figure("report_assets/pad_commit_pack.png", 172 * mm, 112 * mm,
+story += figure("docs/report_assets/pad_commit_pack.png", 172 * mm, 112 * mm,
                 "Figure 2. Four rows commit different token counts. Stable packing moves invalid slots left without changing any request's token order.")
 story.append(PageBreak())
 
@@ -161,12 +161,12 @@ story += [
     p("3. BASS-SPLIT and adaptive drafting", "Section"),
     p("<b>SPLIT changes attention, not decoding.</b> <font name='Courier'>_split_assisted_decoding()</font> registers a Qwen attention implementation and delegates the entire generation loop to PAD. Per-request acceptance, token packing, cache rollback, assistant synchronization, masks, positions and stopping are shared. Q, K and V projections remain batched. For each row, SPLIT selects mask-visible K/V columns, expands grouped-query heads and launches SDPA on a row-specific CUDA stream. After joining streams, outputs are concatenated back into <font name='Courier'>[B,Hq,Q,D]</font>; output projection and feed-forward layers remain batched."),
 ]
-story += figure("report_assets/split_attention_data_transformation.png", 174 * mm, 86 * mm,
+story += figure("docs/report_assets/split_attention_data_transformation.png", 174 * mm, 86 * mm,
                 "Figure 3. SPLIT compacts row K/V, launches one SDPA per request, restores a rectangular output, and resumes the ordinary batched transformer forward.")
 story += [
     p("<b>Adaptive draft length.</b> The policy update is placed after acceptance and before the next candidate call. A new batch starts at γ=4 and state <i>s</i>=0. Only accepted draft tokens contribute to the update; correction and bonus tokens do not. Full acceptance by at least one active request increases γ by two up to eight and resets <i>s</i>. Otherwise the bounded decrease rule lowers γ without going below the best observed acceptance or one. The update changes only the next candidate budget; current tokens, caches, masks and positions are unchanged."),
 ]
-story += figure("report_assets/adaptive_draft_algorithm.png", 112 * mm, 66 * mm,
+story += figure("docs/report_assets/adaptive_draft_algorithm.png", 112 * mm, 66 * mm,
                 "Figure 4. Batch-level adaptive draft length derived from per-request accepted-draft counts.")
 story.append(PageBreak())
 

@@ -45,17 +45,19 @@ Transformers generate()
 - QKV projection, output projection, and FFN remain batched in both paths.
 - The target and assistant retain separate `DynamicCache` instances.
 
-See `PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md` for the upstream-to-PAD/SPLIT
+See `docs/PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md` for the upstream-to-PAD/SPLIT
 block-by-block comparison.
 
 The required concise paper overview and implementation design are in
-`PAPER_SUMMARY_AND_DESIGN_NOTE.md`.
+`docs/PAPER_SUMMARY_AND_DESIGN_NOTE.md`.
 
 ## Reports and presentation
 
-- [Five-page technical report](TECHNICAL_REPORT.pdf)
-- [Technical report Markdown source](TECHNICAL_REPORT.md)
-- [Presentation deck](<presentation/LV-LAB_ BASS REPRODUCTION.pdf>)
+- [Five-page technical report](docs/TECHNICAL_REPORT.pdf)
+- [Technical report Markdown source](docs/TECHNICAL_REPORT.md)
+- [Presentation deck](<docs/presentation/LV-LAB_ BASS REPRODUCTION.pdf>)
+- [Experiment catalog and evidence checklist](docs/EXPERIMENTS.md)
+- [Curated result documentation](docs/results/README.md)
 
 The repository contains the exported presentation PDF, but intentionally
 excludes local Draw.io source files and slide-editing scratch artifacts.

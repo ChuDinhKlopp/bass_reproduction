@@ -79,7 +79,7 @@ BASS_FAIL_ON_EXPERIMENT_ERROR=1  # make the final notebook cell raise on failure
 
 ### Latest dual-GPU result — 2026-11-22
 
-Evidence: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L51).
+Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L51).
 
 - Dual-GPU orchestration worked: PAD ran in the parent on GPU 0 and the
   isolated SPLIT worker ran on physical GPU 1 (`CUDA_VISIBLE_DEVICES=1`, Tesla
@@ -157,15 +157,15 @@ The focused PAD/SPLIT regression passed for both finished and unfinished
 shorter rows. PAD and SPLIT each completed two post-EOS rounds with zero
 captured warnings, and the complete execution log contained zero occurrences
 of Transformers' decoder-only right-padding warning. Evidence:
-[20261125-213044.txt](kaggle-output/20261125-213044.txt#L175).
+[20261125-213044.txt](../kaggle-output/20261125-213044.txt#L175).
 
 ### Superseded warning-contaminated run — 2026-11-25
 
 The complete 18-configuration protocol, attention microbenchmark, tables and
-figures finished successfully. Artifacts: [Table 1 and Table 2](kaggle-output/20261125-215225-artifacts/bass_performance_tables.md),
-[main timing JSON](kaggle-output/20261125-215225-artifacts/bass_main_timing_results.json),
-[throughput figure](kaggle-output/20261125-215225-artifacts/bass_main_throughput.png),
-and [attention figure](kaggle-output/20261125-215225-artifacts/bass_attention_microbenchmark.png).
+figures finished successfully. Artifacts: [Table 1 and Table 2](../kaggle-output/20261125-215225-artifacts/bass_performance_tables.md),
+[main timing JSON](../kaggle-output/20261125-215225-artifacts/bass_main_timing_results.json),
+[throughput figure](../kaggle-output/20261125-215225-artifacts/bass_main_throughput.png),
+and [attention figure](../kaggle-output/20261125-215225-artifacts/bass_attention_microbenchmark.png).
 
 These main end-to-end timings are preliminary, not final report values. The run
 emitted 12,062 Transformers right-padding warnings, all in BS4/BS8 PAD/SPLIT
@@ -204,9 +204,9 @@ committed under `results/main/`, `results/figures/`, and
 
 ### Latest all-32 first-mismatch evidence — 2026-11-25
 
-Evidence: [summary table](kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.md),
-[complete JSON](kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.json),
-and [run log](kaggle-output/20261125-204555.txt#L1799).
+Evidence: [summary table](../kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.md),
+[complete JSON](../kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.json),
+and [run log](../kaggle-output/20261125-204555.txt#L1799).
 
 - The collector analyzed 47 first mismatches: 25 PAD and 22 SPLIT.
 - Every mismatch had an identical committed AR prefix and valid input-token,
@@ -244,20 +244,20 @@ either prepared but not yet run, or still require implementation/investigation.
 - [x] Controlled accepted-draft EOS. — Selector: `controlled_rejection_eos`
 - [x] Controlled correction-token EOS. — Selector: `controlled_rejection_eos`
 - [x] Controlled bonus-token EOS. — Selector: `controlled_rejection_eos`
-  - Latest evidence for the preceding four controlled cases: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L219).
+  - Latest evidence for the preceding four controlled cases: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L219).
 - [x] Full-acceptance cache catch-up into a subsequent round. — Selector: `acceptance_semantics`
 - [x] Separate target and assistant caches. — Selectors: `assistant_cache_validation`, `flow_diagnostic`
 - [x] Assistant-cache value and synchronization validation. — Selector: `assistant_cache_validation`
   - Six rounds and 3,188,736 valid K/V scalar values checked; invalid slots remained zero.
-  - Evidence: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L175).
+  - Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L175).
 - [x] Per-request EOS and generated-token-limit stopping. — Selectors: `pad_stopping`, `correctness_bs1`, `correctness_bs4`, `correctness_bs8`
-  - Valid generated counts were `[128, 121, 128, 128]`; no row stopped before EOS or 128. Evidence: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L1570).
+  - Valid generated counts were `[128, 121, 128, 128]`; no row stopped before EOS or 128. Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L1570).
 - [x] Batched QKV projections, output projections, and FFN. — Selector: `flow_diagnostic`
 - [x] Logical position IDs and packed attention masks have expected geometry. — Selectors: `flow_diagnostic`, `pad_remaining_invariants`
 - [x] Explicit causal-offset oracle for drafting and verification. — Selector: `causal_offset_oracle`
-  - Nineteen cached drafting/verification events passed against the explicit per-request reference. The previously failing physical `Q=2` event correctly used logical query lengths `[2, 1, 1, 2]`. Evidence: [20261125-190022.txt](kaggle-output/20261125-190022.txt#L149).
+  - Nineteen cached drafting/verification events passed against the explicit per-request reference. The previously failing physical `Q=2` event correctly used logical query lengths `[2, 1, 1, 2]`. Evidence: [20261125-190022.txt](../kaggle-output/20261125-190022.txt#L149).
 - [x] Assistant-cache reset/fresh-prefill fallback test. — Selector: `pad_remaining_invariants`
-  - Both the reusable-cache and forced fresh-prefill paths passed. Evidence: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L233).
+  - Both the reusable-cache and forced fresh-prefill paths passed. Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L233).
 - [x] Invalid K/V-tail poisoning and isolation test. — Selector: `pad_remaining_invariants`
   - Target and assistant invalid tails were poisoned in 234 slots without affecting outputs.
 - [x] Batch-row permutation invariance test. — Selector: `pad_remaining_invariants`
@@ -269,7 +269,7 @@ either prepared but not yet run, or still require implementation/investigation.
 - [x] Resolve or numerically explain the remaining output differences. — Selectors: `mismatch_evidence_32`, `sequence_comparison`, `case0_diagnostic`, `mismatch_diagnostic`, `correctness_bs1`, `correctness_bs4`, `correctness_bs8`
   - Latest evidence-discovery exact-AR results: BS1 `2/8`, BS4 `2/8`, BS8 `3/16`; these raw exact-token differences are numerically classified below.
   - Case 0 again showed identical upstream/BATCH/PAD cache state at their shared path and a divergence from AR consistent with the known execution-shape numerical difference.
-  - The all-32 evidence run classified all 25 PAD first mismatches as one- or two-ULP BF16 near-tie flips after all geometry and per-layer attention checks passed. Evidence: [20261125-204555 evidence table](kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.md).
+  - The all-32 evidence run classified all 25 PAD first mismatches as one- or two-ULP BF16 near-tie flips after all geometry and per-layer attention checks passed. Evidence: [20261125-204555 evidence table](../kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.md).
 - [x] Final timing experiments with correctness evidence. — Selector: `timing_benchmark`
   - All 18 configurations completed with three repetitions and zero right-padding warnings. The exact-token flags remain false for BF16 near-tie cases; the linked 32-input evidence classifies those differences rather than hiding them. Evidence: `results/main/bass_main_timing_results.json` and `results/logs/main-and-microbenchmark.txt`.
 
@@ -288,21 +288,21 @@ either prepared but not yet run, or still require implementation/investigation.
 - [x] Direct SPLIT correction-token EOS test. — Selector: `split_controlled_semantics`
 - [x] Direct SPLIT bonus-token EOS test. — Selector: `split_controlled_semantics`
 - [x] Direct SPLIT full-acceptance cache-catch-up test. — Selector: `split_controlled_semantics`
-  - Evidence for all five controlled cases: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L1645).
+  - Evidence for all five controlled cases: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L1645).
 - [x] Assistant-cache value oracle while SPLIT is active. — Selector: `split_assistant_cache_validation`
-  - Six rounds and 3,188,736 valid K/V scalar values passed; invalid packed slots remained zero. Evidence: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L1669).
+  - Six rounds and 3,188,736 valid K/V scalar values passed; invalid packed slots remained zero. Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L1669).
 - [x] Explicit causal-offset oracle. — Selector: `causal_offset_oracle`
-  - PAD and SPLIT matched one another while all 19 cached attention events matched the expected per-row causal offset. Relative L2 versus the explicit float64 reference remained approximately `0.0012–0.0016`. Evidence: [20261125-190022.txt](kaggle-output/20261125-190022.txt#L157).
+  - PAD and SPLIT matched one another while all 19 cached attention events matched the expected per-row causal offset. Relative L2 versus the explicit float64 reference remained approximately `0.0012–0.0016`. Evidence: [20261125-190022.txt](../kaggle-output/20261125-190022.txt#L157).
 - [x] Invalid K/V-tail poisoning and isolation test while SPLIT is active. — Selector: `split_isolation_invariants`
-  - Target and assistant invalid-tail poisoning passed. Evidence: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L1707).
+  - Target and assistant invalid-tail poisoning passed. Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L1707).
 - [x] Batch-row permutation invariance test while SPLIT is active. — Selector: `split_isolation_invariants`
   - Permutation `[2, 0, 3, 1]` passed.
 - [x] Complete 32-input assignment run for SPLIT. — Selector: `split_correctness_32`
-  - All requests completed twice deterministically with no premature requests, but the exact-AR assertion failed. Evidence: [20261122-134446.txt](kaggle-output/20261122-134446.txt#L2337).
+  - All requests completed twice deterministically with no premature requests, but the exact-AR assertion failed. Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L2337).
 - [x] Resolve or numerically explain the remaining output differences. — Selectors: `mismatch_evidence_32`, `sequence_comparison`, `mismatch_diagnostic`, `flow_diagnostic`
   - Latest logical-output exact-AR results: BS1 `2/8`, BS4 `2/8`, BS8 `6/16`; the corrected extractor excludes the previously reported 129th physical placeholder.
   - Twenty-two requests differ before index 128 and were subjected to the first-mismatch evidence checks below.
-  - The all-32 evidence run subsequently classified all 22 SPLIT first mismatches as one- or two-ULP BF16 near-tie flips after all geometry and per-layer attention checks passed. Evidence: [20261125-204555 evidence table](kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.md).
+  - The all-32 evidence run subsequently classified all 22 SPLIT first mismatches as one- or two-ULP BF16 near-tie flips after all geometry and per-layer attention checks passed. Evidence: [20261125-204555 evidence table](../kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.md).
 - [ ] Optimized custom CUDA implementation, if required for the final performance target. — Selector: `split_attention_microbenchmark`
   - The selector measures whether launch and compaction overhead justify custom CUDA; it does not claim that a custom kernel is implemented.
 - [x] Final timing experiments with correctness evidence. — Selector: `timing_benchmark`
@@ -317,13 +317,13 @@ either prepared but not yet run, or still require implementation/investigation.
 - [x] Gamma and Algorithm 1 state reset for every new batch. — Selector: `adaptive_draft_length`
 - [x] Readable gamma/acceptance trace is implemented. — Selector: `adaptive_draft_length`
 - [x] Pure transitions, controlled rejection/full acceptance, reset, PAD trace, and SPLIT changing-gamma GPU validation. — Selector: `adaptive_draft_length`
-  - All controlled and real-generation checks passed. Evidence: [20261125-161737.txt](kaggle-output/20261125-161737.txt#L161).
+  - All controlled and real-generation checks passed. Evidence: [20261125-161737.txt](../kaggle-output/20261125-161737.txt#L161).
 - [x] Fixed-gamma outputs unchanged with adaptive mode disabled. — Selector: `adaptive_fixed_regression`
-  - Flag-absent and explicit-`False` PAD/SPLIT outputs matched. Evidence: [20261125-161737.txt](kaggle-output/20261125-161737.txt#L213).
+  - Flag-absent and explicit-`False` PAD/SPLIT outputs matched. Evidence: [20261125-161737.txt](../kaggle-output/20261125-161737.txt#L213).
 - [x] Required PAD BS8 fixed-gamma development sweep and frozen selection. — Selector: `adaptive_bs8_benchmark`
   - The development sweep selected gamma `1` for similar inputs and gamma `2` for mixed inputs.
 - [x] Required PAD BS8 adaptive-versus-selected-fixed test experiment with three timed runs. — Selector: `adaptive_bs8_benchmark`
-  - All four test policies were deterministic over three repetitions; timing and gamma tracing were separated. Evidence: [adaptive results](kaggle-output/20261125-161737-artifacts/bass_adaptive_results.json).
+  - All four test policies were deterministic over three repetitions; timing and gamma tracing were separated. Evidence: [adaptive results](../kaggle-output/20261125-161737-artifacts/bass_adaptive_results.json).
 
 ## Suggested focused runs
 
