@@ -44,6 +44,12 @@
       "sha256": "51b1b785933b28c356057005a56a140ec097a360eb6973f3b94d12e0780df42c"
     },
     {
+      "path": "bottleneck/bass_runtime_phase_breakdown.json",
+      "run": "20261126-215010",
+      "derived_from": "bass_torch_traces_bs8.zip",
+      "sha256": "358b8ea30b1ad35c4a40c8536d8bdfc95720925fb522a1836cce8275b0cdc54c"
+    },
+    {
       "path": "smoke/bass_cli_smoke.json",
       "run": "20261128-061957",
       "source_commit": "60c1006840b3c69f0ae130f67dcc4d7e92f26601",

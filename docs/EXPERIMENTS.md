@@ -202,6 +202,17 @@ committed under `results/main/`, `results/figures/`, and
   hash, timing boundary, repetitions, throughput, completion time, and peak
   memory.
 
+### BS8 runtime-phase breakdown — recovered from the focused profiler run
+
+The saved PAD/SPLIT traces for both workloads were aggregated into a
+[human-readable table](results/bottleneck/bass_runtime_phase_breakdown.md) and
+[complete JSON](../results/bottleneck/bass_runtime_phase_breakdown.json).
+The table reports first-round prefill-inclusive forwards, later assistant
+drafting, later target verification, acceptance/synchronization, cache updates,
+and control logic. CUDA synchronization can attribute queued target work to a
+later acceptance scope, so these values are explicitly labeled host-scope
+attribution rather than additive GPU kernel totals.
+
 ### Latest all-32 first-mismatch evidence — 2026-11-25
 
 Evidence: [summary table](../kaggle-output/20261125-204555-artifacts/bass_mismatch_evidence_32.md),

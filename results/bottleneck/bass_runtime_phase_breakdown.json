@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "source_archive": "kaggle-output/20261126-215010-artifacts/bass_torch_traces_bs8.zip",
+  "timing_interpretation": "Host record_function attribution; first round is prefill-inclusive and CUDA synchronization may shift queued GPU work into a later scope.",
+  "configurations": [
+    {
+      "method": "pad",
+      "workload": "mixed",
+      "batch_size": 8,
+      "speculative_rounds": 6,
+      "total_speculative_round_scope_ms": 17498.171678000002,
+      "first_round_prefill_inclusive_ms": 8142.719314999999,
+      "later_assistant_drafting_ms": 1603.3368719999999,
+      "later_target_verification_ms": 439.712738,
+      "acceptance_and_synchronization_ms": 6738.128964,
+      "cache_updates_ms": 169.09260600000002,
+      "control_logic_ms": 397.531118,
+      "closure_error_ms": 7.65006500000527,
+      "percent_of_round_scope": {
+        "first_round_prefill_inclusive": 46.534686393765526,
+        "later_assistant_drafting": 9.162882279957476,
+        "later_target_verification": 2.5129067544401766,
+        "acceptance_and_synchronization": 38.50761718420946,
+        "cache_updates": 0.9663444222152408,
+        "control_logic": 2.271843740679522
+      }
+    },
+    {
+      "method": "split",
+      "workload": "mixed",
+      "batch_size": 8,
+      "speculative_rounds": 6,
+      "total_speculative_round_scope_ms": 26506.734096,
+      "first_round_prefill_inclusive_ms": 15194.366833,
+      "later_assistant_drafting_ms": 7604.240777,
+      "later_target_verification_ms": 3056.958472,
+      "acceptance_and_synchronization_ms": 440.793604,
+      "cache_updates_ms": 174.912903,
+      "control_logic_ms": 28.594386,
+      "closure_error_ms": 6.867121000002953,
+      "percent_of_round_scope": {
+        "first_round_prefill_inclusive": 57.322666677721365,
+        "later_assistant_drafting": 28.687958122111763,
+        "later_target_verification": 11.532761678328791,
+        "acceptance_and_synchronization": 1.6629495071085276,
+        "cache_updates": 0.6598810036970765,
+        "control_logic": 0.1078759303067632
+      }
+    },
+    {
+      "method": "pad",
+      "workload": "similar",
+      "batch_size": 8,
+      "speculative_rounds": 7,
+      "total_speculative_round_scope_ms": 9321.625333,
+      "first_round_prefill_inclusive_ms": 3669.557132,
+      "later_assistant_drafting_ms": 1693.138034,
+      "later_target_verification_ms": 498.36993,
+      "acceptance_and_synchronization_ms": 3143.8066659999995,
+      "cache_updates_ms": 164.862875,
+      "control_logic_ms": 143.633676,
+      "closure_error_ms": 8.25702000000092,
+      "percent_of_round_scope": {
+        "first_round_prefill_inclusive": 39.366065475826396,
+        "later_assistant_drafting": 18.163549526132837,
+        "later_target_verification": 5.346384479063894,
+        "acceptance_and_synchronization": 33.72594964603905,
+        "cache_updates": 1.7686065370634436,
+        "control_logic": 1.5408651481787679
+      }
+    },
+    {
+      "method": "split",
+      "workload": "similar",
+      "batch_size": 8,
+      "speculative_rounds": 7,
+      "total_speculative_round_scope_ms": 21705.445734,
+      "first_round_prefill_inclusive_ms": 4465.563956,
+      "later_assistant_drafting_ms": 10272.949616,
+      "later_target_verification_ms": 3540.650917,
+      "acceptance_and_synchronization_ms": 3078.936599,
+      "cache_updates_ms": 191.471563,
+      "control_logic_ms": 148.103066,
+      "closure_error_ms": 7.770017000002554,
+      "percent_of_round_scope": {
+        "first_round_prefill_inclusive": 20.5734727161351,
+        "later_assistant_drafting": 47.32890419250028,
+        "later_target_verification": 16.312270019195356,
+        "acceptance_and_synchronization": 14.1850880960121,
+        "cache_updates": 0.8821360562988749,
+        "control_logic": 0.6823313734949351
+      }
+    }
+  ]
+}

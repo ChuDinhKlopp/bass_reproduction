@@ -96,6 +96,15 @@ commit `60c1006840b3c69f0ae130f67dcc4d7e92f26601`. AR, PAD, and SPLIT matched fo
 all four rows over eight generated tokens; see
 `results/smoke/bass_cli_smoke.json`.
 
+Small one-repetition benchmark on the 16 frozen development inputs:
+
+```bash
+uv run python bass_cli.py --config configs/main.json \
+  --split dev --workload similar --methods ar,pad,split \
+  --batch-sizes 4 --max-new-tokens 16 --repetitions 1 \
+  --output results/generated/small-benchmark.json
+```
+
 Full 18-configuration main experiment using the frozen test inputs:
 
 ```bash

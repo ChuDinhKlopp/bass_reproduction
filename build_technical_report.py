@@ -208,7 +208,25 @@ story += [
     p("<b>Speculation does reduce target steps.</b> In focused batch-eight traces, PAD/SPLIT reduce logical target steps from 128 to 41–43 and produce about 3.0–3.12 tokens per logical target step. Draft acceptance is 52–57%. The performance limit is therefore not an absence of accepted drafts: every speculative round also pays assistant generation, wider verification and cache/mask packing."),
     p("<b>SPLIT dispatch dominates.</b> SPLIT adds Python indexing, one attention launch per row, stream submission/join and concatenation. At batch eight and Q=1, PAD attention takes 974 μs on uniform K/V and 1876 μs on mixed K/V; SPLIT takes 5986 and 5991 μs. Q=5 is similar. SPLIT exactly matches the per-row attention oracle, while PAD's largest microbenchmark relative L2 difference is about 9.2×10⁻⁵; PAD is faster because it uses one fused batched SDPA call."),
 ]
-story += figure("results/figures/bass_attention_microbenchmark.png", 166 * mm, 101 * mm,
+phase_table_data = [
+    [p("Method", "TableHead"), p("Workload", "TableHead"), p("Total", "TableHead"), p("Prefill incl.", "TableHead"), p("Draft", "TableHead"), p("Verify", "TableHead"), p("Accept/sync", "TableHead"), p("Cache+ctrl", "TableHead")],
+    [p("PAD", "TableText"), p("Similar", "TableText"), p("9.32 s", "TableText"), p("39.4%", "TableText"), p("18.2%", "TableText"), p("5.3%", "TableText"), p("33.7%", "TableText"), p("3.3%", "TableText")],
+    [p("SPLIT", "TableText"), p("Similar", "TableText"), p("21.71 s", "TableText"), p("20.6%", "TableText"), p("47.3%", "TableText"), p("16.3%", "TableText"), p("14.2%", "TableText"), p("1.6%", "TableText")],
+    [p("PAD", "TableText"), p("Mixed", "TableText"), p("17.50 s", "TableText"), p("46.5%", "TableText"), p("9.2%", "TableText"), p("2.5%", "TableText"), p("38.5%", "TableText"), p("3.3%", "TableText")],
+    [p("SPLIT", "TableText"), p("Mixed", "TableText"), p("26.51 s", "TableText"), p("57.3%", "TableText"), p("28.7%", "TableText"), p("11.5%", "TableText"), p("1.7%", "TableText"), p("0.8%", "TableText")],
+]
+phase_table = Table(phase_table_data, colWidths=[19 * mm, 22 * mm, 18 * mm, 28 * mm, 20 * mm, 20 * mm, 27 * mm, 25 * mm], repeatRows=1)
+phase_table.setStyle(TableStyle([
+    ("BACKGROUND", (0, 0), (-1, 0), MAGENTA),
+    ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#C9CDD3")),
+    ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, LIGHT]),
+    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ("ALIGN", (2, 1), (-1, -1), "CENTER"),
+    ("TOPPADDING", (0, 0), (-1, -1), 2),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+]))
+story += [phase_table, p("Table 2. Host-side BS8 phase attribution. First-round assistant/target forwards are prefill-inclusive; CUDA synchronization may move queued GPU work into acceptance.", "Caption")]
+story += figure("results/figures/bass_attention_microbenchmark.png", 166 * mm, 88 * mm,
                 "Figure 6. PAD/SPLIT attention latency and relative error for batch sizes four/eight, Q=1/5 and uniform/mixed K/V lengths.")
 story += [
     p("<b>Adaptive result.</b> The development sweep selects fixed γ=1 for similar inputs and γ=2 for mixed inputs. On held-out test data, those fixed policies reach 37.23 and 21.56 tokens/s. Algorithm 1 reaches 28.25 and 18.13 tokens/s (0.759× and 0.841×), so the mechanism is functional but not optimal for this model pair and T4 regime."),

@@ -82,6 +82,15 @@ The 32-prompt diagnostic found 47 first mismatches against target-only AR: 25 PA
 
 PAD provides a small gain at batch size four but does not surpass AR at batch size eight. The failure is not caused by draft quality alone. In the focused batch-eight trace, PAD and SPLIT reduce logical target steps from 128 to 41–43 and generate about 3.0–3.12 tokens per logical target step. Draft acceptance is 52–57%. Thus speculative decoding successfully removes target iterations, but each speculative round adds assistant generation, wider target verification and cache/mask packing.
 
+| Method | Workload | Round scope | First round, prefill-inclusive | Later drafting | Later verification | Acceptance / synchronization | Cache + control |
+|---|---|---:|---:|---:|---:|---:|---:|
+| PAD | Similar | 9.32 s | 39.4% | 18.2% | 5.3% | 33.7% | 3.3% |
+| SPLIT | Similar | 21.71 s | 20.6% | 47.3% | 16.3% | 14.2% | 1.6% |
+| PAD | Mixed | 17.50 s | 46.5% | 9.2% | 2.5% | 38.5% | 3.3% |
+| SPLIT | Mixed | 26.51 s | 57.3% | 28.7% | 11.5% | 1.7% | 0.8% |
+
+The table reports host-side `record_function` attribution. The first assistant and target forwards are combined because they include prompt prefill plus the first draft and verification. CUDA is asynchronous, so a synchronizing acceptance operation can inherit target work enqueued by the preceding scope; these columns are therefore diagnostic attribution rather than independent GPU kernel totals. Even with that limitation, the comparison localizes SPLIT's extra time to the drafting and verification scopes, while cache packing and Python control remain small.
+
 SPLIT additionally pays for Python indexing, one attention launch per row, CUDA stream submission/join and output concatenation. The attention microbenchmark makes this cost explicit. At batch eight, Q=1, PAD takes 974 μs on uniform K/V and 1876 μs on mixed K/V, whereas SPLIT takes 5986 and 5991 μs. Q=5 shows the same pattern. SPLIT exactly matches the per-row attention oracle; PAD's maximum microbenchmark relative L2 difference is about 9.2×10⁻⁵, but PAD is far faster because it executes one fused batched SDPA call.
 
 <figure>

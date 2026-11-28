@@ -12,6 +12,7 @@ and is ignored by Git.
 | Correctness evidence | `results/correctness/bass_mismatch_evidence_32.json` and `docs/results/correctness/bass_mismatch_evidence_32.md` | `20261125-204555` |
 | Adaptive experiment | `results/adaptive/bass_adaptive_results.json` | `20261125-161737` |
 | Bottleneck trace summary | `results/bottleneck/bass_trace_timing_results.json` | `20261126-215010` |
+| Runtime-phase breakdown | `results/bottleneck/bass_runtime_phase_breakdown.json` and `docs/results/bottleneck/bass_runtime_phase_breakdown.md` | `20261126-215010` |
 | CLI GPU correctness smoke | `results/smoke/bass_cli_smoke.json` | `20261128-061957` |
 
 The corresponding raw notebook logs are in `results/logs/`; figures are in
