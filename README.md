@@ -6,6 +6,16 @@ decoder-only, greedy generation with static batches. It preserves the upstream
 assisted-decoding flow and replaces only the assisted-decoding control/cache
 logic and, for SPLIT, the attention call.
 
+## Navigation
+
+- [Presentation deck](<docs/presentation/LV-LAB_ BASS REPRODUCTION.pdf>)
+- [Technical report (PDF)](docs/TECHNICAL_REPORT.pdf)
+- [Technical report source](docs/TECHNICAL_REPORT.md)
+- [Authoritative results, figures, and logs](results/)
+- [Human-readable result tables and evidence](docs/results/)
+- [Experiment catalog and correctness checklist](docs/EXPERIMENTS.md)
+- [PAD/SPLIT implementation walkthrough](docs/PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md)
+
 ## Models and fixed environment
 
 | Role | Repository | Revision |
@@ -51,13 +61,7 @@ block-by-block comparison.
 The required concise paper overview and implementation design are in
 `docs/PAPER_SUMMARY_AND_DESIGN_NOTE.md`.
 
-## Reports and presentation
-
-- [Five-page technical report](docs/TECHNICAL_REPORT.pdf)
-- [Technical report Markdown source](docs/TECHNICAL_REPORT.md)
-- [Presentation deck](<docs/presentation/LV-LAB_ BASS REPRODUCTION.pdf>)
-- [Experiment catalog and evidence checklist](docs/EXPERIMENTS.md)
-- [Curated result documentation](docs/results/README.md)
+## Report build
 
 The repository contains the exported presentation PDF, but intentionally
 excludes local Draw.io source files and slide-editing scratch artifacts.
