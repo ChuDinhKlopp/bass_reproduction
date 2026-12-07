@@ -6,6 +6,7 @@ from transformers import LogitsProcessor, LogitsProcessorList
 
 import bass.pad_assisted_decoding as invariant_pad_module
 import bass.split_assisted_decoding as invariant_split_module
+from bass.integration import same_tokenizer_validation
 
 
 INVARIANT_GAMMA = 4
@@ -108,7 +109,10 @@ def _run_split_capture(prompts, max_new_tokens, processor=None, flow_callback=No
         kwargs = {}
         if processor is not None:
             kwargs["logits_processor"] = LogitsProcessorList([processor])
-        with patched_decoder(_split_assisted_decoding):
+        with patched_decoder(_split_assisted_decoding), same_tokenizer_validation(
+            model, assistant_model, tokenizer, assistant_tokenizer,
+            encoding_equal_at_load=SAME_TOKENIZER_ENCODING_AT_LOAD,
+        ):
             output = model.generate(
                 **encoded,
                 generation_config=_invariant_config(max_new_tokens),

@@ -1,0 +1,14 @@
+{
+  "run_id": "20261207T170028Z-eager-1496623",
+  "attempt": 1,
+  "resume_from": "/modal-results/runs/20261207T132021Z-eager-1429638",
+  "experiments": [
+    "timing_benchmark",
+    "humaneval_pass1"
+  ],
+  "mode": "eager",
+  "requested_gpu": "A100-80GB",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "gpu_memory_bytes": 85123137536,
+  "status": "complete"
+}

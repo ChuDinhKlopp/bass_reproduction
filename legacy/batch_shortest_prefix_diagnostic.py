@@ -6,6 +6,7 @@ comparison experiments remain reproducible.
 """
 
 import copy
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Optional
 
@@ -23,6 +24,10 @@ from transformers.generation.logits_process import LogitsProcessorList
 from transformers.generation.stopping_criteria import StoppingCriteriaList
 from transformers.generation.utils import ALL_CACHE_NAMES, _split_model_outputs
 from transformers.utils import ModelOutput
+
+# Optional trace-only observer for the historical shortest-prefix control.
+BATCH_ASSISTED_DECODING_TRACE = None
+BATCH_PROFILE_RANGES = False
 
 @dataclass
 class GenerateEncoderDecoderOutput(ModelOutput):
@@ -557,6 +562,13 @@ def _batch_speculative_sampling_shortest(
     draft_tokens = candidate_input_ids[:, -candidate_length:]
     q = candidate_logits.softmax(dim=-1)
     p = new_logits.softmax(dim=-1)
+    # Qwen2.5-7B and 0.5B share token IDs but pad their embedding tables to
+    # different widths. The shared-vocabulary processor sets extra mass to 0.
+    common_width = max(p.shape[-1], q.shape[-1])
+    if p.shape[-1] < common_width:
+        p = torch.nn.functional.pad(p, (0, common_width - p.shape[-1]))
+    if q.shape[-1] < common_width:
+        q = torch.nn.functional.pad(q, (0, common_width - q.shape[-1]))
     p_i = p[:, :candidate_length].gather(-1, draft_tokens.unsqueeze(-1)).squeeze(-1)
     q_i = q.gather(-1, draft_tokens.unsqueeze(-1)).squeeze(-1)
     ratio = p_i / q_i.clamp_min(torch.finfo(q_i.dtype).tiny)
@@ -588,7 +600,7 @@ def _batch_speculative_sampling_shortest(
             sampled,
         )
 
-    return torch.cat((draft_tokens[:, :n_matches], next_token), dim=-1), n_matches
+    return torch.cat((draft_tokens[:, :n_matches], next_token), dim=-1), n_matches, row_matches
 
 
 def _batch_assisted_decoding(
@@ -684,16 +696,17 @@ def _batch_assisted_decoding(
         cur_len = input_ids.shape[1]
 
         #  1. Fetch candidate sequences from a `CandidateGenerator` and move to the correct device
-        if candidate_generator.requires_model_outputs:
-            candidate_input_ids, candidate_logits = candidate_generator.get_candidates(
-                input_ids,
-                model_kwargs=model_kwargs,
-                model_outputs=outputs,
-                is_first_iteration=is_first_iteration,
-                n_last_matches=n_matches,
-            )
-        else:
-            candidate_input_ids, candidate_logits = candidate_generator.get_candidates(input_ids)
+        with torch.profiler.record_function("bass.batch.assistant_drafting") if BATCH_PROFILE_RANGES else nullcontext():
+            if candidate_generator.requires_model_outputs:
+                candidate_input_ids, candidate_logits = candidate_generator.get_candidates(
+                    input_ids,
+                    model_kwargs=model_kwargs,
+                    model_outputs=outputs,
+                    is_first_iteration=is_first_iteration,
+                    n_last_matches=n_matches,
+                )
+            else:
+                candidate_input_ids, candidate_logits = candidate_generator.get_candidates(input_ids)
         candidate_input_ids = candidate_input_ids.to(self.device)
         if candidate_logits is not None:
             candidate_logits = candidate_logits.to(self.device)
@@ -731,7 +744,8 @@ def _batch_assisted_decoding(
             model_inputs |= candidate_generator.model_kwargs_overrides
 
         # 2.2. Run a forward pass on the candidate sequence
-        outputs = self(**model_inputs)
+        with torch.profiler.record_function("bass.batch.target_verification") if BATCH_PROFILE_RANGES else nullcontext():
+            outputs = self(**model_inputs)
 
         # 2.3. Process the new logits
         # .float() is needed to retain precision for later logits manipulations
@@ -750,14 +764,15 @@ def _batch_assisted_decoding(
         if do_sample and candidate_logits is not None:
             # BATCH: Each sequence has its own acceptance boundary, but only
             # the shortest accepted prefix is committed for the entire batch.
-            valid_tokens, n_matches = _batch_speculative_sampling_shortest(
-                candidate_input_ids,
-                candidate_logits,
-                candidate_length,
-                new_logits,
-                unfinished_sequences=unfinished_sequences,
-                assistant_ensemble_weight=assistant_ensemble_weight,
-            )
+            with torch.profiler.record_function("bass.batch.acceptance") if BATCH_PROFILE_RANGES else nullcontext():
+                valid_tokens, n_matches, row_matches = _batch_speculative_sampling_shortest(
+                    candidate_input_ids,
+                    candidate_logits,
+                    candidate_length,
+                    new_logits,
+                    unfinished_sequences=unfinished_sequences,
+                    assistant_ensemble_weight=assistant_ensemble_weight,
+                )
 
         # Case 2: all other cases (originally from assisted generation) 👉 Compare the tokens selected from the
         # original model logits with the candidate tokens. We can keep the candidate tokens until the first
@@ -787,6 +802,7 @@ def _batch_assisted_decoding(
             per_sequence_n_matches = (
                 (~(candidate_new_tokens == selected_tokens[:, :-1])).cumsum(dim=-1) < 1
             ).sum(dim=-1)
+            row_matches = per_sequence_n_matches
             active_matches = per_sequence_n_matches[unfinished_sequences.bool()]
             n_matches = int(active_matches.min().item()) if active_matches.numel() else 0
             # Commit the same number of draft tokens for every row, plus the
@@ -811,6 +827,18 @@ def _batch_assisted_decoding(
                 valid_tokens = valid_tokens[:, : first_eos + 1]
         # Recompute how many matches we accepted if we just cropped above due to length/eos
         n_matches = valid_tokens.shape[1] - 1
+        trace_callback = BATCH_ASSISTED_DECODING_TRACE
+        if trace_callback is not None:
+            active = unfinished_sequences.bool()
+            committed = valid_tokens.shape[1]
+            trace_callback({
+                "stage": "batch_round_acceptance",
+                "active": active.detach().clone(),
+                "candidate_length": candidate_length,
+                "accepted_lengths": active.long().mul(committed).detach().clone(),
+                "accepted_draft_tokens": row_matches.clamp(max=committed).masked_fill(~active, 0).detach().clone(),
+                "proposed_draft_tokens": active.long().mul(candidate_length).detach().clone(),
+            })
 
         # 4. Update variables according to the number of matching assistant tokens. Remember: the token generated
         # by the model after the last candidate match is also valid, as it is generated from a correct sequence.

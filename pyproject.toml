@@ -18,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 notebook = [
+  "human-eval==1.0.3",
   "ipykernel>=7,<8",
   "jupyter>=1.1,<2",
   "nbconvert>=7.16,<8",

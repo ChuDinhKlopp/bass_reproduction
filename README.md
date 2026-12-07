@@ -12,9 +12,11 @@ logic and, for SPLIT, the attention call.
 - [Technical report (PDF)](docs/TECHNICAL_REPORT.pdf)
 - [Technical report source](docs/TECHNICAL_REPORT.md)
 - [Authoritative results, figures, and logs](results/)
+- [PAD/SPLIT optimization run evidence](results/optimization_evolution/README.md)
 - [Human-readable result tables and evidence](docs/results/)
 - [Experiment catalog and correctness checklist](docs/EXPERIMENTS.md)
 - [PAD/SPLIT implementation walkthrough](docs/PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md)
+- [Modal A100 notebook runner](modal_runner/README.md)
 
 ## Models and fixed environment
 
@@ -48,8 +50,13 @@ Transformers generate()
 
 - `bass/pad_assisted_decoding.py` implements independent advancement using
   rectangular packed storage and masked batched SDPA.
-- `bass/split_assisted_decoding.py` reuses PAD state management but compacts
-  valid K/V per row at the attention boundary and dispatches per-row SDPA.
+- `bass/split_assisted_decoding.py` reuses PAD state management. Its default
+  `fused_ragged` path runs one Triton attention kernel across batch rows and
+  heads for supported short CUDA queries. Longer queries fall back to per-row
+  full-mask SDPA. `full_mask_single_stream`, compact `baseline`, and
+  `view_slice` remain available for comparison. On the 160-task Qwen2.5-14B
+  HumanEval run, fused and full-mask outputs were not token-identical, while
+  their pass@1 scores were close.
 - `bass/integration.py` temporarily patches only the model class's
   `_assisted_decoding` method.
 - QKV projection, output projection, and FFN remain batched in both paths.
@@ -137,6 +144,44 @@ and complete chat-template token IDs for both workloads:
 
 - similar: approximately 512 tokens;
 - mixed: approximately 128, 256, 640, and 1024 tokens in cyclic order.
+
+Generate separate frozen inputs from XSum or HumanEval without downloading the
+full datasets:
+
+```bash
+uv run --no-project --with transformers==5.20.2 --with jinja2 python \
+  experiments/prepare_frozen_timing_inputs.py --dataset xsum \
+  --output experiments/frozen_xsum_inputs.json
+uv run --no-project --with transformers==5.20.2 --with jinja2 python \
+  experiments/prepare_frozen_timing_inputs.py --dataset humaneval \
+  --output experiments/frozen_humaneval_inputs.json
+```
+
+XSum uses the existing 512-token similar and 128/256/640/1024-token mixed
+profiles. HumanEval preserves complete code prompts and their natural lengths;
+its `similar_ids` and `mixed_ids` are identical solely to fit the frozen-input
+schema. Use HumanEval for the mixed-length workload, not as a length-matched
+similar workload.
+
+To prepare both datasets on Kaggle without allocating a GPU, run:
+
+```bash
+./run_nb_on_kaggle.sh --freeze-inputs
+```
+
+The runner downloads and validates both JSON files, then copies them into
+`experiments/`. To use one in the next full notebook run, embed it into the
+notebook's standard `frozen_timing_inputs.json` slot, then submit normally:
+
+```bash
+python3 experiments/embed_frozen_timing_inputs.py \
+  --input experiments/frozen_xsum_inputs.json
+./run_nb_on_kaggle.sh
+```
+
+Substitute `frozen_humaneval_inputs.json` to use HumanEval. Embedding changes
+only the notebook copy of the input artifact; the original CNN/DailyMail JSON
+remains available. Select the intended timing experiment separately.
 
 The file records the tokenizer, selection rule, and SHA-256 digest. The CLI
 loads `similar_ids` and `mixed_ids` directly; it does not tokenize these inputs

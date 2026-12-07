@@ -7,6 +7,8 @@ Implementation source is limited to `bass/`:
 ```text
 bass/
 ├── __init__.py
+├── cuda_graph_forward.py
+├── fixed_width_pad_assisted_decoding.py
 ├── integration.py
 ├── pad_assisted_decoding.py
 └── split_assisted_decoding.py
@@ -40,6 +42,39 @@ ENABLED_EXPERIMENTS = set()
 
 Each controlled cell prints either `RUN EXPERIMENT: <name>` or
 `SKIP EXPERIMENT: <name>`.
+
+## Current Modal HumanEval run
+
+The notebook selects `timing_benchmark` and `humaneval_pass1` for all 164
+frozen HumanEval tasks with Qwen2.5-7B/0.5B on Modal A100. It uses BF16,
+SDPA, temperature 0.2, top-p 0.95, nominal batch sizes 8 and 16, 128 maximum
+output tokens, one repetition, and `torch.compile` default mode for AR and
+PAD. PAD uses adaptive gamma starting at 4; manual CUDA Graph is disabled.
+The scorer writes `bass_humaneval_adaptive_timing_sample.csv` with first-round
+and later-round output throughput, mean accepted draft length, and pass@1.
+Because 164 is not divisible by 8 or 16, the final batch has four requests.
+
+## Manual CUDA Graph AR/PAD trial
+
+The separate `manual_cuda_graph_correctness` experiment compares compiled
+AR/PAD with compiled plus manual graph at batch
+size 8 with 32 new tokens, then runs a sampled smoke check. It saves
+`/kaggle/working/bass_manual_cuda_graph_correctness.json` and stops if a
+greedy token sequence differs or neither target nor assistant graphs replay.
+The sampled check records mismatches but does not require identical random
+sample paths. It is not selected in the current Modal run.
+
+The timing harness accepts `BASS_TIMING_MANUAL_CUDA_GRAPH=1` for both AR and
+PAD. It can capture forwards compiled with `BASS_TIMING_COMPILE_FORWARDS=1`
+and `BASS_TIMING_COMPILE_MODE=default`; `reduce-overhead` is not supported in
+this combination. Short transformer forwards use private fixed-address K/V
+while the generation loops retain their original `DynamicCache`. Prompt
+prefill runs outside the manual graph but is compiled when compilation is
+enabled. The combined-mode benchmark warms every batch once, including the
+partial final batch. If a later sampled path captures a new graph, that
+attempt is discarded and the batch is repeated with its original CPU/CUDA RNG
+state; only capture-free attempts enter the timing totals. Result JSON records
+graph captures, replays, and retries when the trial is selected.
 
 ## Dual-GPU Kaggle run
 
@@ -117,7 +152,7 @@ Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L51).
 | `pad_stopping` | Diagnoses physical tensor width versus each request's valid generated-token count, EOS, and 128-token output limit. |
 | `acceptance_semantics` | Tests natural correction-token handling, full draft acceptance, bonus-token handling, and post-bonus cache catch-up. |
 | `assistant_cache_validation` | Compares synchronized assistant K/V values with fresh per-request assistant forwards and checks invalid packed slots. |
-| `sequence_comparison` | Displays generated text and token differences for AR, upstream, BATCH, PAD, and SPLIT at batch sizes 1, 4, and 8. |
+| `sequence_comparison` | Compares exact generated token IDs and displays text for AR, BATCH, PAD, fixed-width PAD, and SPLIT on 32 prompts at batch sizes 1, 4, and 8; writes Markdown and JSON artifacts. |
 | `flow_diagnostic` | Prints upstream, PAD, and SPLIT forward-flow tensor shapes and the SPLIT layer-0 attention inputs and outputs. |
 | `controlled_rejection_eos` | Deterministically tests first-draft rejection, accepted-draft EOS, correction-token EOS, and bonus-token EOS. |
 | `pad_remaining_invariants` | Tests assistant-cache reset/fresh prefill, invalid target and assistant K/V-tail poisoning, batch-row permutation invariance, and a controlled two-round mixed-advancement batch. |
@@ -130,8 +165,23 @@ Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L51).
 | `adaptive_fixed_regression` | Confirms that omitting the adaptive flag and setting it to `False` produce identical fixed-gamma PAD/SPLIT outputs and no adaptive updates. |
 | `adaptive_bs8_benchmark` | Runs the required PAD BS8 fixed-gamma 1–8 development sweep, freezes one gamma per workload, and compares it with Algorithm 1 on 64 test inputs over three repetitions. |
 | `split_attention_microbenchmark` | Measures PAD, streamed SPLIT, and sequential per-row reference attention for the assignment KV patterns and query lengths, including numerical error, launch counts, and a custom-CUDA need assessment. |
+| `split_compaction_regression` | Checks shared-index K/V/mask compaction against the previous Boolean-index implementation for batch sizes 1/4/8, query widths 1/5, Boolean/additive masks, and irregular valid columns; requires exact row-attention outputs. |
+| `split_attention_ablations` | Historical comparison of full-mask, compacted (`baseline`), zero-copy `view_slice`, native-GQA, and single-stream SPLIT paths against PAD. Checks Boolean/additive attention values, generated token IDs, and short BS4/BS8 similar/mixed attention and end-to-end timings. Writes `bass_split_attention_ablations.json`. |
+| `split_view_slice_validation` | Tests contiguous K/V suffix views and irregular-mask fallback, then reruns controlled semantics, invalid-tail isolation, row permutation, and causal-offset oracles under `view_slice`. Reports whether masks were reused across layers. Writes `bass_split_view_slice_validation.json`. |
+| `split_single_stream_32` | Checks controlled semantics, invalid-tail isolation, row permutation and causal offsets under `full_mask_single_stream`, then compares its token IDs against multi-stream `full_mask` SPLIT on all 32 prompts at BS1/4/8. Writes `bass_split_single_stream_32.json`. |
+| `split_full_mask_mismatch` | Replays the first differing similar-length BS4/BS8 rows for compacted SPLIT, full-mask SPLIT, and PAD. Records target logits, disputed-token gaps, position IDs, valid target K/V, per-layer SPLIT attention versus a float64 reference, and a fresh-prefix target reference. Writes `bass_split_full_mask_mismatch.json`. |
+| `split_full_mask_suite` | Runs controlled semantics, assistant K/V values, K/V-tail isolation, row permutation, and causal-offset checks under full-mask SPLIT; compares full-mask, compact SPLIT, and individual AR on 32 prompts at batch sizes 1/4/8. Writes `bass_split_full_mask_suite.json`. |
+| `split_full_mask_text_comparison` | Runs the same 32 prompts with individual AR, compact SPLIT, and full-mask SPLIT; prints their generated text with token-ID differences from AR in square brackets and writes side-by-side Markdown plus exact-token JSON. |
+| `split_full_mask_cache_diagnostic` | Runs the same assistant K/V oracle under compact and full-mask SPLIT to distinguish a variant-specific failure from a shared one. |
 | `padding_warning_regression` | Forces assistant drafting after one row finishes, verifies its temporary dummy ID/mask and real-mask restoration, then checks that PAD/SPLIT emit no right-padding warning. |
-| `timing_benchmark` | Runs AR/PAD/SPLIT timing with the selected profile. `main` is the full assignment protocol; `optimization` keeps all 18 configurations with one batch/repetition; `trace` records CPU/CUDA Chrome traces for the configured batch size in both workloads, semantic speculative-round ranges, and per-request target-step/draft-acceptance accounting. |
+| `cli_interface_smoke` | Launches `bass_cli.py smoke` as a subprocess, checks its exit status and JSON output contract, and confirms exact AR/PAD/SPLIT equality for the four-row smoke batch. |
+| `qwen3b_focused_timing` | Qwen2.5-3B target and 0.5B assistant on one T4; first 1/4/8 frozen test inputs, similar and mixed workloads, AR/upstream/BATCH/PAD/SPLIT end-to-end throughput, separate target prefill, peak memory, and token agreement. Upstream BS4/BS8 is sequential per request. |
+| `unprofiled_first_round_timing` | On one similar-length BS8 frozen batch with a 32-token cap, compares AR, plain PAD, and PAD with first-round CUDA event spans plus an opt-in CPU timer around the acceptance `.item()` call. One warmup and three repetitions per method; no PyTorch Profiler. Writes `bass_unprofiled_first_round_timing.json`. |
+| `timing_benchmark` | Configurable AR, PAD, and SPLIT timing with saved per-batch timings, decoded task continuations, and acceptance summaries. The current Modal A100 notebook uses Qwen2.5-14B/0.5B BF16, eager forwards, greedy decoding, the first 160 HumanEval tasks, BS2/4/8/16, 256 output tokens, and one repetition. Fixed PAD and fused SPLIT sweep γ=2/3/4/5; `pad_adaptive` and `split_adaptive` each run once with the BASS rule's initial γ=4. The first assisted round includes drafting and verification. |
+| `pad_sampling_oracle` | Checks four different target/assistant categorical distributions and runs a four-request PAD sampling smoke test before timing. |
+| `humaneval_pass1` | Runs the official HumanEval 1.0.3 tests against saved AR/PAD completions on CPU after timing, then writes JSON, CSV, and Markdown reports with E2E, prefill, decode throughput and pass@1. It preserves raw generated text and removes Markdown fences and a repeated leading function definition for the evaluator. |
+| `two_dataset_trace` | Runs greedy ordinary PAD and shortest-prefix BATCH on frozen XSum and HumanEval with Qwen2.5-7B/0.5B; batch sizes 4/8, draft lengths 2/4/6, one profiled batch per configuration, 128 generated-token cap. Saves separate result JSON, trace ZIP, and per-request accepted-draft lengths for each dataset. HumanEval prompts have natural lengths despite the `similar_ids` field. |
+| `gpu_phase_summary` | Streams the trace ZIP to report CPU host ranges, GPU stream annotation intervals, and CUDA kernel execution time assigned to each named phase. Outputs `/kaggle/working/bass_trace_gpu_phase_summary.json` and log lines without loading the full trace into RAM. |
 | `performance_tables` | Renders the completed 18-row main table and expanded PAD/SPLIT/reference attention table, saves Markdown plus JSON, and emits the main-throughput and attention latency/error figures. |
 
 ### Current submission run interface
@@ -287,9 +337,9 @@ either prepared but not yet run, or still require implementation/investigation.
 ### SPLIT
 
 - [x] Retains PAD's per-request independent advancement. — Selector: `flow_diagnostic`
-- [x] Uses separate per-sequence attention kernel calls. — Selector: `flow_diagnostic`
-- [x] Runs row attention kernels concurrently on separate CUDA streams. — Selector: `flow_diagnostic`
-- [x] Compacts each row's valid K/V before attention. — Selector: `flow_diagnostic`
+- [x] Uses a fused attention launch across rows and heads for supported short CUDA queries. Other shapes use per-row full-mask SDPA on one stream. The former default remains available with `split_attention_ablation("full_mask_single_stream")`. — Selectors: `split_fused_ragged_validation`, `split_fused_profile`
+- [x] Keeps the rest of the model batched; concurrent per-row attention streams remain available with `split_attention_ablation("full_mask")`. — Selectors: `split_single_stream_32`, `flow_diagnostic`
+- [x] Masks invalid K/V positions in fused and full-mask paths; compaction remains available with `split_attention_ablation("baseline")`. — Selectors: `split_fused_ragged_validation`, `split_single_stream_32`
 - [x] Supports unequal logical K/V lengths. — Selector: `flow_diagnostic`
 - [x] Keeps QKV projections, output projections, and FFN batched. — Selector: `flow_diagnostic`
 - [x] Uses PAD masks, logical positions, target cache, and assistant-cache management. — Selector: `flow_diagnostic`
@@ -310,6 +360,18 @@ either prepared but not yet run, or still require implementation/investigation.
   - Permutation `[2, 0, 3, 1]` passed.
 - [x] Complete 32-input assignment run for SPLIT. — Selector: `split_correctness_32`
   - All requests completed twice deterministically with no premature requests, but the exact-AR assertion failed. Evidence: [20261122-134446.txt](../kaggle-output/20261122-134446.txt#L2337).
+- [x] Select full-mask SPLIT attention over compacted SPLIT, retaining the latter as `baseline`. — Selectors: `split_full_mask_suite`, `split_full_mask_cache_diagnostic`
+  - On Qwen2.5-7B/0.5B BF16, controlled token handling, invalid-tail isolation, row permutation and causal-offset checks passed. Full-mask outputs were deterministic and none ended before EOS or 128 tokens.
+  - Full-mask and compact SPLIT differed on 15/32 prompts: 0/8 at BS1, 4/8 at BS4, and 11/16 at BS8. Their exact-AR mismatch counts were 24/32 and 22/32, respectively. The new 15 variant differences have not all been classified by first-mismatch numerical evidence. Evidence: [broader_suite.json](../results/split_full_mask/broader_suite.json).
+  - The assistant K/V fresh-prefill oracle failed its 0.02 relative-L2 threshold under both compact and full-mask SPLIT, with the same first-round error of 0.0512087. This is a shared unresolved cache-oracle result on this model pair, not evidence of a full-mask-specific failure. Evidence: [cache_comparison.log](../results/split_full_mask/cache_comparison.log).
+- [ ] Classify the 15 full-mask versus compact SPLIT first mismatches and resolve the shared 7B assistant-cache oracle failure.
+- [x] Validate and time the opt-in `view_slice` and stream variants. — Selectors: `split_view_slice_validation`, `split_attention_ablations`
+  - The second A100 run passed controlled semantics, invalid-tail isolation, row permutation, and causal offsets under `view_slice`. The synthetic Boolean/additive attention comparisons had zero relative-L2 error; mask-span reuse recorded 3,682 hits and 154 misses. Evidence: [view_slice_validation.json](../results/split_attention_optimization/view_slice_validation.json).
+  - On the 32-token CNN/DailyMail ablation, `view_slice` ranged from 0.99× to 1.10× full-mask throughput, while `full_mask_single_stream` ranged from 1.19× to 1.32× full-mask throughput. Every SPLIT variant remained below PAD. Evidence: [attention_ablations.json](../results/split_attention_optimization/attention_ablations.json).
+- [x] Promoted `full_mask_single_stream` after the 32-prompt check; retained as an explicit ablation after fused attention became the default. — Selector: `split_single_stream_32`
+  - On Qwen2.5-7B/0.5B BF16, all 32 generated token sequences matched multi-stream `full_mask` exactly at BS1/4/8. The second single-stream run was deterministic for every request; all stopped at EOS or 128 valid tokens. Controlled semantics, invalid-tail isolation, row permutation, and causal-offset checks passed. Evidence: [single_stream_32.json](../results/split_attention_optimization/single_stream_32.json).
+  - This is a stream-scheduling optimization, not a change to the 15 previously observed full-mask versus compact-path output differences or the shared 7B assistant-cache oracle failure. The assignment permits a Python loop inside attention and makes multiple CUDA streams optional.
+- [x] Promoted `fused_ragged` after the 160-task Qwen2.5-14B HumanEval comparison. At BS4/8/16, its E2E throughput was 1.29×/1.69×/2.03× the former default; exact generated-token agreement was 121/160, 125/160, and 116/160, respectively. Pass@1 was 118/160 vs 119/160, 117/160 vs 118/160, and 118/160 vs 114/160. This promotion accepts those token-level differences. Evidence: `modal_runner/output/20261207T111519Z-eager-1394426/20261207T111519Z-eager-1394426/bass_humaneval_first160_fixed_timing_greedy.csv` and the paired completion JSONL files in the same directory.
 - [x] Resolve or numerically explain the remaining output differences. — Selectors: `mismatch_evidence_32`, `sequence_comparison`, `mismatch_diagnostic`, `flow_diagnostic`
   - Latest logical-output exact-AR results: BS1 `2/8`, BS4 `2/8`, BS8 `6/16`; the corrected extractor excludes the previously reported 129th physical placeholder.
   - Twenty-two requests differ before index 128 and were subjected to the first-mismatch evidence checks below.
@@ -320,6 +382,12 @@ either prepared but not yet run, or still require implementation/investigation.
   - All 18 configurations completed with three repetitions. SPLIT's exact-token flags and the separate numerical classification are both retained in the curated results; no semantic metric is substituted for the exact check.
 
 ### Adaptive draft length
+
+- The main assignment comparison keeps fixed gamma 4. The current Modal
+  HumanEval timing run enables PAD's existing Algorithm 1 with
+  `BASS_TIMING_ADAPTIVE_DRAFT_LENGTH=1` and saves per-round gamma changes under
+  `adaptive_batches` in its timing JSON. AR remains unchanged.
+  Gamma starts at 4, so the rule first changes the *second* speculative round.
 
 - [x] BASS Algorithm 1 implementation with assignment parameters. — Selector: `adaptive_draft_length`
   - Initial gamma 4, increase 2, decrease parameter 10, and range `[1,8]` are implemented in the shared PAD state flow used by SPLIT.

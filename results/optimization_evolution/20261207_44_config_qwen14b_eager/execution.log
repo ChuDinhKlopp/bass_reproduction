@@ -1,0 +1,1686 @@
+MODAL RUN 20261207T170028Z-eager-1496623: attempt=1 resume_from=/modal-results/runs/20261207T132021Z-eager-1429638 selectors=timing_benchmark,humaneval_pass1 mode=eager
+GPU: NVIDIA A100 80GB PCIe, memory=79.3 GiB
+CELL 1/152: # BASS PAD / SPLIT experiment suite
+CELL 2/152: from pathlib import Path
+transformers: 5.20.2
+torch: 2.11.0+cu130
+CELL 3/152: ## Frozen CNN/DailyMail benchmark inputs
+CELL 4/152: from pathlib import Path
+Restored frozen timing inputs: experiments/frozen_timing_inputs.json
+CELL 5/152: ## PAD, fixed-width PAD, and SPLIT patch modules
+CELL 6/152: %%writefile bass/__init__.py
+Overwriting bass/__init__.py
+CELL 7/152: %%writefile bass/integration.py
+Overwriting bass/integration.py
+CELL 8/152: %%writefile bass/pad_assisted_decoding.py
+Overwriting bass/pad_assisted_decoding.py
+CELL 9/152: %%writefile bass/cuda_graph_forward.py
+Overwriting bass/cuda_graph_forward.py
+CELL 10/152: %%writefile experiments/manual_cuda_graph_correctness.py
+Overwriting experiments/manual_cuda_graph_correctness.py
+CELL 11/152: %%writefile bass/fixed_width_pad_assisted_decoding.py
+Overwriting bass/fixed_width_pad_assisted_decoding.py
+CELL 12/152: %%writefile bass/fused_ragged_attention.py
+Overwriting bass/fused_ragged_attention.py
+CELL 13/152: %%writefile bass/split_assisted_decoding.py
+Overwriting bass/split_assisted_decoding.py
+CELL 14/152: ## Legacy shortest-prefix BATCH diagnostic
+CELL 15/152: %%writefile legacy/__init__.py
+Overwriting legacy/__init__.py
+CELL 16/152: %%writefile legacy/batch_shortest_prefix_diagnostic.py
+Overwriting legacy/batch_shortest_prefix_diagnostic.py
+CELL 17/152: ## Dual-GPU correctness-suite worker
+CELL 18/152: %%writefile experiments/__init__.py
+Overwriting experiments/__init__.py
+CELL 19/152: %%writefile experiments/dual_gpu.py
+Overwriting experiments/dual_gpu.py
+CELL 20/152: %%writefile experiments/dual_gpu_worker.py
+Overwriting experiments/dual_gpu_worker.py
+CELL 21/152: %%writefile experiments/correctness_common.py
+Overwriting experiments/correctness_common.py
+CELL 22/152: %%writefile experiments/split_controlled_semantics.py
+Overwriting experiments/split_controlled_semantics.py
+
+CELL 23/152: %%writefile experiments/split_assistant_cache_validation.py
+Overwriting experiments/split_assistant_cache_validation.py
+CELL 24/152: %%writefile experiments/split_isolation_invariants.py
+Overwriting experiments/split_isolation_invariants.py
+CELL 25/152: %%writefile experiments/causal_offset_oracle.py
+Overwriting experiments/causal_offset_oracle.py
+CELL 26/152: %%writefile experiments/split_correctness_32.py
+Overwriting experiments/split_correctness_32.py
+CELL 27/152: %%writefile experiments/mismatch_evidence_32.py
+Overwriting experiments/mismatch_evidence_32.py
+
+CELL 28/152: import os
+HUMANEVAL MAIN FIXED-DRAFT TIMING: Modal A100 80GB Qwen2.5-14B/0.5B BF16; AR/PAD/fused SPLIT greedy, BS2/4/8/16, fixed gammas=2/3/4/5 plus adaptive, 256 max new tokens first 160 tasks, one repetition; eager forwards; no manual CUDA Graph; PAD/SPLIT acceptance logging on
+CELL 29/152: ## Optional focused trace inputs
+CELL 30/152: %%writefile experiments/trace_humaneval_first8.py
+Overwriting experiments/trace_humaneval_first8.py
+CELL 31/152: from pathlib import Path
+Focused trace input check skipped.
+CELL 32/152: ## Reuse frozen Qwen HumanEval inputs
+CELL 33/152: %%writefile experiments/all_humaneval_164_inputs.py
+Overwriting experiments/all_humaneval_164_inputs.py
+CELL 34/152: from pathlib import Path
+Using frozen HumanEval inputs:
+ experiments/frozen_humaneval_all164_7b.json
+CELL 35/152: **Performance note:** `timing_benchmark` and `split_attention_microbenchmark` are deliberately exclu
+CELL 36/152: ## Load Qwen2.5 models
+CELL 37/152: from transformers import AutoModelForCausalLM, AutoTokenizer
+Target device: cuda:0
+Assistant device: cuda:0
+Attention backend: sdpa model dtype: torch.bfloat16
+CELL 38/152: ## Assisted-decoding defaults
+CELL 39/152: import copy
+CELL 40/152: ## Patch usage
+CELL 41/152: import copy
+Patch usage generation skipped by the selected run profile.
+CELL 42/152: ## Experiment control
+CELL 43/152: import os
+Enabled experiments: ['humaneval_pass1', 'timing_benchmark']
+Continue after experiment failure: False
+  [disabled] correctness_bs1: Recovered 32-prompt suite: first 8 requests at batch size 1
+  [disabled] correctness_bs4: Recovered 32-prompt suite: next 8 requests in batches of 4
+  [disabled] correctness_bs8: Recovered 32-prompt suite: final 16 requests in batches of 8
+  [disabled] case0_diagnostic: AR/upstream/BATCH/PAD first-mismatch diagnostic at token 14
+  [disabled] mismatch_diagnostic: Two-pass BS4 first-mismatch diagnostic for cases 12-15
+  [disabled] mismatch_evidence_32: All-32 first-mismatch logits, cache, geometry, and attention evidence
+  [disabled] pad_stopping: Physical width versus per-request EOS/output-limit diagnostic
+  [disabled] acceptance_semantics: Natural correction, bonus, and cache catch-up assertions
+  [disabled] assistant_cache_validation: Assistant K/V value and synchronization oracle
+  [disabled] sequence_comparison: 32-prompt AR/BATCH/PAD/SPLIT side-by-side text comparison
+  [disabled] flow_diagnostic: Upstream/PAD/SPLIT tensor and attention-flow trace
+  [disabled] controlled_rejection_eos: Controlled rejection and three EOS-source cases
+  [disabled] pad_remaining_invariants: Cache reset, K/V poisoning, permutation, and mixed batch
+  [disabled] causal_offset_oracle: Per-request attention reference for drafting and verification offsets
+  [disabled] split_controlled_semantics: Direct SPLIT rejection, EOS, bonus, and cache-catch-up cases
+  [disabled] split_assistant_cache_validation: Assistant K/V value oracle with SPLIT active
+  [disabled] split_isolation_invariants: SPLIT invalid-tail poisoning and batch permutation isolation
+  [disabled] split_correctness_32: Complete 32-input exact-token SPLIT correctness suite
+  [disabled] adaptive_draft_length: BASS Algorithm 1 transitions and PAD/SPLIT changing-gamma correctness
+  [disabled] adaptive_fixed_regression: Fixed-gamma output regression with adaptive mode disabled
+  [disabled] adaptive_bs8_benchmark: Required PAD BS8 development gamma sweep and adaptive test comparison
+  [disabled] split_attention_microbenchmark: PAD/SPLIT/reference attention timing and custom-CUDA need assessment
+  [disabled] split_compaction_regression: SPLIT shared-index K/V/mask compaction versus boolean-index reference
+  [disabled] split_attention_ablations: SPLIT full-mask, view-slice, native-GQA, and stream comparisons
+  [disabled] split_fused_ragged_validation: Opt-in fused SPLIT attention value, causal, and latency validation
+  [disabled] split_fused_profile: Profile current and fused SPLIT attention on identical HumanEval batches
+  [disabled] split_view_slice_validation: Zero-copy K/V view-slice mask, controlled, isolation, and causal-offset oracles
+  [disabled] split_single_stream_32: Controlled, isolation, causal, and 32-prompt full-mask single-stream comparison
+  [disabled] split_full_mask_mismatch: Two-pass first-mismatch logits, cache, and attention evidence for full-mask SPLIT
+  [disabled] split_full_mask_suite: Existing SPLIT invariants under full-mask attention plus 32-prompt comparison
+  [disabled] split_full_mask_text_comparison: 32-prompt AR/compact/full-mask SPLIT text and token-ID comparison
+  [disabled] split_full_mask_cache_diagnostic: Compare baseline and full-mask SPLIT assistant K/V oracle on the same model pair
+  [disabled] padding_warning_regression: Finished-row PAD placeholder and right-padding warning regression
+  [disabled] unprofiled_first_round_timing: Unprofiled first-round AR/PAD timing and acceptance wait
+  [ENABLED ] timing_benchmark: Configurable main/trace timing experiment
+  [disabled] manual_cuda_graph_correctness: Greedy AR/PAD manual CUDA Graph equivalence and replay preflight
+  [disabled] acceptance_dual_mode: PAD acceptance lengths on sampled and greedy HumanEval runs
+  [disabled] pad_sampling_oracle: Controlled per-row speculative sampling distribution and rejection check
+  [ENABLED ] humaneval_pass1: Score saved AR/PAD HumanEval completions and render timing/pass@1 table
+  [disabled] two_dataset_trace: Greedy PAD/BATCH traces and acceptance on frozen XSum and HumanEval
+  [disabled] gpu_phase_summary: GPU phase and CUDA kernel execution breakdown
+  [disabled] first_round_profile_report: AR/PAD first-round and later-round trace breakdown
+  [disabled] performance_tables: Render assignment main and attention tables plus figures
+  [disabled] cli_interface_smoke: Committed bass_cli interface smoke test
+  [disabled] qwen3b_focused_timing: Qwen2.5-3B focused end-to-end timing
+CELL 44/152: ## EXPERIMENT: Manual CUDA Graph AR/PAD correctness preflight
+CELL 45/152: %%experiment manual_cuda_graph_correctness
+SKIP EXPERIMENT: manual_cuda_graph_correctness
+CELL 46/152: ## EXPERIMENT: SPLIT shared-index compaction regression
+CELL 47/152: %%experiment split_compaction_regression
+SKIP EXPERIMENT: split_compaction_regression
+CELL 48/152: ## EXPERIMENT: SPLIT zero-copy K/V view-slice validation
+CELL 49/152: %%writefile experiments/split_view_slice_validation.py
+Overwriting experiments/split_view_slice_validation.py
+CELL 50/152: %%experiment split_view_slice_validation
+SKIP EXPERIMENT: split_view_slice_validation
+CELL 51/152: ## EXPERIMENT: SPLIT attention ablations
+CELL 52/152: %%writefile experiments/split_attention_ablations.py
+Overwriting experiments/split_attention_ablations.py
+CELL 53/152: %%experiment split_attention_ablations
+SKIP EXPERIMENT: split_attention_ablations
+CELL 54/152: ## EXPERIMENT: opt-in fused ragged SPLIT attention
+CELL 55/152: %%writefile experiments/split_fused_ragged_validation.py
+Overwriting experiments/split_fused_ragged_validation.py
+CELL 56/152: %%experiment split_fused_ragged_validation
+SKIP EXPERIMENT: split_fused_ragged_validation
+CELL 57/152: ## EXPERIMENT: SPLIT full-mask first-mismatch evidence
+CELL 58/152: %%writefile experiments/split_full_mask_mismatch.py
+Overwriting experiments/split_full_mask_mismatch.py
+CELL 59/152: %%experiment split_full_mask_mismatch
+SKIP EXPERIMENT: split_full_mask_mismatch
+CELL 60/152: ## Focused acceptance-semantics test
+CELL 61/152: ### EXPERIMENT: Run correction, bonus, and post-bonus cache-catch-up assertions
+CELL 62/152: %%experiment acceptance_semantics
+SKIP EXPERIMENT: acceptance_semantics
+CELL 63/152: ## EXPERIMENT: Independent assistant KV-cache validation
+CELL 64/152: %%experiment assistant_cache_validation
+SKIP EXPERIMENT: assistant_cache_validation
+CELL 65/152: ## EXPERIMENT: AR / BATCH / PAD / fixed-width PAD / SPLIT exact-token comparison
+CELL 66/152: %%experiment sequence_comparison
+SKIP EXPERIMENT: sequence_comparison
+CELL 67/152: ## EXPERIMENT: Focused upstream / PAD / SPLIT flow diagnostic
+CELL 68/152: %%experiment flow_diagnostic
+SKIP EXPERIMENT: flow_diagnostic
+CELL 69/152: ## EXPERIMENT: Controlled rejection and EOS acceptance tests
+CELL 70/152: %%experiment controlled_rejection_eos
+SKIP EXPERIMENT: controlled_rejection_eos
+CELL 71/152: ## EXPERIMENT: Focused PAD cache-isolation and mixed-advancement tests
+CELL 72/152: %%experiment pad_remaining_invariants
+SKIP EXPERIMENT: pad_remaining_invariants
+CELL 73/152: ## Recovered original 32-prompt exact-token correctness suite
+CELL 74/152: # Shared batch-1 / batch-4 / batch-8 correctness harness.
+CELL 75/152: ### EXPERIMENT: Correctness — batch size 1
+CELL 76/152: %%experiment correctness_bs1
+SKIP EXPERIMENT: correctness_bs1
+CELL 77/152: ### EXPERIMENT: Correctness — batch size 4
+CELL 78/152: %%experiment correctness_bs4
+SKIP EXPERIMENT: correctness_bs4
+CELL 79/152: ### EXPERIMENT: Correctness — batch size 8
+CELL 80/152: %%experiment correctness_bs8
+SKIP EXPERIMENT: correctness_bs8
+CELL 81/152: ## EXPERIMENT: Recovered case-0 first-mismatch diagnostic
+CELL 82/152: %%experiment case0_diagnostic
+SKIP EXPERIMENT: case0_diagnostic
+CELL 83/152: ## EXPERIMENT: Two-pass BS4 first-mismatch diagnosis
+CELL 84/152: %%experiment mismatch_diagnostic
+SKIP EXPERIMENT: mismatch_diagnostic
+
+CELL 85/152: ## EXPERIMENT: All-32 first-mismatch evidence
+CELL 86/152: %%experiment mismatch_evidence_32
+SKIP EXPERIMENT: mismatch_evidence_32
+CELL 87/152: ## EXPERIMENT: Recovered PAD stopping diagnostic
+CELL 88/152: %%experiment pad_stopping
+SKIP EXPERIMENT: pad_stopping
+CELL 89/152: ## EXPERIMENT: Explicit causal-offset oracle
+CELL 90/152: %%experiment causal_offset_oracle
+SKIP EXPERIMENT: causal_offset_oracle
+CELL 91/152: ## EXPERIMENT: Direct SPLIT controlled semantics
+CELL 92/152: %%experiment split_controlled_semantics
+SKIP EXPERIMENT: split_controlled_semantics
+CELL 93/152: ## EXPERIMENT: SPLIT assistant KV-cache validation
+CELL 94/152: %%experiment split_assistant_cache_validation
+SKIP EXPERIMENT: split_assistant_cache_validation
+CELL 95/152: ## EXPERIMENT: SPLIT request-isolation invariants
+CELL 96/152: %%experiment split_isolation_invariants
+SKIP EXPERIMENT: split_isolation_invariants
+CELL 97/152: ## EXPERIMENT: Complete 32-input SPLIT correctness
+CELL 98/152: %%experiment split_correctness_32
+SKIP EXPERIMENT: split_correctness_32
+CELL 99/152: ## EXPERIMENT: SPLIT full-mask broader correctness suite
+CELL 100/152: %%writefile experiments/split_full_mask_suite.py
+Overwriting experiments/split_full_mask_suite.py
+CELL 101/152: %%experiment split_full_mask_suite
+SKIP EXPERIMENT: split_full_mask_suite
+CELL 102/152: ## EXPERIMENT: SPLIT single-stream 32-prompt correctness
+CELL 103/152: %%writefile experiments/split_single_stream_32.py
+Overwriting experiments/split_single_stream_32.py
+
+CELL 104/152: %%experiment split_single_stream_32
+SKIP EXPERIMENT: split_single_stream_32
+CELL 105/152: ## EXPERIMENT: AR / compact SPLIT / full-mask SPLIT text comparison
+CELL 106/152: %%writefile experiments/split_full_mask_text_comparison.py
+Overwriting experiments/split_full_mask_text_comparison.py
+CELL 107/152: %%experiment split_full_mask_text_comparison
+SKIP EXPERIMENT: split_full_mask_text_comparison
+CELL 108/152: ## EXPERIMENT: SPLIT baseline versus full-mask assistant cache oracle
+CELL 109/152: %%experiment split_full_mask_cache_diagnostic
+SKIP EXPERIMENT: split_full_mask_cache_diagnostic
+CELL 110/152: ## EXPERIMENT: BASS Algorithm 1 adaptive draft length
+CELL 111/152: %%experiment adaptive_draft_length
+SKIP EXPERIMENT: adaptive_draft_length
+CELL 112/152: ## EXPERIMENT: Fixed-gamma adaptive-flag regression
+CELL 113/152: %%experiment adaptive_fixed_regression
+SKIP EXPERIMENT: adaptive_fixed_regression
+CELL 114/152: ## EXPERIMENT: SPLIT attention microbenchmark and custom-CUDA need assessment
+CELL 115/152: %%experiment split_attention_microbenchmark
+SKIP EXPERIMENT: split_attention_microbenchmark
+CELL 116/152: ## EXPERIMENT: Required PAD BS8 adaptive development sweep and test comparison
+CELL 117/152: %%experiment adaptive_bs8_benchmark
+SKIP EXPERIMENT: adaptive_bs8_benchmark
+CELL 118/152: ## EXPERIMENT: Finished-row right-padding warning regression
+CELL 119/152: %%experiment padding_warning_regression
+SKIP EXPERIMENT: padding_warning_regression
+CELL 120/152: ## EXPERIMENT: Unprofiled first-round AR/PAD timing
+CELL 121/152: %%experiment unprofiled_first_round_timing
+SKIP EXPERIMENT: unprofiled_first_round_timing
+CELL 122/152: ## EXPERIMENT: Focused compiled PAD/SPLIT attention profile
+CELL 123/152: %%writefile experiments/two_dataset_trace.py
+Overwriting experiments/two_dataset_trace.py
+CELL 124/152: %%experiment two_dataset_trace
+SKIP EXPERIMENT: two_dataset_trace
+CELL 125/152: ## EXPERIMENT: PAD stochastic sampling distribution oracle
+CELL 126/152: %%experiment pad_sampling_oracle
+SKIP EXPERIMENT: pad_sampling_oracle
+CELL 127/152: %%writefile experiments/humaneval_score.py
+Overwriting experiments/humaneval_score.py
+CELL 128/152: %%writefile experiments/prepare_frozen_timing_inputs.py
+Overwriting experiments/prepare_frozen_timing_inputs.py
+CELL 129/152: %%writefile experiments/timing_benchmark.py
+Overwriting experiments/timing_benchmark.py
+CELL 130/152: %%experiment timing_benchmark
+RUN EXPERIMENT: timing_benchmark — Configurable main/trace timing experiment
+Reusing frozen timing inputs: experiments/frozen_humaneval_all164_7b.json
+Frozen timing inputs: experiments/frozen_humaneval_all164_7b.json
+Input SHA256: 51fc771c40aa5fc13f4e4afa43f8d16f4c2f55881a8b092c69cd4ac85b4d3a48
+Similar input lengths: 80 433
+Mixed input lengths (first batch of four): [161, 152, 122, 156]
+RESUME REUSE method=ar gamma=None BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=2 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=3 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=4 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=5 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=2 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=3 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=4 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=5 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad_adaptive gamma=4 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_adaptive gamma=4 BS=2 workload=similar batches=80 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=ar gamma=None BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=2 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=3 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=4 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=5 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=2 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=3 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=4 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=5 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad_adaptive gamma=4 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_adaptive gamma=4 BS=4 workload=similar batches=40 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=ar gamma=None BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=2 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=3 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=4 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=pad gamma=5 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=2 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=3 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=4 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME REUSE method=split_fused_ragged gamma=5 BS=8 workload=similar batches=20 GPU=NVIDIA A100 80GB PCIe
+RESUME RESTART PARTIAL method=pad_adaptive gamma=4 BS=8 batches=13/20
+TIMING PROFILE: main dataset= openai/openai_humaneval/openai_humaneval test streaming selected pairs= [('similar', 2), ('similar', 4), ('similar', 8), ('similar', 16)] test inputs= 160 timed batches/configuration= None repetitions= 1 gammas= (2, 3, 4, 5) compile_mode= None
+RESUME SKIP COMPLETE method=ar gamma=None BS=2 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=2 BS=2 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=3 BS=2 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=4 BS=2 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=5 BS=2 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=2 BS=2 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=3 BS=2 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=4 BS=2 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=5 BS=2 workload=similar
+RESUME SKIP COMPLETE method=pad_adaptive gamma=4 BS=2 workload=similar
+RESUME SKIP COMPLETE method=split_adaptive gamma=4 BS=2 workload=similar
+RESUME SKIP COMPLETE method=ar gamma=None BS=4 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=2 BS=4 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=3 BS=4 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=4 BS=4 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=5 BS=4 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=2 BS=4 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=3 BS=4 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=4 BS=4 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=5 BS=4 workload=similar
+RESUME SKIP COMPLETE method=pad_adaptive gamma=4 BS=4 workload=similar
+RESUME SKIP COMPLETE method=split_adaptive gamma=4 BS=4 workload=similar
+RESUME SKIP COMPLETE method=ar gamma=None BS=8 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=2 BS=8 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=3 BS=8 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=4 BS=8 workload=similar
+RESUME SKIP COMPLETE method=pad gamma=5 BS=8 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=2 BS=8 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=3 BS=8 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=4 BS=8 workload=similar
+RESUME SKIP COMPLETE method=split_fused_ragged gamma=5 BS=8 workload=similar
+WARMUP START method=pad_adaptive gamma=4 batch=8 workload=similar
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] Passing `generation_config` together with generation-related arguments=({'max_new_tokens', 'use_cache', 'min_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+WARMUP COMPLETE method=pad_adaptive gamma=4 batch=8 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_pad_adaptive_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=pad_adaptive gamma=4 batch=8 workload=similar rep=0 e2e_tok/s=123.4234 prefill_tok/s=3230.1224376779764 decode_tok/s=127.07109056755968 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=32382315008
+ACCEPTANCE SUMMARY mode=greedy method=pad_adaptive gamma=4 batch=8 workload=similar rep=0 phase=e2e request_rounds=3504 rounds=897 mean_accepted_draft_length=4.884988584474886 accepted_drafts=17117 proposed_drafts=25544 acceptance_rate=0.6700986533041027 mean_committed_tokens=5.842751141552512 histogram={'0': 537, '1': 331, '2': 232, '3': 239, '4': 197, '5': 132, '6': 193, '7': 145, '8': 1498}
+ACCEPTANCE SUMMARY mode=greedy method=pad_adaptive gamma=4 batch=8 workload=similar rep=0 phase=first request_rounds=160 rounds=20 mean_accepted_draft_length=2.1625 accepted_drafts=346 proposed_drafts=640 acceptance_rate=0.540625 mean_committed_tokens=3.1625 histogram={'0': 59, '3': 58, '4': 43}
+ACCEPTANCE SUMMARY mode=greedy method=pad_adaptive gamma=4 batch=8 workload=similar rep=0 phase=later request_rounds=3344 rounds=877 mean_accepted_draft_length=5.015251196172249 accepted_drafts=16771 proposed_drafts=24904 acceptance_rate=0.6734259556697719 mean_committed_tokens=5.970992822966507 histogram={'0': 478, '1': 331, '2': 232, '3': 181, '4': 154, '5': 132, '6': 193, '7': 145, '8': 1498}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=1 first=4->6 rounds=88 gamma_after_histogram={1: 16, 2: 10, 3: 14, 4: 3, 5: 8, 6: 4, 7: 10, 8: 23}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=2 first=4->6 rounds=34 gamma_after_histogram={2: 2, 3: 1, 4: 3, 5: 2, 6: 3, 7: 4, 8: 19}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=3 first=4->6 rounds=42 gamma_after_histogram={4: 2, 5: 3, 6: 4, 7: 8, 8: 25}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=4 first=4->6 rounds=24 gamma_after_histogram={6: 1, 7: 1, 8: 22}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=5 first=4->3 rounds=62 gamma_after_histogram={3: 1, 5: 2, 7: 11, 8: 48}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=6 first=4->3 rounds=36 gamma_after_histogram={3: 1, 4: 1, 5: 4, 6: 2, 7: 5, 8: 23}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=7 first=4->6 rounds=26 gamma_after_histogram={1: 1, 2: 1, 3: 2, 4: 1, 5: 2, 6: 1, 7: 1, 8: 17}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=8 first=4->6 rounds=34 gamma_after_histogram={3: 1, 5: 2, 6: 1, 7: 4, 8: 26}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=9 first=4->6 rounds=27 gamma_after_histogram={3: 1, 4: 1, 5: 2, 6: 2, 7: 4, 8: 17}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=10 first=4->6 rounds=67 gamma_after_histogram={1: 11, 2: 4, 3: 9, 4: 5, 5: 6, 6: 4, 7: 5, 8: 23}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=11 first=4->6 rounds=38 gamma_after_histogram={4: 1, 5: 1, 6: 3, 7: 3, 8: 30}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=12 first=4->6 rounds=42 gamma_after_histogram={1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 1, 7: 1, 8: 33}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=13 first=4->6 rounds=38 gamma_after_histogram={2: 1, 4: 2, 6: 3, 7: 2, 8: 30}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=14 first=4->6 rounds=66 gamma_after_histogram={1: 6, 2: 4, 3: 10, 4: 4, 5: 5, 6: 4, 7: 4, 8: 29}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=15 first=4->6 rounds=82 gamma_after_histogram={1: 9, 2: 3, 3: 10, 4: 5, 5: 10, 6: 6, 7: 10, 8: 29}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=16 first=4->3 rounds=41 gamma_after_histogram={2: 1, 3: 2, 4: 2, 5: 3, 7: 4, 8: 29}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=17 first=4->6 rounds=51 gamma_after_histogram={4: 1, 5: 3, 6: 3, 7: 6, 8: 38}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=18 first=4->6 rounds=33 gamma_after_histogram={6: 1, 7: 1, 8: 31}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=19 first=4->6 rounds=36 gamma_after_histogram={3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 28}
+ADAPTIVE GAMMA method=pad_adaptive batch=8 workload=similar input_batch=20 first=4->6 rounds=30 gamma_after_histogram={6: 1, 7: 1, 8: 28}
+WARMUP START method=split_adaptive gamma=4 batch=8 workload=similar
+WARMUP COMPLETE method=split_adaptive gamma=4 batch=8 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_split_adaptive_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=split_adaptive gamma=4 batch=8 workload=similar rep=0 e2e_tok/s=130.3770 prefill_tok/s=3056.705847430223 decode_tok/s=135.07385003068936 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=32316286464
+ACCEPTANCE SUMMARY mode=greedy method=split_adaptive gamma=4 batch=8 workload=similar rep=0 phase=e2e request_rounds=3525 rounds=888 mean_accepted_draft_length=4.885673758865249 accepted_drafts=17222 proposed_drafts=25928 acceptance_rate=0.6642240049367479 mean_committed_tokens=5.8434042553191485 histogram={'0': 541, '1': 328, '2': 250, '3': 246, '4': 178, '5': 130, '6': 187, '7': 148, '8': 1517}
+ACCEPTANCE SUMMARY mode=greedy method=split_adaptive gamma=4 batch=8 workload=similar rep=0 phase=first request_rounds=160 rounds=20 mean_accepted_draft_length=2.1625 accepted_drafts=346 proposed_drafts=640 acceptance_rate=0.540625 mean_committed_tokens=3.1625 histogram={'0': 59, '3': 58, '4': 43}
+ACCEPTANCE SUMMARY mode=greedy method=split_adaptive gamma=4 batch=8 workload=similar rep=0 phase=later request_rounds=3365 rounds=868 mean_accepted_draft_length=5.015156017830609 accepted_drafts=16876 proposed_drafts=25288 acceptance_rate=0.6673521037646315 mean_committed_tokens=5.970876671619614 histogram={'0': 482, '1': 328, '2': 250, '3': 188, '4': 135, '5': 130, '6': 187, '7': 148, '8': 1517}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=1 first=4->6 rounds=65 gamma_after_histogram={1: 1, 2: 2, 3: 4, 4: 3, 5: 12, 6: 5, 7: 13, 8: 25}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=2 first=4->6 rounds=33 gamma_after_histogram={2: 1, 4: 1, 5: 1, 6: 2, 7: 5, 8: 23}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=3 first=4->6 rounds=45 gamma_after_histogram={3: 1, 4: 1, 5: 5, 6: 3, 7: 10, 8: 25}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=4 first=4->6 rounds=24 gamma_after_histogram={6: 1, 7: 1, 8: 22}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=5 first=4->3 rounds=69 gamma_after_histogram={1: 2, 2: 3, 3: 5, 4: 3, 5: 4, 7: 7, 8: 45}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=6 first=4->3 rounds=36 gamma_after_histogram={3: 1, 5: 3, 6: 2, 7: 6, 8: 24}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=7 first=4->6 rounds=26 gamma_after_histogram={1: 1, 2: 1, 3: 2, 4: 1, 5: 2, 6: 1, 7: 1, 8: 17}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=8 first=4->6 rounds=57 gamma_after_histogram={1: 2, 2: 3, 3: 4, 4: 4, 5: 2, 6: 3, 7: 6, 8: 33}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=9 first=4->6 rounds=23 gamma_after_histogram={5: 1, 6: 2, 7: 3, 8: 17}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=10 first=4->6 rounds=66 gamma_after_histogram={1: 10, 2: 4, 3: 9, 4: 5, 5: 6, 6: 4, 7: 5, 8: 23}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=11 first=4->6 rounds=52 gamma_after_histogram={2: 1, 3: 3, 4: 3, 5: 6, 6: 4, 7: 5, 8: 30}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=12 first=4->6 rounds=43 gamma_after_histogram={1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 1, 7: 1, 8: 34}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=13 first=4->6 rounds=34 gamma_after_histogram={6: 1, 7: 3, 8: 30}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=14 first=4->6 rounds=59 gamma_after_histogram={1: 4, 2: 5, 3: 6, 4: 3, 5: 3, 6: 4, 7: 6, 8: 28}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=15 first=4->6 rounds=59 gamma_after_histogram={3: 1, 4: 1, 5: 4, 6: 2, 7: 10, 8: 41}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=16 first=4->3 rounds=41 gamma_after_histogram={2: 1, 3: 2, 4: 2, 5: 3, 7: 3, 8: 30}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=17 first=4->6 rounds=59 gamma_after_histogram={1: 3, 2: 1, 3: 4, 5: 3, 6: 2, 7: 9, 8: 37}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=18 first=4->6 rounds=31 gamma_after_histogram={6: 1, 7: 1, 8: 29}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=19 first=4->6 rounds=36 gamma_after_histogram={3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 27}
+ADAPTIVE GAMMA method=split_adaptive batch=8 workload=similar input_batch=20 first=4->6 rounds=30 gamma_after_histogram={6: 1, 7: 1, 8: 28}
+WARMUP START method=ar gamma=None batch=16 workload=similar
+WARMUP COMPLETE method=ar gamma=None batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_ar_similar_bs16_gnone_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=ar gamma=None batch=16 workload=similar rep=0 e2e_tok/s=147.0326 prefill_tok/s=3774.062761717804 decode_tok/s=154.43282166585607 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33109516800
+WARMUP START method=pad gamma=2 batch=16 workload=similar
+WARMUP COMPLETE method=pad gamma=2 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_pad_similar_bs16_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=pad gamma=2 batch=16 workload=similar rep=0 e2e_tok/s=180.7967 prefill_tok/s=3454.0881718126534 decode_tok/s=191.53428907846188 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33474382336
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=2 batch=16 workload=similar rep=0 phase=e2e request_rounds=7478 rounds=961 mean_accepted_draft_length=1.7210484086654185 accepted_drafts=12870 proposed_drafts=14950 acceptance_rate=0.8608695652173913 mean_committed_tokens=2.7067397699919766 histogram={'0': 787, '1': 512, '2': 6179}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=2 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=1.275 accepted_drafts=204 proposed_drafts=320 acceptance_rate=0.6375 mean_committed_tokens=2.275 histogram={'0': 58, '2': 102}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=2 batch=16 workload=similar rep=0 phase=later request_rounds=7318 rounds=951 mean_accepted_draft_length=1.7308007652364035 accepted_drafts=12666 proposed_drafts=14630 acceptance_rate=0.8657552973342447 mean_committed_tokens=2.7161792839573655 histogram={'0': 729, '1': 512, '2': 6077}
+WARMUP START method=pad gamma=3 batch=16 workload=similar
+WARMUP COMPLETE method=pad gamma=3 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_pad_similar_bs16_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=pad gamma=3 batch=16 workload=similar rep=0 e2e_tok/s=188.8590 prefill_tok/s=3385.746025647503 decode_tok/s=199.97744871616186 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33586102272
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=3 batch=16 workload=similar rep=0 phase=e2e request_rounds=5944 rounds=785 mean_accepted_draft_length=2.4560901749663526 accepted_drafts=14599 proposed_drafts=17827 acceptance_rate=0.8189263476748752 mean_committed_tokens=3.4353970390309554 histogram={'0': 676, '1': 422, '2': 361, '3': 4485}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=3 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=1.9125 accepted_drafts=306 proposed_drafts=480 acceptance_rate=0.6375 mean_committed_tokens=2.9125 histogram={'0': 58, '3': 102}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=3 batch=16 workload=similar rep=0 phase=later request_rounds=5784 rounds=775 mean_accepted_draft_length=2.47112724757953 accepted_drafts=14293 proposed_drafts=17347 acceptance_rate=0.8239465037182222 mean_committed_tokens=3.449861687413555 histogram={'0': 618, '1': 422, '2': 361, '3': 4383}
+WARMUP START method=pad gamma=4 batch=16 workload=similar
+WARMUP COMPLETE method=pad gamma=4 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_pad_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=pad gamma=4 batch=16 workload=similar rep=0 e2e_tok/s=187.8354 prefill_tok/s=3313.4994911383983 decode_tok/s=198.98044305714313 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33722853888
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=4 batch=16 workload=similar rep=0 phase=e2e request_rounds=4914 rounds=660 mean_accepted_draft_length=3.0964590964590966 accepted_drafts=15216 proposed_drafts=19654 acceptance_rate=0.7741935483870968 mean_committed_tokens=4.071225071225071 histogram={'0': 595, '1': 381, '2': 311, '3': 295, '4': 3332}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=4 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=2.18125 accepted_drafts=349 proposed_drafts=640 acceptance_rate=0.5453125 mean_committed_tokens=3.18125 histogram={'0': 58, '3': 59, '4': 43}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=4 batch=16 workload=similar rep=0 phase=later request_rounds=4754 rounds=650 mean_accepted_draft_length=3.1272612536811106 accepted_drafts=14867 proposed_drafts=19014 acceptance_rate=0.7818975491742927 mean_committed_tokens=4.101177955405974 histogram={'0': 537, '1': 381, '2': 311, '3': 236, '4': 3289}
+WARMUP START method=pad gamma=5 batch=16 workload=similar
+WARMUP COMPLETE method=pad gamma=5 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_pad_similar_bs16_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=pad gamma=5 batch=16 workload=similar rep=0 e2e_tok/s=179.4144 prefill_tok/s=3249.9143947646476 decode_tok/s=189.24302718743857 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33766906880
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=5 batch=16 workload=similar rep=0 phase=e2e request_rounds=4298 rounds=612 mean_accepted_draft_length=3.6796184271754306 accepted_drafts=15815 proposed_drafts=21480 acceptance_rate=0.736266294227188 mean_committed_tokens=4.648906468124709 histogram={'0': 557, '1': 322, '2': 285, '3': 277, '4': 193, '5': 2664}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=5 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=2.4375 accepted_drafts=390 proposed_drafts=800 acceptance_rate=0.4875 mean_committed_tokens=3.4375 histogram={'0': 58, '3': 59, '4': 2, '5': 41}
+ACCEPTANCE SUMMARY mode=greedy method=pad gamma=5 batch=16 workload=similar rep=0 phase=later request_rounds=4138 rounds=602 mean_accepted_draft_length=3.7276462058965683 accepted_drafts=15425 proposed_drafts=20680 acceptance_rate=0.745889748549323 mean_committed_tokens=4.695746737554374 histogram={'0': 499, '1': 322, '2': 285, '3': 218, '4': 191, '5': 2623}
+WARMUP START method=split_fused_ragged gamma=2 batch=16 workload=similar
+WARMUP COMPLETE method=split_fused_ragged gamma=2 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_split_fused_ragged_similar_bs16_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=split_fused_ragged gamma=2 batch=16 workload=similar rep=0 e2e_tok/s=206.9355 prefill_tok/s=3274.786846150189 decode_tok/s=222.90259974623618 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33307850752
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=2 batch=16 workload=similar rep=0 phase=e2e request_rounds=7443 rounds=957 mean_accepted_draft_length=1.7279322853688028 accepted_drafts=12861 proposed_drafts=14883 acceptance_rate=0.864140294295505 mean_committed_tokens=2.7135563616821172 histogram={'0': 759, '1': 507, '2': 6177}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=2 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=1.275 accepted_drafts=204 proposed_drafts=320 acceptance_rate=0.6375 mean_committed_tokens=2.275 histogram={'0': 58, '2': 102}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=2 batch=16 workload=similar rep=0 phase=later request_rounds=7283 rounds=947 mean_accepted_draft_length=1.7378827406288617 accepted_drafts=12657 proposed_drafts=14563 acceptance_rate=0.8691203735494061 mean_committed_tokens=2.723190992722779 histogram={'0': 701, '1': 507, '2': 6075}
+WARMUP START method=split_fused_ragged gamma=3 batch=16 workload=similar
+WARMUP COMPLETE method=split_fused_ragged gamma=3 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_split_fused_ragged_similar_bs16_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=split_fused_ragged gamma=3 batch=16 workload=similar rep=0 e2e_tok/s=202.3420 prefill_tok/s=3197.7100764490697 decode_tok/s=217.11865267537803 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33327725056
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=3 batch=16 workload=similar rep=0 phase=e2e request_rounds=5806 rounds=795 mean_accepted_draft_length=2.4450568377540476 accepted_drafts=14196 proposed_drafts=17411 acceptance_rate=0.8153466199529034 mean_committed_tokens=3.4236996210816395 histogram={'0': 676, '1': 406, '2': 382, '3': 4342}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=3 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=1.9125 accepted_drafts=306 proposed_drafts=480 acceptance_rate=0.6375 mean_committed_tokens=2.9125 histogram={'0': 58, '3': 102}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=3 batch=16 workload=similar rep=0 phase=later request_rounds=5646 rounds=785 mean_accepted_draft_length=2.4601487778958555 accepted_drafts=13890 proposed_drafts=16931 acceptance_rate=0.8203886362294017 mean_committed_tokens=3.4381863266029047 histogram={'0': 618, '1': 406, '2': 382, '3': 4240}
+WARMUP START method=split_fused_ragged gamma=4 batch=16 workload=similar
+WARMUP COMPLETE method=split_fused_ragged gamma=4 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_split_fused_ragged_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=split_fused_ragged gamma=4 batch=16 workload=similar rep=0 e2e_tok/s=209.1143 prefill_tok/s=3122.080910158641 decode_tok/s=224.8202737998504 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33539474432
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=4 batch=16 workload=similar rep=0 phase=e2e request_rounds=4954 rounds=664 mean_accepted_draft_length=3.121719822365765 accepted_drafts=15465 proposed_drafts=19805 acceptance_rate=0.7808634183287049 mean_committed_tokens=4.095276544206702 histogram={'0': 581, '1': 378, '2': 304, '3': 285, '4': 3406}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=4 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=2.1875 accepted_drafts=350 proposed_drafts=640 acceptance_rate=0.546875 mean_committed_tokens=3.1875 histogram={'0': 58, '3': 58, '4': 44}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=4 batch=16 workload=similar rep=0 phase=later request_rounds=4794 rounds=654 mean_accepted_draft_length=3.1528994576554026 accepted_drafts=15115 proposed_drafts=19165 acceptance_rate=0.7886772762848944 mean_committed_tokens=4.125573633708803 histogram={'0': 523, '1': 378, '2': 304, '3': 227, '4': 3362}
+WARMUP START method=split_fused_ragged gamma=5 batch=16 workload=similar
+WARMUP COMPLETE method=split_fused_ragged gamma=5 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_split_fused_ragged_similar_bs16_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=split_fused_ragged gamma=5 batch=16 workload=similar rep=0 e2e_tok/s=211.7324 prefill_tok/s=3078.1712535400666 decode_tok/s=228.01125704968482 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33600094720
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=5 batch=16 workload=similar rep=0 phase=e2e request_rounds=4265 rounds=574 mean_accepted_draft_length=3.7294255568581476 accepted_drafts=15906 proposed_drafts=21313 acceptance_rate=0.7463050720217708 mean_committed_tokens=4.699648300117233 histogram={'0': 529, '1': 312, '2': 277, '3': 245, '4': 205, '5': 2697}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=5 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=2.44375 accepted_drafts=391 proposed_drafts=800 acceptance_rate=0.48875 mean_committed_tokens=3.44375 histogram={'0': 58, '3': 58, '4': 3, '5': 41}
+ACCEPTANCE SUMMARY mode=greedy method=split_fused_ragged gamma=5 batch=16 workload=similar rep=0 phase=later request_rounds=4105 rounds=564 mean_accepted_draft_length=3.779537149817296 accepted_drafts=15515 proposed_drafts=20513 acceptance_rate=0.7563496319407205 mean_committed_tokens=4.748599269183922 histogram={'0': 471, '1': 312, '2': 277, '3': 187, '4': 202, '5': 2656}
+WARMUP START method=pad_adaptive gamma=4 batch=16 workload=similar
+WARMUP COMPLETE method=pad_adaptive gamma=4 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_pad_adaptive_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=pad_adaptive gamma=4 batch=16 workload=similar rep=0 e2e_tok/s=170.0502 prefill_tok/s=3313.601947544452 decode_tok/s=178.4638053768359 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=34047231488
+ACCEPTANCE SUMMARY mode=greedy method=pad_adaptive gamma=4 batch=16 workload=similar rep=0 phase=e2e request_rounds=3450 rounds=540 mean_accepted_draft_length=4.972753623188406 accepted_drafts=17156 proposed_drafts=25754 acceptance_rate=0.666148947736274 mean_committed_tokens=5.92927536231884 histogram={'0': 505, '1': 300, '2': 245, '3': 238, '4': 194, '5': 122, '6': 189, '7': 124, '8': 1533}
+ACCEPTANCE SUMMARY mode=greedy method=pad_adaptive gamma=4 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=2.18125 accepted_drafts=349 proposed_drafts=640 acceptance_rate=0.5453125 mean_committed_tokens=3.18125 histogram={'0': 58, '3': 59, '4': 43}
+ACCEPTANCE SUMMARY mode=greedy method=pad_adaptive gamma=4 batch=16 workload=similar rep=0 phase=later request_rounds=3290 rounds=530 mean_accepted_draft_length=5.108510638297872 accepted_drafts=16807 proposed_drafts=25114 acceptance_rate=0.6692283188659711 mean_committed_tokens=6.0629179331306995 histogram={'0': 447, '1': 300, '2': 245, '3': 179, '4': 151, '5': 122, '6': 189, '7': 124, '8': 1533}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=1 first=4->6 rounds=52 gamma_after_histogram={3: 2, 4: 2, 5: 5, 6: 3, 7: 7, 8: 33}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=2 first=4->6 rounds=42 gamma_after_histogram={4: 2, 5: 2, 6: 3, 7: 6, 8: 29}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=3 first=4->3 rounds=60 gamma_after_histogram={3: 1, 5: 2, 7: 7, 8: 50}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=4 first=4->6 rounds=32 gamma_after_histogram={5: 1, 6: 1, 7: 4, 8: 26}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=5 first=4->6 rounds=65 gamma_after_histogram={1: 8, 2: 6, 3: 10, 4: 5, 5: 3, 6: 3, 7: 4, 8: 26}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=6 first=4->6 rounds=57 gamma_after_histogram={2: 1, 4: 2, 5: 4, 6: 3, 7: 7, 8: 40}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=7 first=4->6 rounds=62 gamma_after_histogram={1: 3, 2: 5, 3: 5, 4: 5, 5: 4, 6: 4, 7: 3, 8: 33}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=8 first=4->6 rounds=77 gamma_after_histogram={1: 9, 2: 4, 3: 6, 4: 3, 5: 4, 6: 4, 7: 7, 8: 40}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=9 first=4->6 rounds=50 gamma_after_histogram={4: 1, 5: 2, 6: 3, 7: 5, 8: 39}
+ADAPTIVE GAMMA method=pad_adaptive batch=16 workload=similar input_batch=10 first=4->6 rounds=43 gamma_after_histogram={3: 1, 4: 1, 5: 3, 6: 3, 7: 5, 8: 30}
+WARMUP START method=split_adaptive gamma=4 batch=16 workload=similar
+WARMUP COMPLETE method=split_adaptive gamma=4 batch=16 workload=similar
+HUMANEVAL COMPLETIONS: /kaggle/working/bass_humaneval_split_adaptive_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.jsonl
+TIMING method=split_adaptive gamma=4 batch=16 workload=similar rep=0 e2e_tok/s=179.6982 prefill_tok/s=3155.5898207496234 decode_tok/s=190.28386170023512 manual_graph_replays=None manual_graph_captures=None manual_graph_capture_retries=None exact_pending peak=33936204800
+ACCEPTANCE SUMMARY mode=greedy method=split_adaptive gamma=4 batch=16 workload=similar rep=0 phase=e2e request_rounds=3448 rounds=559 mean_accepted_draft_length=4.917053364269141 accepted_drafts=16954 proposed_drafts=25679 acceptance_rate=0.6602282020327894 mean_committed_tokens=5.8738399071925755 histogram={'0': 522, '1': 316, '2': 244, '3': 237, '4': 189, '5': 117, '6': 179, '7': 128, '8': 1516}
+ACCEPTANCE SUMMARY mode=greedy method=split_adaptive gamma=4 batch=16 workload=similar rep=0 phase=first request_rounds=160 rounds=10 mean_accepted_draft_length=2.1875 accepted_drafts=350 proposed_drafts=640 acceptance_rate=0.546875 mean_committed_tokens=3.1875 histogram={'0': 58, '3': 58, '4': 44}
+ACCEPTANCE SUMMARY mode=greedy method=split_adaptive gamma=4 batch=16 workload=similar rep=0 phase=later request_rounds=3288 rounds=549 mean_accepted_draft_length=5.049878345498784 accepted_drafts=16604 proposed_drafts=25039 acceptance_rate=0.6631255241822757 mean_committed_tokens=6.00456204379562 histogram={'0': 464, '1': 316, '2': 244, '3': 179, '4': 145, '5': 117, '6': 179, '7': 128, '8': 1516}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=1 first=4->6 rounds=50 gamma_after_histogram={3: 1, 4: 2, 5: 3, 6: 4, 7: 6, 8: 34}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=2 first=4->6 rounds=43 gamma_after_histogram={3: 1, 4: 1, 5: 5, 6: 3, 7: 7, 8: 26}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=3 first=4->3 rounds=63 gamma_after_histogram={3: 1, 5: 2, 7: 10, 8: 50}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=4 first=4->6 rounds=56 gamma_after_histogram={1: 3, 2: 1, 3: 4, 4: 1, 5: 5, 6: 2, 7: 6, 8: 34}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=5 first=4->6 rounds=66 gamma_after_histogram={1: 10, 2: 4, 3: 9, 4: 5, 5: 6, 6: 3, 7: 4, 8: 25}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=6 first=4->6 rounds=44 gamma_after_histogram={1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 1, 7: 1, 8: 35}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=7 first=4->6 rounds=61 gamma_after_histogram={1: 4, 2: 4, 3: 7, 4: 2, 5: 2, 6: 2, 7: 4, 8: 36}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=8 first=4->6 rounds=78 gamma_after_histogram={1: 9, 2: 4, 3: 6, 4: 4, 5: 5, 6: 6, 7: 8, 8: 36}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=9 first=4->6 rounds=58 gamma_after_histogram={1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 3, 7: 7, 8: 42}
+ADAPTIVE GAMMA method=split_adaptive batch=16 workload=similar input_batch=10 first=4->6 rounds=40 gamma_after_histogram={5: 2, 6: 2, 7: 4, 8: 32}
+Timing results: /kaggle/working/bass_main_humaneval_gamma_2_3_4_5_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance_timing_results.json
+Raw timing batches: /kaggle/working/bass_main_humaneval_gamma_2_3_4_5_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance_timing_results.raw_batches.jsonl
+TIMING SUMMARY ar gamma=None BS=2 similar median=33.2789 tok/s prefill=4214.0758 prompt_tok/s decode=33.3837 output_tok/s range=[33.27894082881179, 33.27894082881179] speedup=1.0000 exact_AR=True
+TIMING SUMMARY pad gamma=2 BS=2 similar median=39.9930 tok/s prefill=2392.4898 prompt_tok/s decode=40.2165 output_tok/s range=[39.99299104507101, 39.99299104507101] speedup=1.2018 exact_AR=False
+TIMING SUMMARY pad gamma=3 BS=2 similar median=41.0747 tok/s prefill=2060.8353 prompt_tok/s decode=41.2844 output_tok/s range=[41.074704498992496, 41.074704498992496] speedup=1.2343 exact_AR=False
+TIMING SUMMARY pad gamma=4 BS=2 similar median=41.3284 tok/s prefill=1802.0177 prompt_tok/s decode=41.6267 output_tok/s range=[41.32843446679883, 41.32843446679883] speedup=1.2419 exact_AR=False
+TIMING SUMMARY pad gamma=5 BS=2 similar median=40.7737 tok/s prefill=1589.3948 prompt_tok/s decode=41.1507 output_tok/s range=[40.77372075683736, 40.77372075683736] speedup=1.2252 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=2 BS=2 similar median=41.0992 tok/s prefill=2302.6202 prompt_tok/s decode=41.3941 output_tok/s range=[41.09918918996992, 41.09918918996992] speedup=1.2350 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=3 BS=2 similar median=43.1770 tok/s prefill=2010.6168 prompt_tok/s decode=43.4883 output_tok/s range=[43.17702529207562, 43.17702529207562] speedup=1.2974 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=4 BS=2 similar median=42.9158 tok/s prefill=1769.1830 prompt_tok/s decode=43.3081 output_tok/s range=[42.915844668992264, 42.915844668992264] speedup=1.2896 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=5 BS=2 similar median=43.5732 tok/s prefill=1610.1761 prompt_tok/s decode=44.0628 output_tok/s range=[43.57315285024492, 43.57315285024492] speedup=1.3093 exact_AR=False
+TIMING SUMMARY pad_adaptive gamma=4 BS=2 similar median=40.5637 tok/s prefill=1789.2303 prompt_tok/s decode=40.8409 output_tok/s range=[40.56367867643647, 40.56367867643647] speedup=1.2189 exact_AR=False
+TIMING SUMMARY split_adaptive gamma=4 BS=2 similar median=41.9938 tok/s prefill=1757.8435 prompt_tok/s decode=42.3517 output_tok/s range=[41.99375871488984, 41.99375871488984] speedup=1.2619 exact_AR=False
+TIMING SUMMARY ar gamma=None BS=4 similar median=54.7173 tok/s prefill=4193.9825 prompt_tok/s decode=55.2948 output_tok/s range=[54.71730595013659, 54.71730595013659] speedup=1.0000 exact_AR=True
+TIMING SUMMARY pad gamma=2 BS=4 similar median=63.9791 tok/s prefill=3010.7186 prompt_tok/s decode=64.7544 output_tok/s range=[63.97909777013854, 63.97909777013854] speedup=1.1693 exact_AR=False
+TIMING SUMMARY pad gamma=3 BS=4 similar median=66.4227 tok/s prefill=2733.0360 prompt_tok/s decode=67.1492 output_tok/s range=[66.42272153751924, 66.42272153751924] speedup=1.2139 exact_AR=False
+TIMING SUMMARY pad gamma=4 BS=4 similar median=64.8603 tok/s prefill=2500.9535 prompt_tok/s decode=65.5881 output_tok/s range=[64.86031955159218, 64.86031955159218] speedup=1.1854 exact_AR=False
+TIMING SUMMARY pad gamma=5 BS=4 similar median=66.5581 tok/s prefill=2324.4197 prompt_tok/s decode=67.4363 output_tok/s range=[66.55808074857445, 66.55808074857445] speedup=1.2164 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=2 BS=4 similar median=63.7521 tok/s prefill=2871.0253 prompt_tok/s decode=64.5982 output_tok/s range=[63.7521469225982, 63.7521469225982] speedup=1.1651 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=3 BS=4 similar median=68.8349 tok/s prefill=2611.9983 prompt_tok/s decode=69.7939 output_tok/s range=[68.83494959209249, 68.83494959209249] speedup=1.2580 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=4 BS=4 similar median=68.4266 tok/s prefill=2429.1339 prompt_tok/s decode=69.4264 output_tok/s range=[68.42656406249517, 68.42656406249517] speedup=1.2505 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=5 BS=4 similar median=67.0699 tok/s prefill=2240.8684 prompt_tok/s decode=68.0800 output_tok/s range=[67.06986165156975, 67.06986165156975] speedup=1.2258 exact_AR=False
+TIMING SUMMARY pad_adaptive gamma=4 BS=4 similar median=62.1041 tok/s prefill=2519.1761 prompt_tok/s decode=62.6771 output_tok/s range=[62.104082461968176, 62.104082461968176] speedup=1.1350 exact_AR=False
+TIMING SUMMARY split_adaptive gamma=4 BS=4 similar median=65.1287 tok/s prefill=2416.3526 prompt_tok/s decode=65.9569 output_tok/s range=[65.12866227849072, 65.12866227849072] speedup=1.1903 exact_AR=False
+TIMING SUMMARY ar gamma=None BS=8 similar median=88.6918 tok/s prefill=4077.8184 prompt_tok/s decode=90.7318 output_tok/s range=[88.6918476865896, 88.6918476865896] speedup=1.0000 exact_AR=True
+TIMING SUMMARY pad gamma=2 BS=8 similar median=104.6542 tok/s prefill=3408.5575 prompt_tok/s decode=107.3589 output_tok/s range=[104.65424364156749, 104.65424364156749] speedup=1.1800 exact_AR=False
+TIMING SUMMARY pad gamma=3 BS=8 similar median=106.0472 tok/s prefill=3230.5482 prompt_tok/s decode=108.6045 output_tok/s range=[106.04720836140739, 106.04720836140739] speedup=1.1957 exact_AR=False
+TIMING SUMMARY pad gamma=4 BS=8 similar median=110.9967 tok/s prefill=3057.4513 prompt_tok/s decode=113.9673 output_tok/s range=[110.99668099002453, 110.99668099002453] speedup=1.2515 exact_AR=False
+TIMING SUMMARY pad gamma=5 BS=8 similar median=105.8562 tok/s prefill=2905.3340 prompt_tok/s decode=108.4655 output_tok/s range=[105.85619156698756, 105.85619156698756] speedup=1.1935 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=2 BS=8 similar median=111.4960 tok/s prefill=3200.8001 prompt_tok/s decode=115.0469 output_tok/s range=[111.49597429281, 111.49597429281] speedup=1.2571 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=3 BS=8 similar median=112.0041 tok/s prefill=3023.3236 prompt_tok/s decode=115.3647 output_tok/s range=[112.00411145931459, 112.00411145931459] speedup=1.2628 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=4 BS=8 similar median=112.1623 tok/s prefill=2880.9048 prompt_tok/s decode=115.5477 output_tok/s range=[112.16231108209581, 112.16231108209581] speedup=1.2646 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=5 BS=8 similar median=112.7925 tok/s prefill=2767.0905 prompt_tok/s decode=116.3550 output_tok/s range=[112.7925029431315, 112.7925029431315] speedup=1.2717 exact_AR=False
+TIMING SUMMARY pad_adaptive gamma=4 BS=8 similar median=123.4234 tok/s prefill=3230.1224 prompt_tok/s decode=127.0711 output_tok/s range=[123.42341182650485, 123.42341182650485] speedup=1.3916 exact_AR=False
+TIMING SUMMARY split_adaptive gamma=4 BS=8 similar median=130.3770 tok/s prefill=3056.7058 prompt_tok/s decode=135.0739 output_tok/s range=[130.3770365933838, 130.3770365933838] speedup=1.4700 exact_AR=False
+TIMING SUMMARY ar gamma=None BS=16 similar median=147.0326 tok/s prefill=3774.0628 prompt_tok/s decode=154.4328 output_tok/s range=[147.0325872936382, 147.0325872936382] speedup=1.0000 exact_AR=True
+TIMING SUMMARY pad gamma=2 BS=16 similar median=180.7967 tok/s prefill=3454.0882 prompt_tok/s decode=191.5343 output_tok/s range=[180.79674493731562, 180.79674493731562] speedup=1.2296 exact_AR=False
+TIMING SUMMARY pad gamma=3 BS=16 similar median=188.8590 tok/s prefill=3385.7460 prompt_tok/s decode=199.9774 output_tok/s range=[188.85900855559646, 188.85900855559646] speedup=1.2845 exact_AR=False
+TIMING SUMMARY pad gamma=4 BS=16 similar median=187.8354 tok/s prefill=3313.4995 prompt_tok/s decode=198.9804 output_tok/s range=[187.83544456239164, 187.83544456239164] speedup=1.2775 exact_AR=False
+TIMING SUMMARY pad gamma=5 BS=16 similar median=179.4144 tok/s prefill=3249.9144 prompt_tok/s decode=189.2430 output_tok/s range=[179.41438946520745, 179.41438946520745] speedup=1.2202 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=2 BS=16 similar median=206.9355 tok/s prefill=3274.7868 prompt_tok/s decode=222.9026 output_tok/s range=[206.93549914662998, 206.93549914662998] speedup=1.4074 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=3 BS=16 similar median=202.3420 tok/s prefill=3197.7101 prompt_tok/s decode=217.1187 output_tok/s range=[202.3420469814304, 202.3420469814304] speedup=1.3762 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=4 BS=16 similar median=209.1143 tok/s prefill=3122.0809 prompt_tok/s decode=224.8203 output_tok/s range=[209.11432075188551, 209.11432075188551] speedup=1.4222 exact_AR=False
+TIMING SUMMARY split_fused_ragged gamma=5 BS=16 similar median=211.7324 tok/s prefill=3078.1713 prompt_tok/s decode=228.0113 output_tok/s range=[211.73243841402308, 211.73243841402308] speedup=1.4400 exact_AR=False
+TIMING SUMMARY pad_adaptive gamma=4 BS=16 similar median=170.0502 tok/s prefill=3313.6019 prompt_tok/s decode=178.4638 output_tok/s range=[170.05016140033513, 170.05016140033513] speedup=1.1565 exact_AR=False
+TIMING SUMMARY split_adaptive gamma=4 BS=16 similar median=179.6982 tok/s prefill=3155.5898 prompt_tok/s decode=190.2839 output_tok/s range=[179.69815441824102, 179.69815441824102] speedup=1.2222 exact_AR=False
+TIMING RESULTS ARE NOT CORRECTNESS-QUALIFIED: [('pad', 2, 'similar'), ('pad', 2, 'similar'), ('pad', 2, 'similar'), ('pad', 2, 'similar'), ('split_fused_ragged', 2, 'similar'), ('split_fused_ragged', 2, 'similar'), ('split_fused_ragged', 2, 'similar'), ('split_fused_ragged', 2, 'similar'), ('pad_adaptive', 2, 'similar'), ('split_adaptive', 2, 'similar'), ('pad', 4, 'similar'), ('pad', 4, 'similar'), ('pad', 4, 'similar'), ('pad', 4, 'similar'), ('split_fused_ragged', 4, 'similar'), ('split_fused_ragged', 4, 'similar'), ('split_fused_ragged', 4, 'similar'), ('split_fused_ragged', 4, 'similar'), ('pad_adaptive', 4, 'similar'), ('split_adaptive', 4, 'similar'), ('pad', 8, 'similar'), ('pad', 8, 'similar'), ('pad', 8, 'similar'), ('pad', 8, 'similar'), ('split_fused_ragged', 8, 'similar'), ('split_fused_ragged', 8, 'similar'), ('split_fused_ragged', 8, 'similar'), ('split_fused_ragged', 8, 'similar'), ('pad_adaptive', 8, 'similar'), ('split_adaptive', 8, 'similar'), ('pad', 16, 'similar'), ('pad', 16, 'similar'), ('pad', 16, 'similar'), ('pad', 16, 'similar'), ('split_fused_ragged', 16, 'similar'), ('split_fused_ragged', 16, 'similar'), ('split_fused_ragged', 16, 'similar'), ('split_fused_ragged', 16, 'similar'), ('pad_adaptive', 16, 'similar'), ('split_adaptive', 16, 'similar')]
+PASS EXPERIMENT: timing_benchmark
+CELL 131/152: ## EXPERIMENT: PAD acceptance lengths for sampled and greedy HumanEval
+CELL 132/152: %%experiment acceptance_dual_mode
+SKIP EXPERIMENT: acceptance_dual_mode
+CELL 133/152: ## EXPERIMENT: HumanEval pass@1 and combined timing report
+CELL 134/152: %%experiment humaneval_pass1
+RUN EXPERIMENT: humaneval_pass1 — Score saved AR/PAD HumanEval completions and render timing/pass@1 table
+HUMANEVAL SCORE MODE greedy
+HUMANEVAL SCORE START ar BS=2 rep=0
+Reading samples...
+Running test suites...
+0it [00:00, ?it/s]160it [00:00, 6150.46it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  1%|          | 1/160 [00:00<00:18,  8.79it/s]
+  4%|▍         | 6/160 [00:00<00:04, 31.67it/s]  8%|▊         | 12/160 [00:00<00:03, 37.83it/s]
+ 11%|█         | 17/160 [00:00<00:03, 39.90it/s] 14%|█▍        | 22/160 [00:00<00:03, 42.56it/s]
+ 18%|█▊        | 28/160 [00:00<00:02, 45.87it/s] 21%|██        | 33/160 [00:00<00:02, 45.48it/s]
+ 24%|██▍       | 39/160 [00:00<00:02, 44.12it/s] 28%|██▊       | 44/160 [00:01<00:02, 45.03it/s]
+ 31%|███       | 49/160 [00:01<00:02, 45.38it/s] 34%|███▍      | 54/160 [00:01<00:02, 46.08it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 45.55it/s] 40%|████      | 64/160 [00:01<00:02, 42.34it/s]
+ 43%|████▎     | 69/160 [00:01<00:02, 42.55it/s] 46%|████▋     | 74/160 [00:01<00:01, 43.32it/s]
+ 49%|████▉     | 79/160 [00:01<00:01, 43.42it/s] 52%|█████▎    | 84/160 [00:01<00:01, 43.57it/s]
+ 56%|█████▌    | 89/160 [00:02<00:01, 42.46it/s] 59%|█████▉    | 94/160 [00:02<00:01, 43.93it/s]
+ 62%|██████▏   | 99/160 [00:02<00:01, 40.32it/s] 66%|██████▌   | 105/160 [00:02<00:01, 44.75it/s]
+ 69%|██████▉   | 110/160 [00:02<00:01, 43.60it/s] 72%|███████▏  | 115/160 [00:02<00:00, 45.23it/s]
+ 75%|███████▌  | 120/160 [00:02<00:00, 44.02it/s] 78%|███████▊  | 125/160 [00:02<00:00, 43.00it/s]
+ 82%|████████▏ | 131/160 [00:03<00:00, 45.82it/s] 85%|████████▌ | 136/160 [00:03<00:00, 43.86it/s]
+ 88%|████████▊ | 141/160 [00:03<00:00, 44.08it/s] 91%|█████████▏| 146/160 [00:03<00:00, 43.74it/s]
+ 94%|█████████▍| 151/160 [00:03<00:00, 44.37it/s] 98%|█████████▊| 156/160 [00:03<00:00, 42.28it/s]100%|██████████| 160/160 [00:03<00:00, 43.57it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17248.53it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_ar_similar_bs2_gnone_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE ar BS=2 rep=0 pass@1=123/160 (76.88%)
+HUMANEVAL SCORE START pad BS=2 rep=0
+Reading samples...
+Running test suites...
+0it [00:00, ?it/s]160it [00:00, 3525.05it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 39.15it/s]
+  6%|▋         | 10/160 [00:00<00:03, 42.08it/s]  9%|▉         | 15/160 [00:00<00:03, 43.20it/s]
+ 12%|█▎        | 20/160 [00:00<00:03, 38.64it/s] 16%|█▌        | 25/160 [00:00<00:03, 41.90it/s]
+ 19%|█▉        | 30/160 [00:00<00:02, 43.63it/s] 22%|██▏       | 35/160 [00:00<00:02, 42.43it/s]
+ 25%|██▌       | 40/160 [00:00<00:02, 44.13it/s] 28%|██▊       | 45/160 [00:01<00:02, 43.37it/s]
+ 31%|███▏      | 50/160 [00:01<00:02, 41.39it/s] 34%|███▍      | 55/160 [00:01<00:02, 42.69it/s]
+ 38%|███▊      | 60/160 [00:01<00:02, 44.26it/s] 41%|████      | 65/160 [00:01<00:02, 43.60it/s]
+ 44%|████▍     | 71/160 [00:01<00:01, 45.15it/s] 48%|████▊     | 76/160 [00:01<00:01, 43.61it/s]
+ 51%|█████     | 81/160 [00:01<00:01, 40.78it/s] 54%|█████▍    | 86/160 [00:02<00:01, 41.17it/s]
+ 57%|█████▋    | 91/160 [00:02<00:01, 43.26it/s] 60%|██████    | 96/160 [00:02<00:01, 40.50it/s]
+ 63%|██████▎   | 101/160 [00:02<00:01, 41.21it/s] 66%|██████▋   | 106/160 [00:02<00:01, 41.01it/s]
+ 69%|██████▉   | 111/160 [00:02<00:01, 41.27it/s] 72%|███████▎  | 116/160 [00:02<00:01, 42.72it/s]
+ 76%|███████▌  | 121/160 [00:02<00:01, 38.02it/s] 78%|███████▊  | 125/160 [00:03<00:00, 35.69it/s]
+ 81%|████████  | 129/160 [00:03<00:00, 35.09it/s] 83%|████████▎ | 133/160 [00:03<00:00, 32.97it/s]
+ 86%|████████▌ | 137/160 [00:03<00:00, 32.92it/s] 88%|████████▊ | 141/160 [00:03<00:00, 33.12it/s]
+ 91%|█████████ | 145/160 [00:03<00:00, 34.32it/s] 93%|█████████▎| 149/160 [00:03<00:00, 32.55it/s]
+ 96%|█████████▌| 153/160 [00:03<00:00, 31.35it/s] 98%|█████████▊| 157/160 [00:04<00:00, 31.70it/s]100%|██████████| 160/160 [00:04<00:00, 38.93it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs2_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=2 rep=0 pass@1=121/160 (75.62%)
+HUMANEVAL SCORE START pad BS=2 rep=0
+Reading samples...
+Running test suites...
+100%|██████████| 160/160 [00:00<00:00, 8346.98it/s]
+0it [00:00, ?it/s]160it [00:00, 4429.60it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+  1%|▏         | 2/160 [00:00<00:10, 15.27it/s]  4%|▍         | 7/160 [00:00<00:04, 32.07it/s]
+  7%|▋         | 11/160 [00:00<00:04, 32.11it/s]  9%|▉         | 15/160 [00:00<00:04, 32.51it/s]
+ 12%|█▏        | 19/160 [00:00<00:04, 29.19it/s] 14%|█▍        | 23/160 [00:00<00:04, 30.09it/s]
+ 17%|█▋        | 27/160 [00:00<00:04, 29.82it/s] 19%|█▉        | 31/160 [00:01<00:04, 29.83it/s]
+ 22%|██▏       | 35/160 [00:01<00:04, 31.01it/s] 24%|██▍       | 39/160 [00:01<00:03, 32.02it/s]
+ 27%|██▋       | 43/160 [00:01<00:03, 32.54it/s] 29%|██▉       | 47/160 [00:01<00:03, 33.45it/s]
+ 32%|███▏      | 51/160 [00:01<00:03, 34.32it/s] 34%|███▍      | 55/160 [00:01<00:02, 35.37it/s]
+ 37%|███▋      | 59/160 [00:01<00:03, 33.61it/s] 39%|███▉      | 63/160 [00:01<00:02, 35.08it/s]
+ 42%|████▏     | 67/160 [00:02<00:03, 30.60it/s] 44%|████▍     | 71/160 [00:02<00:02, 31.65it/s]
+ 48%|████▊     | 76/160 [00:02<00:02, 34.09it/s] 50%|█████     | 80/160 [00:02<00:02, 35.46it/s]
+ 52%|█████▎    | 84/160 [00:02<00:02, 35.69it/s] 55%|█████▌    | 88/160 [00:02<00:02, 34.75it/s]
+ 57%|█████▊    | 92/160 [00:02<00:02, 33.42it/s] 60%|██████    | 96/160 [00:02<00:01, 32.85it/s]
+ 62%|██████▎   | 100/160 [00:03<00:01, 31.35it/s] 65%|██████▌   | 104/160 [00:03<00:01, 31.67it/s]
+ 68%|██████▊   | 108/160 [00:03<00:01, 30.79it/s] 71%|███████   | 113/160 [00:03<00:01, 33.16it/s]
+ 74%|███████▍  | 118/160 [00:03<00:01, 32.40it/s] 76%|███████▋  | 122/160 [00:03<00:01, 33.00it/s]
+ 79%|███████▉  | 126/160 [00:03<00:01, 33.19it/s] 81%|████████▏ | 130/160 [00:03<00:00, 33.78it/s]
+ 84%|████████▍ | 134/160 [00:04<00:00, 34.58it/s] 86%|████████▋ | 138/160 [00:04<00:00, 31.51it/s]
+ 89%|████████▉ | 142/160 [00:04<00:00, 30.72it/s] 91%|█████████▏| 146/160 [00:04<00:00, 30.02it/s]
+ 94%|█████████▍| 150/160 [00:04<00:00, 29.62it/s] 96%|█████████▌| 153/160 [00:04<00:00, 28.51it/s]
+ 98%|█████████▊| 156/160 [00:04<00:00, 27.86it/s]100%|██████████| 160/160 [00:04<00:00, 32.06it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 8985.47it/s]
+0it [00:00, ?it/s]160it [00:00, 2740.19it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs2_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=2 rep=0 pass@1=121/160 (75.62%)
+HUMANEVAL SCORE START pad BS=2 rep=0
+Reading samples...
+Running test suites...
+  1%|▏         | 2/160 [00:00<00:08, 19.47it/s]  3%|▎         | 5/160 [00:00<00:06, 22.72it/s]
+  6%|▌         | 9/160 [00:00<00:05, 26.41it/s]  9%|▉         | 14/160 [00:00<00:04, 30.65it/s]
+ 11%|█▏        | 18/160 [00:00<00:04, 33.28it/s] 14%|█▍        | 22/160 [00:00<00:04, 32.13it/s]
+ 16%|█▋        | 26/160 [00:00<00:04, 28.50it/s] 19%|█▉        | 30/160 [00:01<00:04, 28.79it/s]
+ 21%|██▏       | 34/160 [00:01<00:04, 30.70it/s] 24%|██▍       | 38/160 [00:01<00:03, 32.93it/s]
+ 26%|██▋       | 42/160 [00:01<00:03, 32.37it/s] 29%|██▉       | 46/160 [00:01<00:03, 30.57it/s]
+ 31%|███▏      | 50/160 [00:01<00:03, 30.13it/s] 34%|███▍      | 54/160 [00:01<00:03, 29.73it/s]
+ 36%|███▋      | 58/160 [00:01<00:03, 31.75it/s] 39%|███▉      | 62/160 [00:02<00:03, 29.71it/s]
+ 41%|████▏     | 66/160 [00:02<00:03, 28.15it/s] 44%|████▍     | 70/160 [00:02<00:03, 29.63it/s]
+ 46%|████▋     | 74/160 [00:02<00:02, 29.76it/s] 49%|████▉     | 78/160 [00:02<00:02, 29.04it/s]
+ 51%|█████▏    | 82/160 [00:02<00:02, 30.30it/s] 54%|█████▍    | 86/160 [00:02<00:02, 31.50it/s]
+ 56%|█████▋    | 90/160 [00:03<00:02, 29.41it/s] 58%|█████▊    | 93/160 [00:03<00:02, 27.42it/s]
+ 61%|██████    | 97/160 [00:03<00:02, 29.04it/s] 63%|██████▎   | 101/160 [00:03<00:02, 28.66it/s]
+ 66%|██████▌   | 105/160 [00:03<00:01, 28.50it/s] 68%|██████▊   | 109/160 [00:03<00:01, 29.15it/s]
+ 71%|███████   | 113/160 [00:03<00:01, 28.89it/s] 73%|███████▎  | 117/160 [00:03<00:01, 30.95it/s]
+ 76%|███████▌  | 121/160 [00:04<00:01, 32.83it/s] 78%|███████▊  | 125/160 [00:04<00:01, 32.76it/s]
+ 81%|████████  | 129/160 [00:04<00:00, 31.89it/s] 84%|████████▍ | 134/160 [00:04<00:00, 36.04it/s]
+ 86%|████████▋ | 138/160 [00:04<00:00, 36.44it/s] 89%|████████▉ | 142/160 [00:04<00:00, 37.19it/s]
+ 91%|█████████▏| 146/160 [00:04<00:00, 37.65it/s] 94%|█████████▍| 150/160 [00:04<00:00, 38.16it/s]
+ 96%|█████████▋| 154/160 [00:04<00:00, 37.29it/s]100%|██████████| 160/160 [00:05<00:00, 31.97it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16881.46it/s]
+0it [00:00, ?it/s]160it [00:00, 3985.23it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs2_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=2 rep=0 pass@1=119/160 (74.38%)
+HUMANEVAL SCORE START pad BS=2 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 33.47it/s]  6%|▋         | 10/160 [00:00<00:03, 37.88it/s]
+  9%|▉         | 15/160 [00:00<00:03, 42.34it/s] 12%|█▎        | 20/160 [00:00<00:03, 44.63it/s]
+ 16%|█▌        | 25/160 [00:00<00:03, 42.45it/s] 19%|█▉        | 30/160 [00:00<00:03, 42.79it/s]
+ 22%|██▏       | 35/160 [00:00<00:03, 41.59it/s] 25%|██▌       | 40/160 [00:00<00:02, 42.59it/s]
+ 28%|██▊       | 45/160 [00:01<00:02, 40.90it/s] 31%|███▏      | 50/160 [00:01<00:02, 41.45it/s]
+ 34%|███▍      | 55/160 [00:01<00:02, 41.55it/s] 38%|███▊      | 60/160 [00:01<00:02, 40.50it/s]
+ 41%|████      | 65/160 [00:01<00:02, 40.59it/s] 44%|████▍     | 70/160 [00:01<00:02, 39.65it/s]
+ 47%|████▋     | 75/160 [00:01<00:02, 39.63it/s] 50%|█████     | 80/160 [00:01<00:01, 41.10it/s]
+ 53%|█████▎    | 85/160 [00:02<00:01, 41.62it/s] 56%|█████▋    | 90/160 [00:02<00:01, 42.83it/s]
+ 59%|█████▉    | 95/160 [00:02<00:01, 40.79it/s] 63%|██████▎   | 101/160 [00:02<00:01, 42.61it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 43.77it/s] 69%|██████▉   | 111/160 [00:02<00:01, 44.10it/s]
+ 73%|███████▎  | 117/160 [00:02<00:00, 44.48it/s] 76%|███████▋  | 122/160 [00:02<00:00, 45.51it/s]
+ 79%|███████▉  | 127/160 [00:03<00:00, 44.77it/s] 83%|████████▎ | 133/160 [00:03<00:00, 45.39it/s]
+ 87%|████████▋ | 139/160 [00:03<00:00, 44.29it/s] 90%|█████████ | 144/160 [00:03<00:00, 45.62it/s]
+ 94%|█████████▍| 150/160 [00:03<00:00, 46.54it/s] 97%|█████████▋| 155/160 [00:03<00:00, 46.25it/s]100%|██████████| 160/160 [00:03<00:00, 43.44it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17401.95it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs2_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=2 rep=0 pass@1=122/160 (76.25%)
+HUMANEVAL SCORE START split_fused_ragged BS=2 rep=0
+Reading samples...
+Running test suites...
+0it [00:00, ?it/s]160it [00:00, 4404.39it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:04, 33.65it/s]
+  6%|▋         | 10/160 [00:00<00:03, 40.33it/s]  9%|▉         | 15/160 [00:00<00:03, 41.07it/s]
+ 12%|█▎        | 20/160 [00:00<00:03, 40.32it/s] 16%|█▋        | 26/160 [00:00<00:03, 43.20it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 44.94it/s] 22%|██▎       | 36/160 [00:00<00:02, 45.73it/s]
+ 26%|██▌       | 41/160 [00:00<00:02, 44.01it/s] 29%|██▉       | 46/160 [00:01<00:02, 44.98it/s]
+ 32%|███▎      | 52/160 [00:01<00:02, 45.97it/s] 36%|███▌      | 57/160 [00:01<00:02, 46.20it/s]
+ 39%|███▉      | 62/160 [00:01<00:02, 44.83it/s] 42%|████▏     | 67/160 [00:01<00:02, 41.39it/s]
+ 45%|████▌     | 72/160 [00:01<00:02, 41.04it/s] 48%|████▊     | 77/160 [00:01<00:01, 42.03it/s]
+ 51%|█████▏    | 82/160 [00:01<00:01, 41.28it/s] 54%|█████▍    | 87/160 [00:02<00:01, 42.72it/s]
+ 57%|█████▊    | 92/160 [00:02<00:01, 41.24it/s] 61%|██████    | 97/160 [00:02<00:01, 39.74it/s]
+ 64%|██████▍   | 103/160 [00:02<00:01, 42.50it/s] 68%|██████▊   | 109/160 [00:02<00:01, 43.15it/s]
+ 72%|███████▏  | 115/160 [00:02<00:01, 44.69it/s] 75%|███████▌  | 120/160 [00:02<00:01, 39.78it/s]
+ 78%|███████▊  | 125/160 [00:02<00:00, 41.32it/s] 81%|████████▏ | 130/160 [00:03<00:00, 39.97it/s]
+ 84%|████████▍ | 135/160 [00:03<00:00, 40.14it/s] 88%|████████▊ | 141/160 [00:03<00:00, 43.67it/s]
+ 91%|█████████▏| 146/160 [00:03<00:00, 43.86it/s] 94%|█████████▍| 151/160 [00:03<00:00, 40.83it/s]
+ 98%|█████████▊| 156/160 [00:03<00:00, 40.55it/s]100%|██████████| 160/160 [00:03<00:00, 42.40it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16655.63it/s]
+0it [00:00, ?it/s]160it [00:00, 4175.62it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs2_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=2 rep=0 pass@1=119/160 (74.38%)
+HUMANEVAL SCORE START split_fused_ragged BS=2 rep=0
+Reading samples...
+Running test suites...
+  2%|▎         | 4/160 [00:00<00:03, 39.48it/s]  6%|▌         | 9/160 [00:00<00:04, 37.53it/s]
+  9%|▉         | 14/160 [00:00<00:03, 40.54it/s] 12%|█▏        | 19/160 [00:00<00:03, 40.66it/s]
+ 15%|█▌        | 24/160 [00:00<00:03, 40.10it/s] 19%|█▉        | 30/160 [00:00<00:03, 42.65it/s]
+ 22%|██▏       | 35/160 [00:00<00:02, 43.44it/s] 25%|██▌       | 40/160 [00:00<00:02, 41.08it/s]
+ 28%|██▊       | 45/160 [00:01<00:02, 41.68it/s] 31%|███▏      | 50/160 [00:01<00:02, 41.80it/s]
+ 35%|███▌      | 56/160 [00:01<00:02, 45.24it/s] 38%|███▊      | 61/160 [00:01<00:02, 44.41it/s]
+ 41%|████▏     | 66/160 [00:01<00:02, 43.26it/s] 44%|████▍     | 71/160 [00:01<00:02, 43.99it/s]
+ 48%|████▊     | 76/160 [00:01<00:01, 45.10it/s] 51%|█████     | 81/160 [00:01<00:01, 42.92it/s]
+ 54%|█████▍    | 86/160 [00:02<00:01, 44.12it/s] 57%|█████▋    | 91/160 [00:02<00:01, 44.24it/s]
+ 60%|██████    | 96/160 [00:02<00:01, 42.85it/s] 63%|██████▎   | 101/160 [00:02<00:01, 43.16it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 41.94it/s] 69%|██████▉   | 111/160 [00:02<00:01, 43.48it/s]
+ 72%|███████▎  | 116/160 [00:02<00:01, 43.25it/s] 76%|███████▌  | 121/160 [00:02<00:00, 39.95it/s]
+ 79%|███████▉  | 126/160 [00:02<00:00, 40.61it/s] 82%|████████▏ | 131/160 [00:03<00:00, 42.47it/s]
+ 85%|████████▌ | 136/160 [00:03<00:00, 43.85it/s] 88%|████████▊ | 141/160 [00:03<00:00, 39.78it/s]
+ 91%|█████████▏| 146/160 [00:03<00:00, 41.07it/s] 94%|█████████▍| 151/160 [00:03<00:00, 41.77it/s]
+ 98%|█████████▊| 156/160 [00:03<00:00, 41.98it/s]100%|██████████| 160/160 [00:03<00:00, 42.69it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17070.40it/s]
+0it [00:00, ?it/s]160it [00:00, 5129.31it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs2_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=2 rep=0 pass@1=120/160 (75.00%)
+HUMANEVAL SCORE START split_fused_ragged BS=2 rep=0
+Reading samples...
+Running test suites...
+  2%|▎         | 4/160 [00:00<00:04, 32.35it/s]  5%|▌         | 8/160 [00:00<00:04, 35.56it/s]
+  8%|▊         | 12/160 [00:00<00:04, 36.21it/s] 11%|█▏        | 18/160 [00:00<00:03, 41.92it/s]
+ 14%|█▍        | 23/160 [00:00<00:03, 41.82it/s] 18%|█▊        | 28/160 [00:00<00:03, 42.97it/s]
+ 21%|██        | 33/160 [00:00<00:03, 41.81it/s] 24%|██▍       | 38/160 [00:00<00:02, 43.17it/s]
+ 28%|██▊       | 44/160 [00:01<00:02, 44.46it/s] 31%|███       | 49/160 [00:01<00:02, 41.68it/s]
+ 34%|███▍      | 54/160 [00:01<00:02, 42.65it/s] 37%|███▋      | 59/160 [00:01<00:02, 41.00it/s]
+ 40%|████      | 64/160 [00:01<00:02, 42.88it/s] 43%|████▎     | 69/160 [00:01<00:02, 41.39it/s]
+ 47%|████▋     | 75/160 [00:01<00:01, 42.59it/s] 50%|█████     | 80/160 [00:01<00:01, 43.33it/s]
+ 53%|█████▎    | 85/160 [00:02<00:01, 39.66it/s] 56%|█████▋    | 90/160 [00:02<00:01, 40.75it/s]
+ 59%|█████▉    | 95/160 [00:02<00:01, 41.95it/s] 63%|██████▎   | 101/160 [00:02<00:01, 44.15it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 41.72it/s] 69%|██████▉   | 111/160 [00:02<00:01, 42.81it/s]
+ 72%|███████▎  | 116/160 [00:02<00:01, 43.72it/s] 76%|███████▌  | 121/160 [00:02<00:00, 44.48it/s]
+ 79%|███████▉  | 126/160 [00:02<00:00, 44.19it/s] 82%|████████▏ | 131/160 [00:03<00:00, 42.67it/s]
+ 86%|████████▌ | 137/160 [00:03<00:00, 46.04it/s] 89%|████████▉ | 142/160 [00:03<00:00, 45.90it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 46.49it/s] 95%|█████████▌| 152/160 [00:03<00:00, 45.52it/s]
+ 98%|█████████▊| 157/160 [00:03<00:00, 46.18it/s]100%|██████████| 160/160 [00:03<00:00, 43.28it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17726.47it/s]
+0it [00:00, ?it/s]160it [00:00, 5291.20it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs2_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=2 rep=0 pass@1=119/160 (74.38%)
+HUMANEVAL SCORE START split_fused_ragged BS=2 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 33.54it/s]  6%|▋         | 10/160 [00:00<00:03, 38.48it/s]
+  9%|▉         | 15/160 [00:00<00:03, 41.57it/s] 13%|█▎        | 21/160 [00:00<00:02, 46.69it/s]
+ 16%|█▋        | 26/160 [00:00<00:02, 47.27it/s] 20%|██        | 32/160 [00:00<00:02, 46.37it/s]
+ 23%|██▎       | 37/160 [00:00<00:02, 44.68it/s] 27%|██▋       | 43/160 [00:00<00:02, 47.43it/s]
+ 30%|███       | 48/160 [00:01<00:02, 46.50it/s] 33%|███▎      | 53/160 [00:01<00:02, 45.59it/s]
+ 36%|███▋      | 58/160 [00:01<00:02, 44.94it/s] 40%|████      | 64/160 [00:01<00:02, 43.70it/s]
+ 43%|████▎     | 69/160 [00:01<00:02, 44.45it/s] 47%|████▋     | 75/160 [00:01<00:01, 44.47it/s]
+ 50%|█████     | 80/160 [00:01<00:01, 45.15it/s] 53%|█████▎    | 85/160 [00:01<00:01, 45.23it/s]
+ 56%|█████▋    | 90/160 [00:02<00:01, 43.94it/s] 59%|█████▉    | 95/160 [00:02<00:01, 43.63it/s]
+ 63%|██████▎   | 101/160 [00:02<00:01, 44.96it/s] 66%|██████▋   | 106/160 [00:02<00:01, 44.26it/s]
+ 70%|███████   | 112/160 [00:02<00:01, 44.33it/s] 73%|███████▎  | 117/160 [00:02<00:00, 45.25it/s]
+ 76%|███████▋  | 122/160 [00:02<00:00, 45.46it/s] 79%|███████▉  | 127/160 [00:02<00:00, 45.14it/s]
+ 82%|████████▎ | 132/160 [00:02<00:00, 45.62it/s] 86%|████████▌ | 137/160 [00:03<00:00, 46.33it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 45.50it/s] 92%|█████████▏| 147/160 [00:03<00:00, 43.50it/s]
+ 95%|█████████▌| 152/160 [00:03<00:00, 44.27it/s] 98%|█████████▊| 157/160 [00:03<00:00, 43.20it/s]100%|██████████| 160/160 [00:03<00:00, 45.21it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16537.42it/s]
+0it [00:00, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs2_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=2 rep=0 pass@1=120/160 (75.00%)
+HUMANEVAL SCORE START pad_adaptive BS=2 rep=0
+Reading samples...
+Running test suites...
+160it [00:00, 4356.90it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  2%|▎         | 4/160 [00:00<00:03, 39.77it/s]
+  6%|▌         | 9/160 [00:00<00:04, 36.90it/s]  9%|▉         | 14/160 [00:00<00:03, 40.22it/s]
+ 12%|█▏        | 19/160 [00:00<00:03, 43.46it/s] 15%|█▌        | 24/160 [00:00<00:03, 43.86it/s]
+ 18%|█▊        | 29/160 [00:00<00:02, 43.91it/s] 21%|██▏       | 34/160 [00:00<00:02, 42.45it/s]
+ 24%|██▍       | 39/160 [00:00<00:02, 42.38it/s] 28%|██▊       | 44/160 [00:01<00:02, 43.96it/s]
+ 31%|███       | 49/160 [00:01<00:02, 41.21it/s] 34%|███▍      | 54/160 [00:01<00:02, 43.26it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 44.98it/s] 40%|████      | 64/160 [00:01<00:02, 40.87it/s]
+ 44%|████▍     | 70/160 [00:01<00:02, 40.95it/s] 47%|████▋     | 75/160 [00:01<00:02, 42.08it/s]
+ 50%|█████     | 80/160 [00:01<00:01, 42.57it/s] 53%|█████▎    | 85/160 [00:02<00:01, 41.88it/s]
+ 57%|█████▋    | 91/160 [00:02<00:01, 42.28it/s] 60%|██████    | 96/160 [00:02<00:01, 43.31it/s]
+ 63%|██████▎   | 101/160 [00:02<00:01, 42.26it/s] 67%|██████▋   | 107/160 [00:02<00:01, 41.36it/s]
+ 70%|███████   | 112/160 [00:02<00:01, 42.88it/s] 73%|███████▎  | 117/160 [00:02<00:00, 44.07it/s]
+ 76%|███████▋  | 122/160 [00:02<00:00, 43.72it/s] 79%|███████▉  | 127/160 [00:02<00:00, 45.20it/s]
+ 82%|████████▎ | 132/160 [00:03<00:00, 41.88it/s] 86%|████████▋ | 138/160 [00:03<00:00, 43.55it/s]
+ 90%|█████████ | 144/160 [00:03<00:00, 41.91it/s] 93%|█████████▎| 149/160 [00:03<00:00, 43.72it/s]
+ 96%|█████████▋| 154/160 [00:03<00:00, 45.22it/s] 99%|█████████▉| 159/160 [00:03<00:00, 46.28it/s]100%|██████████| 160/160 [00:03<00:00, 43.29it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 18491.88it/s]
+0it [00:00, ?it/s]160it [00:00, 5338.81it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_adaptive_similar_bs2_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad_adaptive BS=2 rep=0 pass@1=120/160 (75.00%)
+HUMANEVAL SCORE START split_adaptive BS=2 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 33.19it/s]  6%|▋         | 10/160 [00:00<00:04, 36.76it/s]
+ 10%|█         | 16/160 [00:00<00:03, 44.69it/s] 13%|█▎        | 21/160 [00:00<00:03, 43.88it/s]
+ 16%|█▋        | 26/160 [00:00<00:03, 42.72it/s] 19%|█▉        | 31/160 [00:00<00:03, 41.80it/s]
+ 22%|██▎       | 36/160 [00:00<00:02, 43.28it/s] 26%|██▌       | 41/160 [00:00<00:02, 45.13it/s]
+ 29%|██▉       | 46/160 [00:01<00:02, 45.48it/s] 32%|███▏      | 51/160 [00:01<00:02, 43.49it/s]
+ 35%|███▌      | 56/160 [00:01<00:02, 44.56it/s] 38%|███▊      | 61/160 [00:01<00:02, 44.07it/s]
+ 41%|████▏     | 66/160 [00:01<00:02, 43.60it/s] 45%|████▌     | 72/160 [00:01<00:01, 45.20it/s]
+ 48%|████▊     | 77/160 [00:01<00:01, 42.57it/s] 52%|█████▏    | 83/160 [00:01<00:01, 44.26it/s]
+ 55%|█████▌    | 88/160 [00:02<00:01, 44.22it/s] 58%|█████▊    | 93/160 [00:02<00:01, 43.02it/s]
+ 61%|██████▏   | 98/160 [00:02<00:01, 44.39it/s] 64%|██████▍   | 103/160 [00:02<00:01, 42.14it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 45.94it/s] 71%|███████▏  | 114/160 [00:02<00:01, 45.99it/s]
+ 74%|███████▍  | 119/160 [00:02<00:00, 41.63it/s] 78%|███████▊  | 125/160 [00:02<00:00, 41.27it/s]
+ 82%|████████▏ | 131/160 [00:03<00:00, 45.24it/s] 85%|████████▌ | 136/160 [00:03<00:00, 44.01it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 44.14it/s] 92%|█████████▏| 147/160 [00:03<00:00, 44.39it/s]
+ 96%|█████████▌| 153/160 [00:03<00:00, 45.48it/s] 99%|█████████▉| 158/160 [00:03<00:00, 46.27it/s]100%|██████████| 160/160 [00:03<00:00, 44.23it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17039.19it/s]
+0it [00:00, ?it/s]160it [00:00, 3817.32it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_adaptive_similar_bs2_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_adaptive BS=2 rep=0 pass@1=120/160 (75.00%)
+HUMANEVAL SCORE START ar BS=4 rep=0
+Reading samples...
+Running test suites...
+  2%|▎         | 4/160 [00:00<00:03, 39.03it/s]  5%|▌         | 8/160 [00:00<00:03, 38.47it/s]
+  8%|▊         | 13/160 [00:00<00:03, 38.76it/s] 11%|█▏        | 18/160 [00:00<00:03, 40.11it/s]
+ 15%|█▌        | 24/160 [00:00<00:02, 45.38it/s] 19%|█▉        | 30/160 [00:00<00:02, 44.62it/s]
+ 22%|██▏       | 35/160 [00:00<00:02, 44.42it/s] 25%|██▌       | 40/160 [00:00<00:02, 44.35it/s]
+ 29%|██▉       | 46/160 [00:01<00:02, 45.82it/s] 32%|███▏      | 51/160 [00:01<00:02, 44.02it/s]
+ 35%|███▌      | 56/160 [00:01<00:02, 45.41it/s] 38%|███▊      | 61/160 [00:01<00:02, 45.50it/s]
+ 41%|████▏     | 66/160 [00:01<00:02, 46.25it/s] 44%|████▍     | 71/160 [00:01<00:01, 45.59it/s]
+ 48%|████▊     | 77/160 [00:01<00:01, 44.63it/s] 51%|█████▏    | 82/160 [00:01<00:01, 45.48it/s]
+ 55%|█████▌    | 88/160 [00:01<00:01, 46.69it/s] 58%|█████▊    | 93/160 [00:02<00:01, 45.91it/s]
+ 61%|██████▏   | 98/160 [00:02<00:01, 44.69it/s] 65%|██████▌   | 104/160 [00:02<00:01, 47.27it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 43.80it/s] 71%|███████▏  | 114/160 [00:02<00:01, 45.28it/s]
+ 75%|███████▌  | 120/160 [00:02<00:00, 44.27it/s] 79%|███████▉  | 126/160 [00:02<00:00, 46.69it/s]
+ 82%|████████▏ | 131/160 [00:02<00:00, 44.58it/s] 85%|████████▌ | 136/160 [00:03<00:00, 44.72it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 44.63it/s] 92%|█████████▎| 148/160 [00:03<00:00, 45.51it/s]
+ 96%|█████████▌| 153/160 [00:03<00:00, 45.22it/s]100%|██████████| 160/160 [00:03<00:00, 45.54it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17635.63it/s]
+0it [00:00, ?it/s]160it [00:00, 3985.68it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_ar_similar_bs4_gnone_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE ar BS=4 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START pad BS=4 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 36.65it/s]  6%|▋         | 10/160 [00:00<00:03, 42.76it/s]
+ 10%|█         | 16/160 [00:00<00:03, 46.46it/s] 13%|█▎        | 21/160 [00:00<00:03, 45.52it/s]
+ 16%|█▋        | 26/160 [00:00<00:03, 43.95it/s] 20%|██        | 32/160 [00:00<00:02, 48.47it/s]
+ 23%|██▎       | 37/160 [00:00<00:02, 48.44it/s] 26%|██▋       | 42/160 [00:00<00:02, 48.68it/s]
+ 29%|██▉       | 47/160 [00:01<00:02, 48.92it/s] 33%|███▎      | 53/160 [00:01<00:02, 50.77it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 49.12it/s] 40%|████      | 64/160 [00:01<00:01, 48.45it/s]
+ 44%|████▍     | 70/160 [00:01<00:01, 50.89it/s] 48%|████▊     | 76/160 [00:01<00:01, 48.82it/s]
+ 51%|█████▏    | 82/160 [00:01<00:01, 48.86it/s] 54%|█████▍    | 87/160 [00:01<00:01, 48.04it/s]
+ 57%|█████▊    | 92/160 [00:01<00:01, 47.66it/s] 61%|██████    | 97/160 [00:02<00:01, 47.03it/s]
+ 64%|██████▍   | 103/160 [00:02<00:01, 48.74it/s] 68%|██████▊   | 109/160 [00:02<00:01, 48.66it/s]
+ 72%|███████▏  | 115/160 [00:02<00:00, 49.25it/s] 76%|███████▌  | 121/160 [00:02<00:00, 49.88it/s]
+ 79%|███████▉  | 127/160 [00:02<00:00, 48.40it/s] 84%|████████▍ | 134/160 [00:02<00:00, 49.34it/s]
+ 88%|████████▊ | 140/160 [00:02<00:00, 49.98it/s] 91%|█████████▏| 146/160 [00:03<00:00, 49.31it/s]
+ 96%|█████████▌| 153/160 [00:03<00:00, 52.45it/s]100%|██████████| 160/160 [00:03<00:00, 56.84it/s]100%|██████████| 160/160 [00:03<00:00, 49.43it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 8743.48it/s]
+0it [00:00, ?it/s]160it [00:00, 4054.52it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs4_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=4 rep=0 pass@1=121/160 (75.62%)
+HUMANEVAL SCORE START pad BS=4 rep=0
+Reading samples...
+Running test suites...
+  4%|▍         | 6/160 [00:00<00:03, 43.47it/s]  8%|▊         | 13/160 [00:00<00:02, 50.18it/s]
+ 12%|█▏        | 19/160 [00:00<00:03, 45.97it/s] 16%|█▌        | 25/160 [00:00<00:02, 49.78it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 51.50it/s] 23%|██▎       | 37/160 [00:00<00:02, 47.44it/s]
+ 27%|██▋       | 43/160 [00:00<00:02, 50.28it/s] 31%|███       | 49/160 [00:01<00:02, 47.39it/s]
+ 34%|███▍      | 54/160 [00:01<00:02, 46.68it/s] 38%|███▊      | 60/160 [00:01<00:02, 48.12it/s]
+ 41%|████      | 65/160 [00:01<00:02, 47.26it/s] 44%|████▍     | 70/160 [00:01<00:01, 47.84it/s]
+ 47%|████▋     | 75/160 [00:01<00:01, 48.21it/s] 50%|█████     | 80/160 [00:01<00:01, 48.52it/s]
+ 53%|█████▎    | 85/160 [00:01<00:01, 48.85it/s] 56%|█████▋    | 90/160 [00:01<00:01, 48.37it/s]
+ 60%|██████    | 96/160 [00:01<00:01, 50.78it/s] 64%|██████▍   | 102/160 [00:02<00:01, 46.24it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 46.41it/s] 72%|███████▏  | 115/160 [00:02<00:00, 47.36it/s]
+ 76%|███████▌  | 121/160 [00:02<00:00, 43.75it/s] 81%|████████  | 129/160 [00:02<00:00, 46.77it/s]
+ 84%|████████▍ | 134/160 [00:02<00:00, 45.51it/s] 88%|████████▊ | 140/160 [00:02<00:00, 47.21it/s]
+ 91%|█████████▏| 146/160 [00:03<00:00, 48.45it/s] 95%|█████████▌| 152/160 [00:03<00:00, 49.14it/s]
+ 99%|█████████▉| 159/160 [00:03<00:00, 53.98it/s]100%|██████████| 160/160 [00:03<00:00, 48.65it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17377.61it/s]
+0it [00:00, ?it/s]160it [00:00, 4330.61it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 39.12it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs4_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=4 rep=0 pass@1=119/160 (74.38%)
+HUMANEVAL SCORE START pad BS=4 rep=0
+Reading samples...
+Running test suites...
+  7%|▋         | 11/160 [00:00<00:02, 49.87it/s] 11%|█         | 17/160 [00:00<00:03, 47.57it/s]
+ 14%|█▍        | 23/160 [00:00<00:02, 46.05it/s] 18%|█▊        | 28/160 [00:00<00:02, 45.94it/s]
+ 21%|██▏       | 34/160 [00:00<00:02, 47.98it/s] 26%|██▌       | 41/160 [00:00<00:02, 50.32it/s]
+ 29%|██▉       | 47/160 [00:00<00:02, 49.95it/s] 33%|███▎      | 53/160 [00:01<00:02, 48.77it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 47.64it/s] 40%|████      | 64/160 [00:01<00:02, 46.42it/s]
+ 43%|████▎     | 69/160 [00:01<00:01, 45.70it/s] 46%|████▋     | 74/160 [00:01<00:01, 44.97it/s]
+ 49%|████▉     | 79/160 [00:01<00:01, 45.07it/s] 52%|█████▎    | 84/160 [00:01<00:01, 46.25it/s]
+ 56%|█████▋    | 90/160 [00:01<00:01, 48.13it/s] 59%|█████▉    | 95/160 [00:02<00:01, 47.60it/s]
+ 62%|██████▎   | 100/160 [00:02<00:01, 45.81it/s] 66%|██████▌   | 105/160 [00:02<00:01, 46.16it/s]
+ 69%|██████▉   | 110/160 [00:02<00:01, 46.99it/s] 72%|███████▏  | 115/160 [00:02<00:00, 45.87it/s]
+ 76%|███████▌  | 121/160 [00:02<00:00, 47.60it/s] 79%|███████▉  | 126/160 [00:02<00:00, 46.96it/s]
+ 82%|████████▏ | 131/160 [00:02<00:00, 45.24it/s] 86%|████████▌ | 137/160 [00:02<00:00, 44.95it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 45.32it/s] 92%|█████████▎| 148/160 [00:03<00:00, 47.70it/s]
+ 96%|█████████▋| 154/160 [00:03<00:00, 46.91it/s]100%|██████████| 160/160 [00:03<00:00, 47.35it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17291.20it/s]
+0it [00:00, ?it/s]160it [00:00, 3948.51it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs4_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=4 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START pad BS=4 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:03, 39.93it/s]  6%|▋         | 10/160 [00:00<00:03, 42.74it/s]
+  9%|▉         | 15/160 [00:00<00:03, 43.40it/s] 13%|█▎        | 21/160 [00:00<00:03, 42.93it/s]
+ 17%|█▋        | 27/160 [00:00<00:02, 45.97it/s] 21%|██        | 33/160 [00:00<00:02, 47.47it/s]
+ 24%|██▍       | 38/160 [00:00<00:02, 47.59it/s] 27%|██▋       | 43/160 [00:00<00:02, 47.51it/s]
+ 31%|███       | 49/160 [00:01<00:02, 46.66it/s] 34%|███▍      | 55/160 [00:01<00:02, 48.51it/s]
+ 38%|███▊      | 61/160 [00:01<00:01, 51.42it/s] 42%|████▏     | 67/160 [00:01<00:01, 47.62it/s]
+ 46%|████▌     | 73/160 [00:01<00:01, 50.28it/s] 50%|█████     | 80/160 [00:01<00:01, 50.19it/s]
+ 54%|█████▍    | 86/160 [00:01<00:01, 50.97it/s] 57%|█████▊    | 92/160 [00:01<00:01, 51.81it/s]
+ 61%|██████▏   | 98/160 [00:02<00:01, 51.73it/s] 65%|██████▌   | 104/160 [00:02<00:01, 50.99it/s]
+ 69%|██████▉   | 110/160 [00:02<00:01, 48.13it/s] 72%|███████▏  | 115/160 [00:02<00:00, 47.77it/s]
+ 76%|███████▌  | 121/160 [00:02<00:00, 49.93it/s] 79%|███████▉  | 127/160 [00:02<00:00, 50.18it/s]
+ 83%|████████▎ | 133/160 [00:02<00:00, 52.56it/s] 87%|████████▋ | 139/160 [00:02<00:00, 53.60it/s]
+ 91%|█████████ | 145/160 [00:02<00:00, 49.83it/s] 94%|█████████▍| 151/160 [00:03<00:00, 51.44it/s]
+ 98%|█████████▊| 157/160 [00:03<00:00, 51.15it/s]100%|██████████| 160/160 [00:03<00:00, 49.67it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 18205.43it/s]
+0it [00:00, ?it/s]160it [00:00, 4510.03it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs4_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=4 rep=0 pass@1=117/160 (73.12%)
+HUMANEVAL SCORE START split_fused_ragged BS=4 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:03, 41.88it/s]  7%|▋         | 11/160 [00:00<00:03, 48.21it/s]
+ 11%|█         | 17/160 [00:00<00:02, 50.09it/s] 14%|█▍        | 23/160 [00:00<00:02, 50.12it/s]
+ 18%|█▊        | 29/160 [00:00<00:02, 48.50it/s] 21%|██▏       | 34/160 [00:00<00:02, 46.73it/s]
+ 24%|██▍       | 39/160 [00:00<00:02, 46.50it/s] 28%|██▊       | 44/160 [00:00<00:02, 43.89it/s]
+ 31%|███▏      | 50/160 [00:01<00:02, 45.98it/s] 36%|███▌      | 57/160 [00:01<00:02, 45.82it/s]
+ 39%|███▉      | 63/160 [00:01<00:02, 46.29it/s] 43%|████▎     | 69/160 [00:01<00:01, 49.02it/s]
+ 46%|████▋     | 74/160 [00:01<00:01, 47.94it/s] 49%|████▉     | 79/160 [00:01<00:01, 47.41it/s]
+ 53%|█████▎    | 85/160 [00:01<00:01, 49.69it/s] 57%|█████▋    | 91/160 [00:01<00:01, 46.21it/s]
+ 61%|██████    | 97/160 [00:02<00:01, 49.37it/s] 64%|██████▍   | 103/160 [00:02<00:01, 49.83it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 46.47it/s] 71%|███████▏  | 114/160 [00:02<00:01, 45.57it/s]
+ 75%|███████▌  | 120/160 [00:02<00:00, 48.17it/s] 79%|███████▉  | 126/160 [00:02<00:00, 47.65it/s]
+ 82%|████████▏ | 131/160 [00:02<00:00, 45.70it/s] 85%|████████▌ | 136/160 [00:02<00:00, 45.99it/s]
+ 88%|████████▊ | 141/160 [00:02<00:00, 46.02it/s] 92%|█████████▏| 147/160 [00:03<00:00, 46.15it/s]
+ 96%|█████████▌| 153/160 [00:03<00:00, 48.66it/s] 99%|█████████▉| 158/160 [00:03<00:00, 47.32it/s]100%|██████████| 160/160 [00:03<00:00, 47.67it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 18025.96it/s]
+0it [00:00, ?it/s]160it [00:00, 3635.50it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs4_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=4 rep=0 pass@1=119/160 (74.38%)
+HUMANEVAL SCORE START split_fused_ragged BS=4 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 37.49it/s]  7%|▋         | 11/160 [00:00<00:03, 43.19it/s]
+ 10%|█         | 16/160 [00:00<00:03, 40.28it/s] 13%|█▎        | 21/160 [00:00<00:03, 42.09it/s]
+ 17%|█▋        | 27/160 [00:00<00:02, 44.90it/s] 20%|██        | 32/160 [00:00<00:02, 44.73it/s]
+ 23%|██▎       | 37/160 [00:00<00:02, 45.32it/s] 26%|██▋       | 42/160 [00:00<00:02, 46.11it/s]
+ 31%|███       | 49/160 [00:01<00:02, 46.01it/s] 34%|███▍      | 55/160 [00:01<00:02, 46.49it/s]
+ 38%|███▊      | 61/160 [00:01<00:02, 48.97it/s] 41%|████▏     | 66/160 [00:01<00:02, 44.75it/s]
+ 44%|████▍     | 71/160 [00:01<00:01, 45.13it/s] 48%|████▊     | 77/160 [00:01<00:01, 48.95it/s]
+ 51%|█████▏    | 82/160 [00:01<00:01, 46.70it/s] 54%|█████▍    | 87/160 [00:01<00:01, 46.36it/s]
+ 57%|█████▊    | 92/160 [00:02<00:01, 44.63it/s] 61%|██████▏   | 98/160 [00:02<00:01, 47.38it/s]
+ 64%|██████▍   | 103/160 [00:02<00:01, 46.01it/s] 68%|██████▊   | 109/160 [00:02<00:01, 46.80it/s]
+ 72%|███████▏  | 115/160 [00:02<00:00, 45.99it/s] 75%|███████▌  | 120/160 [00:02<00:00, 44.61it/s]
+ 79%|███████▉  | 126/160 [00:02<00:00, 47.84it/s] 82%|████████▏ | 131/160 [00:02<00:00, 46.07it/s]
+ 86%|████████▌ | 137/160 [00:02<00:00, 46.09it/s] 89%|████████▉ | 142/160 [00:03<00:00, 45.85it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 45.61it/s] 95%|█████████▌| 152/160 [00:03<00:00, 44.91it/s]
+ 99%|█████████▉| 158/160 [00:03<00:00, 47.29it/s]100%|██████████| 160/160 [00:03<00:00, 46.17it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 8809.94it/s]
+0it [00:00, ?it/s]160it [00:00, 4439.56it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs4_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=4 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START split_fused_ragged BS=4 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 35.96it/s]  7%|▋         | 11/160 [00:00<00:03, 44.97it/s]
+ 10%|█         | 16/160 [00:00<00:03, 45.11it/s] 13%|█▎        | 21/160 [00:00<00:03, 44.49it/s]
+ 17%|█▋        | 27/160 [00:00<00:02, 44.79it/s] 20%|██        | 32/160 [00:00<00:02, 45.73it/s]
+ 24%|██▍       | 38/160 [00:00<00:02, 48.37it/s] 27%|██▋       | 43/160 [00:00<00:02, 46.64it/s]
+ 30%|███       | 48/160 [00:01<00:02, 43.58it/s] 33%|███▎      | 53/160 [00:01<00:02, 44.90it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 48.40it/s] 40%|████      | 64/160 [00:01<00:01, 48.66it/s]
+ 44%|████▍     | 70/160 [00:01<00:01, 46.76it/s] 47%|████▋     | 75/160 [00:01<00:01, 47.01it/s]
+ 50%|█████     | 80/160 [00:01<00:01, 46.01it/s] 53%|█████▎    | 85/160 [00:01<00:01, 46.22it/s]
+ 57%|█████▋    | 91/160 [00:01<00:01, 49.33it/s] 60%|██████    | 96/160 [00:02<00:01, 47.79it/s]
+ 64%|██████▍   | 102/160 [00:02<00:01, 44.95it/s] 68%|██████▊   | 109/160 [00:02<00:01, 48.61it/s]
+ 72%|███████▎  | 116/160 [00:02<00:00, 47.15it/s] 76%|███████▋  | 122/160 [00:02<00:00, 48.20it/s]
+ 80%|████████  | 128/160 [00:02<00:00, 49.13it/s] 83%|████████▎ | 133/160 [00:02<00:00, 48.09it/s]
+ 87%|████████▋ | 139/160 [00:02<00:00, 46.52it/s] 90%|█████████ | 144/160 [00:03<00:00, 47.19it/s]
+ 93%|█████████▎| 149/160 [00:03<00:00, 45.16it/s] 96%|█████████▋| 154/160 [00:03<00:00, 45.64it/s]100%|██████████| 160/160 [00:03<00:00, 47.20it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17819.67it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs4_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=4 rep=0 pass@1=121/160 (75.62%)
+HUMANEVAL SCORE START split_fused_ragged BS=4 rep=0
+Reading samples...
+Running test suites...
+0it [00:00, ?it/s]160it [00:00, 3770.25it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 43.45it/s]
+  6%|▋         | 10/160 [00:00<00:03, 44.83it/s] 10%|█         | 16/160 [00:00<00:03, 45.68it/s]
+ 13%|█▎        | 21/160 [00:00<00:03, 44.87it/s] 16%|█▋        | 26/160 [00:00<00:02, 46.29it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 45.25it/s] 22%|██▎       | 36/160 [00:00<00:02, 44.67it/s]
+ 26%|██▌       | 41/160 [00:00<00:02, 44.69it/s] 29%|██▉       | 46/160 [00:01<00:02, 45.84it/s]
+ 32%|███▏      | 51/160 [00:01<00:02, 43.59it/s] 35%|███▌      | 56/160 [00:01<00:02, 43.64it/s]
+ 39%|███▉      | 62/160 [00:01<00:02, 45.72it/s] 42%|████▏     | 67/160 [00:01<00:02, 45.84it/s]
+ 45%|████▌     | 72/160 [00:01<00:01, 45.76it/s] 49%|████▉     | 78/160 [00:01<00:01, 44.23it/s]
+ 53%|█████▎    | 85/160 [00:01<00:01, 49.40it/s] 56%|█████▋    | 90/160 [00:01<00:01, 46.04it/s]
+ 59%|█████▉    | 95/160 [00:02<00:01, 45.81it/s] 64%|██████▍   | 102/160 [00:02<00:01, 48.96it/s]
+ 67%|██████▋   | 107/160 [00:02<00:01, 48.67it/s] 70%|███████   | 112/160 [00:02<00:00, 48.53it/s]
+ 73%|███████▎  | 117/160 [00:02<00:00, 48.84it/s] 77%|███████▋  | 123/160 [00:02<00:00, 46.47it/s]
+ 81%|████████  | 129/160 [00:02<00:00, 49.03it/s] 84%|████████▍ | 134/160 [00:02<00:00, 48.59it/s]
+ 88%|████████▊ | 140/160 [00:02<00:00, 50.23it/s] 91%|█████████▏| 146/160 [00:03<00:00, 49.08it/s]
+ 94%|█████████▍| 151/160 [00:03<00:00, 49.24it/s] 98%|█████████▊| 156/160 [00:03<00:00, 48.32it/s]100%|██████████| 160/160 [00:03<00:00, 47.33it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 8612.87it/s]
+0it [00:00, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs4_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=4 rep=0 pass@1=120/160 (75.00%)
+HUMANEVAL SCORE START pad_adaptive BS=4 rep=0
+Reading samples...
+Running test suites...
+160it [00:00, 3844.68it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 44.71it/s]
+  6%|▋         | 10/160 [00:00<00:03, 39.90it/s] 10%|█         | 16/160 [00:00<00:03, 45.63it/s]
+ 13%|█▎        | 21/160 [00:00<00:02, 46.73it/s] 16%|█▋        | 26/160 [00:00<00:02, 45.60it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 44.23it/s] 23%|██▎       | 37/160 [00:00<00:02, 46.43it/s]
+ 27%|██▋       | 43/160 [00:00<00:02, 46.54it/s] 31%|███       | 49/160 [00:01<00:02, 49.45it/s]
+ 34%|███▍      | 54/160 [00:01<00:02, 48.79it/s] 37%|███▋      | 59/160 [00:01<00:02, 48.60it/s]
+ 40%|████      | 64/160 [00:01<00:02, 44.86it/s] 44%|████▍     | 70/160 [00:01<00:01, 46.45it/s]
+ 48%|████▊     | 76/160 [00:01<00:01, 47.76it/s] 51%|█████     | 81/160 [00:01<00:01, 47.51it/s]
+ 54%|█████▍    | 87/160 [00:01<00:01, 46.48it/s] 57%|█████▊    | 92/160 [00:01<00:01, 46.21it/s]
+ 61%|██████▏   | 98/160 [00:02<00:01, 46.55it/s] 64%|██████▍   | 103/160 [00:02<00:01, 45.74it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 46.78it/s] 71%|███████▏  | 114/160 [00:02<00:00, 47.49it/s]
+ 74%|███████▍  | 119/160 [00:02<00:00, 47.21it/s] 78%|███████▊  | 124/160 [00:02<00:00, 45.29it/s]
+ 81%|████████  | 129/160 [00:02<00:00, 44.50it/s] 84%|████████▍ | 135/160 [00:02<00:00, 46.46it/s]
+ 88%|████████▊ | 141/160 [00:03<00:00, 46.30it/s] 91%|█████████▏| 146/160 [00:03<00:00, 45.24it/s]
+ 94%|█████████▍| 151/160 [00:03<00:00, 44.96it/s] 98%|█████████▊| 156/160 [00:03<00:00, 45.51it/s]100%|██████████| 160/160 [00:03<00:00, 46.75it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17859.50it/s]
+0it [00:00, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_adaptive_similar_bs4_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad_adaptive BS=4 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START split_adaptive BS=4 rep=0
+Reading samples...
+Running test suites...
+160it [00:00, 3888.66it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 41.44it/s]
+  6%|▋         | 10/160 [00:00<00:03, 44.18it/s]  9%|▉         | 15/160 [00:00<00:03, 42.58it/s]
+ 13%|█▎        | 21/160 [00:00<00:02, 47.91it/s] 16%|█▋        | 26/160 [00:00<00:02, 45.44it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 46.56it/s] 23%|██▎       | 37/160 [00:00<00:02, 49.27it/s]
+ 26%|██▋       | 42/160 [00:00<00:02, 46.53it/s] 29%|██▉       | 47/160 [00:01<00:02, 44.75it/s]
+ 34%|███▍      | 54/160 [00:01<00:02, 48.90it/s] 38%|███▊      | 60/160 [00:01<00:02, 48.59it/s]
+ 41%|████      | 65/160 [00:01<00:02, 46.93it/s] 44%|████▍     | 70/160 [00:01<00:01, 45.48it/s]
+ 47%|████▋     | 75/160 [00:01<00:01, 46.47it/s] 50%|█████     | 80/160 [00:01<00:01, 44.38it/s]
+ 53%|█████▎    | 85/160 [00:01<00:01, 44.93it/s] 57%|█████▋    | 91/160 [00:01<00:01, 47.92it/s]
+ 60%|██████    | 96/160 [00:02<00:01, 48.37it/s] 64%|██████▍   | 102/160 [00:02<00:01, 49.43it/s]
+ 67%|██████▋   | 107/160 [00:02<00:01, 48.88it/s] 71%|███████   | 113/160 [00:02<00:00, 50.36it/s]
+ 74%|███████▍  | 119/160 [00:02<00:00, 45.97it/s] 78%|███████▊  | 125/160 [00:02<00:00, 46.95it/s]
+ 82%|████████▏ | 131/160 [00:02<00:00, 48.56it/s] 86%|████████▌ | 137/160 [00:02<00:00, 48.74it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 48.62it/s] 92%|█████████▏| 147/160 [00:03<00:00, 46.37it/s]
+ 96%|█████████▌| 153/160 [00:03<00:00, 47.50it/s]100%|██████████| 160/160 [00:03<00:00, 51.71it/s]100%|██████████| 160/160 [00:03<00:00, 47.61it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17183.17it/s]
+0it [00:00, ?it/s]160it [00:00, 4179.28it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_adaptive_similar_bs4_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_adaptive BS=4 rep=0 pass@1=119/160 (74.38%)
+HUMANEVAL SCORE START ar BS=8 rep=0
+Reading samples...
+Running test suites...
+  2%|▎         | 4/160 [00:00<00:03, 39.23it/s]  6%|▋         | 10/160 [00:00<00:03, 47.19it/s]
+  9%|▉         | 15/160 [00:00<00:03, 43.10it/s] 12%|█▎        | 20/160 [00:00<00:03, 44.69it/s]
+ 16%|█▋        | 26/160 [00:00<00:02, 46.75it/s] 19%|█▉        | 31/160 [00:00<00:02, 44.00it/s]
+ 23%|██▎       | 37/160 [00:00<00:02, 45.65it/s] 26%|██▋       | 42/160 [00:00<00:02, 43.18it/s]
+ 29%|██▉       | 47/160 [00:01<00:02, 44.85it/s] 33%|███▎      | 53/160 [00:01<00:02, 45.51it/s]
+ 36%|███▋      | 58/160 [00:01<00:02, 45.67it/s] 39%|███▉      | 63/160 [00:01<00:02, 46.16it/s]
+ 43%|████▎     | 69/160 [00:01<00:01, 48.24it/s] 46%|████▋     | 74/160 [00:01<00:01, 46.87it/s]
+ 49%|████▉     | 79/160 [00:01<00:01, 47.36it/s] 53%|█████▎    | 85/160 [00:01<00:01, 45.31it/s]
+ 57%|█████▋    | 91/160 [00:01<00:01, 45.97it/s] 61%|██████    | 97/160 [00:02<00:01, 47.51it/s]
+ 64%|██████▍   | 103/160 [00:02<00:01, 45.95it/s] 68%|██████▊   | 108/160 [00:02<00:01, 46.68it/s]
+ 71%|███████▏  | 114/160 [00:02<00:00, 49.17it/s] 74%|███████▍  | 119/160 [00:02<00:00, 47.65it/s]
+ 78%|███████▊  | 124/160 [00:02<00:00, 46.42it/s] 81%|████████  | 129/160 [00:02<00:00, 45.37it/s]
+ 84%|████████▍ | 134/160 [00:02<00:00, 44.93it/s] 87%|████████▋ | 139/160 [00:03<00:00, 44.51it/s]
+ 90%|█████████ | 144/160 [00:03<00:00, 43.92it/s] 93%|█████████▎| 149/160 [00:03<00:00, 43.21it/s]
+ 96%|█████████▋| 154/160 [00:03<00:00, 43.60it/s]100%|██████████| 160/160 [00:03<00:00, 46.23it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 18559.89it/s]
+0it [00:00, ?it/s]160it [00:00, 4274.75it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_ar_similar_bs8_gnone_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE ar BS=8 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START pad BS=8 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 38.70it/s]  7%|▋         | 11/160 [00:00<00:03, 42.76it/s]
+ 10%|█         | 16/160 [00:00<00:03, 44.50it/s] 13%|█▎        | 21/160 [00:00<00:03, 45.49it/s]
+ 16%|█▋        | 26/160 [00:00<00:02, 45.25it/s] 19%|█▉        | 31/160 [00:00<00:02, 45.37it/s]
+ 22%|██▎       | 36/160 [00:00<00:02, 43.07it/s] 26%|██▌       | 41/160 [00:00<00:02, 43.74it/s]
+ 29%|██▉       | 47/160 [00:01<00:02, 45.72it/s] 33%|███▎      | 53/160 [00:01<00:02, 46.53it/s]
+ 36%|███▋      | 58/160 [00:01<00:02, 46.80it/s] 39%|███▉      | 63/160 [00:01<00:02, 45.84it/s]
+ 43%|████▎     | 69/160 [00:01<00:01, 45.79it/s] 46%|████▋     | 74/160 [00:01<00:01, 46.74it/s]
+ 49%|████▉     | 79/160 [00:01<00:01, 46.58it/s] 52%|█████▎    | 84/160 [00:01<00:01, 46.96it/s]
+ 56%|█████▌    | 89/160 [00:01<00:01, 46.34it/s] 59%|█████▉    | 94/160 [00:02<00:01, 45.98it/s]
+ 62%|██████▏   | 99/160 [00:02<00:01, 45.55it/s] 66%|██████▌   | 105/160 [00:02<00:01, 48.38it/s]
+ 69%|██████▉   | 110/160 [00:02<00:01, 46.48it/s] 72%|███████▏  | 115/160 [00:02<00:00, 46.77it/s]
+ 75%|███████▌  | 120/160 [00:02<00:00, 45.71it/s] 78%|███████▊  | 125/160 [00:02<00:00, 44.23it/s]
+ 81%|████████▏ | 130/160 [00:02<00:00, 43.68it/s] 84%|████████▍ | 135/160 [00:02<00:00, 44.93it/s]
+ 88%|████████▊ | 140/160 [00:03<00:00, 44.47it/s] 91%|█████████ | 145/160 [00:03<00:00, 42.39it/s]
+ 94%|█████████▍| 150/160 [00:03<00:00, 42.80it/s] 97%|█████████▋| 155/160 [00:03<00:00, 43.35it/s]100%|██████████| 160/160 [00:03<00:00, 45.50it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17513.21it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs8_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=8 rep=0 pass@1=117/160 (73.12%)
+HUMANEVAL SCORE START pad BS=8 rep=0
+Reading samples...
+Running test suites...
+0it [00:00, ?it/s]160it [00:00, 4249.74it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 47.54it/s]
+  6%|▋         | 10/160 [00:00<00:03, 43.12it/s]  9%|▉         | 15/160 [00:00<00:03, 45.25it/s]
+ 12%|█▎        | 20/160 [00:00<00:03, 43.61it/s] 16%|█▋        | 26/160 [00:00<00:02, 46.74it/s]
+ 20%|██        | 32/160 [00:00<00:02, 47.65it/s] 23%|██▎       | 37/160 [00:00<00:02, 45.77it/s]
+ 26%|██▋       | 42/160 [00:00<00:02, 44.35it/s] 29%|██▉       | 47/160 [00:01<00:02, 43.74it/s]
+ 34%|███▍      | 54/160 [00:01<00:02, 46.58it/s] 37%|███▋      | 59/160 [00:01<00:02, 44.99it/s]
+ 40%|████      | 64/160 [00:01<00:02, 44.65it/s] 43%|████▎     | 69/160 [00:01<00:02, 45.02it/s]
+ 47%|████▋     | 75/160 [00:01<00:01, 47.41it/s] 51%|█████     | 81/160 [00:01<00:01, 47.43it/s]
+ 54%|█████▍    | 86/160 [00:01<00:01, 46.67it/s] 57%|█████▋    | 91/160 [00:01<00:01, 47.17it/s]
+ 60%|██████    | 96/160 [00:02<00:01, 47.80it/s] 63%|██████▎   | 101/160 [00:02<00:01, 47.77it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 44.86it/s] 70%|███████   | 112/160 [00:02<00:01, 47.89it/s]
+ 73%|███████▎  | 117/160 [00:02<00:00, 46.28it/s] 77%|███████▋  | 123/160 [00:02<00:00, 48.99it/s]
+ 81%|████████  | 129/160 [00:02<00:00, 50.56it/s] 84%|████████▍ | 135/160 [00:02<00:00, 49.59it/s]
+ 88%|████████▊ | 140/160 [00:02<00:00, 48.87it/s] 91%|█████████▏| 146/160 [00:03<00:00, 48.71it/s]
+ 95%|█████████▌| 152/160 [00:03<00:00, 50.28it/s] 99%|█████████▉| 159/160 [00:03<00:00, 54.20it/s]100%|██████████| 160/160 [00:03<00:00, 47.86it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17846.20it/s]
+0it [00:00, ?it/s]160it [00:00, 4165.28it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs8_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=8 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START pad BS=8 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:03, 41.89it/s]  6%|▋         | 10/160 [00:00<00:03, 44.78it/s]
+  9%|▉         | 15/160 [00:00<00:03, 43.18it/s] 12%|█▎        | 20/160 [00:00<00:03, 45.48it/s]
+ 16%|█▋        | 26/160 [00:00<00:02, 46.37it/s] 20%|██        | 32/160 [00:00<00:02, 47.79it/s]
+ 23%|██▎       | 37/160 [00:00<00:02, 47.77it/s] 27%|██▋       | 43/160 [00:00<00:02, 48.10it/s]
+ 30%|███       | 48/160 [00:01<00:02, 44.74it/s] 34%|███▍      | 54/160 [00:01<00:02, 44.28it/s]
+ 38%|███▊      | 60/160 [00:01<00:02, 47.35it/s] 41%|████      | 65/160 [00:01<00:02, 47.18it/s]
+ 44%|████▍     | 70/160 [00:01<00:01, 46.46it/s] 47%|████▋     | 75/160 [00:01<00:01, 46.70it/s]
+ 50%|█████     | 80/160 [00:01<00:01, 43.92it/s] 54%|█████▍    | 86/160 [00:01<00:01, 48.16it/s]
+ 57%|█████▋    | 91/160 [00:01<00:01, 48.51it/s] 60%|██████    | 96/160 [00:02<00:01, 46.05it/s]
+ 64%|██████▍   | 102/160 [00:02<00:01, 46.80it/s] 68%|██████▊   | 108/160 [00:02<00:01, 46.34it/s]
+ 71%|███████▏  | 114/160 [00:02<00:01, 44.78it/s] 75%|███████▌  | 120/160 [00:02<00:00, 47.16it/s]
+ 78%|███████▊  | 125/160 [00:02<00:00, 46.38it/s] 81%|████████▏ | 130/160 [00:02<00:00, 46.69it/s]
+ 84%|████████▍ | 135/160 [00:02<00:00, 46.81it/s] 88%|████████▊ | 141/160 [00:03<00:00, 47.25it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 49.30it/s] 96%|█████████▌| 153/160 [00:03<00:00, 50.15it/s]
+100%|██████████| 160/160 [00:03<00:00, 52.82it/s]100%|██████████| 160/160 [00:03<00:00, 47.31it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 8652.40it/s]
+0it [00:00, ?it/s]160it [00:00, 4219.36it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=8 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START pad BS=8 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 36.39it/s]  7%|▋         | 11/160 [00:00<00:03, 43.29it/s]
+ 11%|█         | 17/160 [00:00<00:03, 46.36it/s] 14%|█▍        | 22/160 [00:00<00:03, 43.26it/s]
+ 17%|█▋        | 27/160 [00:00<00:02, 44.39it/s] 21%|██▏       | 34/160 [00:00<00:02, 50.32it/s]
+ 25%|██▌       | 40/160 [00:00<00:02, 48.89it/s] 28%|██▊       | 45/160 [00:00<00:02, 46.83it/s]
+ 31%|███▏      | 50/160 [00:01<00:02, 46.35it/s] 34%|███▍      | 55/160 [00:01<00:02, 46.15it/s]
+ 38%|███▊      | 61/160 [00:01<00:02, 45.98it/s] 41%|████▏     | 66/160 [00:01<00:02, 46.94it/s]
+ 44%|████▍     | 71/160 [00:01<00:01, 46.07it/s] 48%|████▊     | 77/160 [00:01<00:01, 47.38it/s]
+ 51%|█████▏    | 82/160 [00:01<00:01, 45.58it/s] 54%|█████▍    | 87/160 [00:01<00:01, 46.25it/s]
+ 58%|█████▊    | 93/160 [00:02<00:01, 45.80it/s] 61%|██████▏   | 98/160 [00:02<00:01, 45.29it/s]
+ 65%|██████▌   | 104/160 [00:02<00:01, 46.21it/s] 69%|██████▉   | 110/160 [00:02<00:01, 44.58it/s]
+ 72%|███████▎  | 116/160 [00:02<00:00, 45.19it/s] 76%|███████▋  | 122/160 [00:02<00:00, 48.28it/s]
+ 79%|███████▉  | 127/160 [00:02<00:00, 45.03it/s] 82%|████████▎ | 132/160 [00:02<00:00, 45.16it/s]
+ 86%|████████▌ | 137/160 [00:03<00:00, 43.85it/s] 89%|████████▉ | 143/160 [00:03<00:00, 46.85it/s]
+ 92%|█████████▎| 148/160 [00:03<00:00, 41.19it/s] 96%|█████████▋| 154/160 [00:03<00:00, 45.80it/s]100%|██████████| 160/160 [00:03<00:00, 46.17it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs8_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=8 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START split_fused_ragged BS=8 rep=0
+Reading samples...
+Running test suites...
+100%|██████████| 160/160 [00:00<00:00, 17172.18it/s]
+0it [00:00, ?it/s]160it [00:00, 9013.95it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  2%|▎         | 4/160 [00:00<00:05, 30.43it/s]
+  6%|▌         | 9/160 [00:00<00:04, 37.60it/s]  9%|▉         | 14/160 [00:00<00:03, 39.75it/s]
+ 12%|█▎        | 20/160 [00:00<00:03, 42.47it/s] 16%|█▌        | 25/160 [00:00<00:03, 44.61it/s]
+ 19%|█▉        | 30/160 [00:00<00:03, 42.90it/s] 22%|██▏       | 35/160 [00:00<00:02, 44.17it/s]
+ 26%|██▌       | 41/160 [00:00<00:02, 48.07it/s] 29%|██▉       | 46/160 [00:01<00:02, 48.56it/s]
+ 32%|███▏      | 51/160 [00:01<00:02, 48.36it/s] 35%|███▌      | 56/160 [00:01<00:02, 43.00it/s]
+ 38%|███▊      | 61/160 [00:01<00:02, 44.07it/s] 41%|████▏     | 66/160 [00:01<00:02, 42.83it/s]
+ 46%|████▌     | 73/160 [00:01<00:01, 46.54it/s] 49%|████▉     | 78/160 [00:01<00:01, 45.30it/s]
+ 52%|█████▏    | 83/160 [00:01<00:01, 45.82it/s] 55%|█████▌    | 88/160 [00:01<00:01, 46.14it/s]
+ 58%|█████▊    | 93/160 [00:02<00:01, 45.70it/s] 61%|██████▏   | 98/160 [00:02<00:01, 41.23it/s]
+ 65%|██████▌   | 104/160 [00:02<00:01, 44.50it/s] 69%|██████▉   | 110/160 [00:02<00:01, 47.07it/s]
+ 72%|███████▏  | 115/160 [00:02<00:01, 44.22it/s] 75%|███████▌  | 120/160 [00:02<00:00, 41.24it/s]
+ 78%|███████▊  | 125/160 [00:02<00:00, 42.07it/s] 82%|████████▏ | 131/160 [00:02<00:00, 44.38it/s]
+ 85%|████████▌ | 136/160 [00:03<00:00, 45.23it/s] 89%|████████▉ | 142/160 [00:03<00:00, 46.64it/s]
+ 92%|█████████▎| 148/160 [00:03<00:00, 47.99it/s] 96%|█████████▌| 153/160 [00:03<00:00, 46.63it/s]100%|██████████| 160/160 [00:03<00:00, 45.59it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs8_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=8 rep=0 pass@1=117/160 (73.12%)
+HUMANEVAL SCORE START split_fused_ragged BS=8 rep=0
+Reading samples...
+Running test suites...
+100%|██████████| 160/160 [00:00<00:00, 18060.41it/s]
+0it [00:00, ?it/s]160it [00:00, 4037.25it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 39.70it/s]
+  6%|▋         | 10/160 [00:00<00:03, 44.92it/s]  9%|▉         | 15/160 [00:00<00:03, 39.26it/s]
+ 13%|█▎        | 21/160 [00:00<00:03, 42.75it/s] 16%|█▋        | 26/160 [00:00<00:02, 44.70it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 45.24it/s] 22%|██▎       | 36/160 [00:00<00:02, 44.03it/s]
+ 26%|██▌       | 41/160 [00:00<00:02, 43.74it/s] 29%|██▉       | 46/160 [00:01<00:02, 43.63it/s]
+ 33%|███▎      | 53/160 [00:01<00:02, 44.21it/s] 37%|███▋      | 59/160 [00:01<00:02, 45.12it/s]
+ 41%|████      | 65/160 [00:01<00:01, 48.11it/s] 44%|████▍     | 70/160 [00:01<00:01, 47.30it/s]
+ 47%|████▋     | 75/160 [00:01<00:01, 47.32it/s] 50%|█████     | 80/160 [00:01<00:01, 46.46it/s]
+ 53%|█████▎    | 85/160 [00:01<00:01, 43.50it/s] 56%|█████▋    | 90/160 [00:02<00:01, 42.41it/s]
+ 60%|██████    | 96/160 [00:02<00:01, 45.33it/s] 63%|██████▎   | 101/160 [00:02<00:01, 45.40it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 44.55it/s] 69%|██████▉   | 111/160 [00:02<00:01, 45.78it/s]
+ 72%|███████▎  | 116/160 [00:02<00:00, 45.60it/s] 76%|███████▌  | 121/160 [00:02<00:00, 44.38it/s]
+ 79%|███████▉  | 126/160 [00:02<00:00, 45.34it/s] 82%|████████▎ | 132/160 [00:02<00:00, 47.47it/s]
+ 86%|████████▌ | 137/160 [00:03<00:00, 47.04it/s] 89%|████████▉ | 143/160 [00:03<00:00, 48.53it/s]
+ 93%|█████████▎| 149/160 [00:03<00:00, 46.99it/s] 96%|█████████▋| 154/160 [00:03<00:00, 47.28it/s]
+100%|██████████| 160/160 [00:03<00:00, 45.83it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16342.51it/s]
+0it [00:00, ?it/s]160it [00:00, 4080.93it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs8_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=8 rep=0 pass@1=117/160 (73.12%)
+HUMANEVAL SCORE START split_fused_ragged BS=8 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 37.44it/s]  6%|▋         | 10/160 [00:00<00:03, 42.44it/s]
+  9%|▉         | 15/160 [00:00<00:03, 45.25it/s] 13%|█▎        | 21/160 [00:00<00:03, 44.34it/s]
+ 17%|█▋        | 27/160 [00:00<00:02, 47.21it/s] 20%|██        | 32/160 [00:00<00:02, 46.05it/s]
+ 23%|██▎       | 37/160 [00:00<00:02, 46.63it/s] 26%|██▋       | 42/160 [00:00<00:02, 45.82it/s]
+ 29%|██▉       | 47/160 [00:01<00:02, 44.11it/s] 33%|███▎      | 53/160 [00:01<00:02, 45.94it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 48.50it/s] 40%|████      | 64/160 [00:01<00:02, 47.36it/s]
+ 43%|████▎     | 69/160 [00:01<00:01, 47.75it/s] 46%|████▋     | 74/160 [00:01<00:01, 45.47it/s]
+ 50%|█████     | 80/160 [00:01<00:01, 46.16it/s] 53%|█████▎    | 85/160 [00:01<00:01, 45.98it/s]
+ 57%|█████▋    | 91/160 [00:01<00:01, 49.53it/s] 60%|██████    | 96/160 [00:02<00:01, 48.12it/s]
+ 63%|██████▎   | 101/160 [00:02<00:01, 47.71it/s] 67%|██████▋   | 107/160 [00:02<00:01, 46.75it/s]
+ 71%|███████   | 113/160 [00:02<00:00, 47.19it/s] 74%|███████▍  | 118/160 [00:02<00:00, 46.45it/s]
+ 77%|███████▋  | 123/160 [00:02<00:00, 46.53it/s] 81%|████████  | 129/160 [00:02<00:00, 46.72it/s]
+ 84%|████████▍ | 134/160 [00:02<00:00, 45.49it/s] 87%|████████▋ | 139/160 [00:03<00:00, 45.25it/s]
+ 90%|█████████ | 144/160 [00:03<00:00, 43.95it/s] 94%|█████████▍| 150/160 [00:03<00:00, 45.29it/s]
+ 97%|█████████▋| 155/160 [00:03<00:00, 44.82it/s]100%|██████████| 160/160 [00:03<00:00, 46.68it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16922.32it/s]
+0it [00:00, ?it/s]160it [00:00, 3900.52it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=8 rep=0 pass@1=120/160 (75.00%)
+HUMANEVAL SCORE START split_fused_ragged BS=8 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 34.99it/s]  7%|▋         | 11/160 [00:00<00:03, 41.43it/s]
+ 11%|█▏        | 18/160 [00:00<00:02, 47.39it/s] 14%|█▍        | 23/160 [00:00<00:02, 46.28it/s]
+ 18%|█▊        | 28/160 [00:00<00:02, 46.98it/s] 21%|██        | 33/160 [00:00<00:02, 45.26it/s]
+ 24%|██▍       | 38/160 [00:00<00:02, 44.74it/s] 27%|██▋       | 43/160 [00:00<00:02, 45.13it/s]
+ 30%|███       | 48/160 [00:01<00:02, 45.47it/s] 34%|███▍      | 54/160 [00:01<00:02, 46.41it/s]
+ 38%|███▊      | 60/160 [00:01<00:02, 48.48it/s] 41%|████      | 65/160 [00:01<00:02, 46.18it/s]
+ 44%|████▍     | 71/160 [00:01<00:01, 49.24it/s] 48%|████▊     | 76/160 [00:01<00:01, 45.90it/s]
+ 51%|█████▏    | 82/160 [00:01<00:01, 47.97it/s] 55%|█████▌    | 88/160 [00:01<00:01, 45.61it/s]
+ 58%|█████▊    | 93/160 [00:02<00:01, 45.32it/s] 62%|██████▎   | 100/160 [00:02<00:01, 47.27it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 47.75it/s] 70%|███████   | 112/160 [00:02<00:00, 49.54it/s]
+ 73%|███████▎  | 117/160 [00:02<00:00, 47.78it/s] 76%|███████▋  | 122/160 [00:02<00:00, 47.80it/s]
+ 79%|███████▉  | 127/160 [00:02<00:00, 46.80it/s] 82%|████████▎ | 132/160 [00:02<00:00, 45.43it/s]
+ 86%|████████▌ | 137/160 [00:02<00:00, 44.01it/s] 89%|████████▉ | 142/160 [00:03<00:00, 45.19it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 41.88it/s] 96%|█████████▌| 153/160 [00:03<00:00, 46.51it/s]
+ 99%|█████████▉| 159/160 [00:03<00:00, 48.08it/s]100%|██████████| 160/160 [00:03<00:00, 46.51it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 18152.74it/s]
+0it [00:00, ?it/s]160it [00:00, 7098.91it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  2%|▎         | 4/160 [00:00<00:04, 34.05it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs8_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=8 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START pad_adaptive BS=8 rep=0
+Reading samples...
+Running test suites...
+  5%|▌         | 8/160 [00:00<00:04, 35.55it/s]  9%|▉         | 14/160 [00:00<00:03, 41.74it/s]
+ 12%|█▏        | 19/160 [00:00<00:03, 44.33it/s] 16%|█▌        | 25/160 [00:00<00:02, 47.03it/s]
+ 19%|█▉        | 30/160 [00:00<00:02, 44.11it/s] 22%|██▎       | 36/160 [00:00<00:02, 47.21it/s]
+ 26%|██▌       | 41/160 [00:00<00:02, 44.68it/s] 30%|███       | 48/160 [00:01<00:02, 47.73it/s]
+ 34%|███▍      | 54/160 [00:01<00:02, 47.34it/s] 37%|███▋      | 59/160 [00:01<00:02, 46.27it/s]
+ 41%|████▏     | 66/160 [00:01<00:01, 49.92it/s] 45%|████▌     | 72/160 [00:01<00:01, 48.62it/s]
+ 48%|████▊     | 77/160 [00:01<00:01, 46.30it/s] 51%|█████▏    | 82/160 [00:01<00:01, 46.56it/s]
+ 55%|█████▌    | 88/160 [00:01<00:01, 47.97it/s] 58%|█████▊    | 93/160 [00:02<00:01, 47.06it/s]
+ 61%|██████▏   | 98/160 [00:02<00:01, 46.94it/s] 65%|██████▌   | 104/160 [00:02<00:01, 47.06it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 47.26it/s] 71%|███████▏  | 114/160 [00:02<00:00, 46.48it/s]
+ 74%|███████▍  | 119/160 [00:02<00:00, 45.62it/s] 78%|███████▊  | 124/160 [00:02<00:00, 44.16it/s]
+ 81%|████████▏ | 130/160 [00:02<00:00, 45.45it/s] 85%|████████▌ | 136/160 [00:02<00:00, 45.68it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 47.73it/s] 92%|█████████▏| 147/160 [00:03<00:00, 48.15it/s]
+ 95%|█████████▌| 152/160 [00:03<00:00, 45.36it/s] 99%|█████████▉| 159/160 [00:03<00:00, 51.54it/s]100%|██████████| 160/160 [00:03<00:00, 46.85it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17686.29it/s]
+0it [00:00, ?it/s]160it [00:00, 4108.26it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_adaptive_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad_adaptive BS=8 rep=0 pass@1=117/160 (73.12%)
+HUMANEVAL SCORE START split_adaptive BS=8 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 34.92it/s]  6%|▋         | 10/160 [00:00<00:03, 39.84it/s]
+ 10%|█         | 16/160 [00:00<00:03, 47.91it/s] 13%|█▎        | 21/160 [00:00<00:03, 44.71it/s]
+ 17%|█▋        | 27/160 [00:00<00:02, 48.10it/s] 21%|██        | 33/160 [00:00<00:02, 49.93it/s]
+ 24%|██▍       | 39/160 [00:00<00:02, 47.08it/s] 28%|██▊       | 44/160 [00:00<00:02, 47.65it/s]
+ 31%|███       | 49/160 [00:01<00:02, 47.13it/s] 34%|███▍      | 54/160 [00:01<00:02, 47.23it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 47.55it/s] 40%|████      | 64/160 [00:01<00:02, 45.84it/s]
+ 44%|████▍     | 70/160 [00:01<00:01, 46.68it/s] 48%|████▊     | 76/160 [00:01<00:01, 48.82it/s]
+ 51%|█████     | 81/160 [00:01<00:01, 46.30it/s] 54%|█████▍    | 86/160 [00:01<00:01, 43.54it/s]
+ 57%|█████▊    | 92/160 [00:01<00:01, 47.74it/s] 61%|██████    | 97/160 [00:02<00:01, 44.21it/s]
+ 65%|██████▌   | 104/160 [00:02<00:01, 44.78it/s] 68%|██████▊   | 109/160 [00:02<00:01, 45.88it/s]
+ 71%|███████▏  | 114/160 [00:02<00:01, 45.74it/s] 74%|███████▍  | 119/160 [00:02<00:00, 45.97it/s]
+ 78%|███████▊  | 125/160 [00:02<00:00, 47.20it/s] 82%|████████▏ | 131/160 [00:02<00:00, 48.57it/s]
+ 85%|████████▌ | 136/160 [00:02<00:00, 46.48it/s] 88%|████████▊ | 141/160 [00:03<00:00, 46.78it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 48.10it/s] 96%|█████████▌| 153/160 [00:03<00:00, 47.29it/s]
+100%|██████████| 160/160 [00:03<00:00, 52.39it/s]100%|██████████| 160/160 [00:03<00:00, 47.11it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16353.26it/s]
+0it [00:00, ?it/s]160it [00:00, 4011.77it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_adaptive_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_adaptive BS=8 rep=0 pass@1=117/160 (73.12%)
+HUMANEVAL SCORE START ar BS=16 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 36.19it/s]  6%|▋         | 10/160 [00:00<00:03, 42.64it/s]
+ 10%|█         | 16/160 [00:00<00:03, 43.29it/s] 14%|█▍        | 22/160 [00:00<00:02, 46.04it/s]
+ 18%|█▊        | 28/160 [00:00<00:02, 47.37it/s] 21%|██▏       | 34/160 [00:00<00:02, 47.03it/s]
+ 24%|██▍       | 39/160 [00:00<00:02, 46.73it/s] 28%|██▊       | 44/160 [00:00<00:02, 42.71it/s]
+ 31%|███▏      | 50/160 [00:01<00:02, 45.29it/s] 35%|███▌      | 56/160 [00:01<00:02, 47.92it/s]
+ 38%|███▊      | 61/160 [00:01<00:02, 47.37it/s] 42%|████▏     | 67/160 [00:01<00:01, 48.10it/s]
+ 45%|████▌     | 72/160 [00:01<00:01, 44.63it/s] 48%|████▊     | 77/160 [00:01<00:01, 43.77it/s]
+ 51%|█████▏    | 82/160 [00:01<00:01, 43.61it/s] 54%|█████▍    | 87/160 [00:01<00:01, 45.07it/s]
+ 57%|█████▊    | 92/160 [00:02<00:01, 44.08it/s] 61%|██████▏   | 98/160 [00:02<00:01, 43.48it/s]
+ 66%|██████▌   | 105/160 [00:02<00:01, 47.99it/s] 69%|██████▉   | 110/160 [00:02<00:01, 44.87it/s]
+ 72%|███████▎  | 116/160 [00:02<00:00, 47.69it/s] 76%|███████▌  | 121/160 [00:02<00:00, 43.29it/s]
+ 79%|███████▉  | 126/160 [00:02<00:00, 44.66it/s] 82%|████████▏ | 131/160 [00:02<00:00, 44.49it/s]
+ 86%|████████▌ | 137/160 [00:03<00:00, 47.08it/s] 89%|████████▉ | 142/160 [00:03<00:00, 45.50it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 44.31it/s] 95%|█████████▌| 152/160 [00:03<00:00, 45.29it/s]
+ 99%|█████████▉| 159/160 [00:03<00:00, 50.98it/s]100%|██████████| 160/160 [00:03<00:00, 45.92it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 18555.79it/s]
+0it [00:00, ?it/s]160it [00:00, 4189.67it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:03, 42.84it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_ar_similar_bs16_gnone_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE ar BS=16 rep=0 pass@1=119/160 (74.38%)
+HUMANEVAL SCORE START pad BS=16 rep=0
+Reading samples...
+Running test suites...
+  6%|▋         | 10/160 [00:00<00:03, 45.18it/s]  9%|▉         | 15/160 [00:00<00:03, 41.16it/s]
+ 12%|█▎        | 20/160 [00:00<00:03, 41.11it/s] 16%|█▋        | 26/160 [00:00<00:02, 46.46it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 46.63it/s] 22%|██▎       | 36/160 [00:00<00:02, 45.53it/s]
+ 26%|██▌       | 41/160 [00:00<00:02, 46.31it/s] 29%|██▉       | 46/160 [00:01<00:02, 44.41it/s]
+ 32%|███▏      | 51/160 [00:01<00:02, 43.30it/s] 36%|███▌      | 57/160 [00:01<00:02, 46.81it/s]
+ 39%|███▉      | 62/160 [00:01<00:02, 42.29it/s] 42%|████▏     | 67/160 [00:01<00:02, 43.94it/s]
+ 45%|████▌     | 72/160 [00:01<00:01, 44.49it/s] 48%|████▊     | 77/160 [00:01<00:01, 45.07it/s]
+ 52%|█████▏    | 83/160 [00:01<00:01, 48.64it/s] 56%|█████▌    | 89/160 [00:01<00:01, 47.27it/s]
+ 59%|█████▉    | 95/160 [00:02<00:01, 50.21it/s] 63%|██████▎   | 101/160 [00:02<00:01, 45.49it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 45.75it/s] 69%|██████▉   | 111/160 [00:02<00:01, 45.01it/s]
+ 72%|███████▎  | 116/160 [00:02<00:00, 45.72it/s] 76%|███████▌  | 121/160 [00:02<00:00, 44.59it/s]
+ 79%|███████▉  | 127/160 [00:02<00:00, 48.06it/s] 82%|████████▎ | 132/160 [00:02<00:00, 47.39it/s]
+ 86%|████████▋ | 138/160 [00:03<00:00, 48.14it/s] 89%|████████▉ | 143/160 [00:03<00:00, 46.68it/s]
+ 92%|█████████▎| 148/160 [00:03<00:00, 43.82it/s] 96%|█████████▋| 154/160 [00:03<00:00, 47.71it/s]
+100%|██████████| 160/160 [00:03<00:00, 48.33it/s]100%|██████████| 160/160 [00:03<00:00, 45.92it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17332.28it/s]
+0it [00:00, ?it/s]160it [00:00, 3901.00it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs16_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=16 rep=0 pass@1=116/160 (72.50%)
+HUMANEVAL SCORE START pad BS=16 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 35.25it/s]  6%|▋         | 10/160 [00:00<00:03, 40.27it/s]
+  9%|▉         | 15/160 [00:00<00:03, 41.70it/s] 12%|█▎        | 20/160 [00:00<00:03, 43.79it/s]
+ 16%|█▌        | 25/160 [00:00<00:03, 42.74it/s] 19%|█▉        | 31/160 [00:00<00:02, 45.35it/s]
+ 22%|██▎       | 36/160 [00:00<00:02, 43.29it/s] 26%|██▋       | 42/160 [00:00<00:02, 47.25it/s]
+ 29%|██▉       | 47/160 [00:01<00:02, 46.26it/s] 32%|███▎      | 52/160 [00:01<00:02, 42.65it/s]
+ 36%|███▌      | 57/160 [00:01<00:02, 43.44it/s] 39%|███▉      | 62/160 [00:01<00:02, 43.89it/s]
+ 42%|████▏     | 67/160 [00:01<00:02, 44.35it/s] 45%|████▌     | 72/160 [00:01<00:01, 45.47it/s]
+ 48%|████▊     | 77/160 [00:01<00:01, 45.77it/s] 51%|█████▏    | 82/160 [00:01<00:01, 45.40it/s]
+ 54%|█████▍    | 87/160 [00:01<00:01, 46.63it/s] 57%|█████▊    | 92/160 [00:02<00:01, 44.16it/s]
+ 61%|██████    | 97/160 [00:02<00:01, 44.72it/s] 64%|██████▍   | 103/160 [00:02<00:01, 46.23it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 46.89it/s] 72%|███████▏  | 115/160 [00:02<00:00, 46.44it/s]
+ 75%|███████▌  | 120/160 [00:02<00:00, 46.82it/s] 78%|███████▊  | 125/160 [00:02<00:00, 44.73it/s]
+ 82%|████████▏ | 131/160 [00:02<00:00, 47.81it/s] 85%|████████▌ | 136/160 [00:03<00:00, 47.29it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 48.12it/s] 92%|█████████▏| 147/160 [00:03<00:00, 48.40it/s]
+ 95%|█████████▌| 152/160 [00:03<00:00, 48.13it/s] 98%|█████████▊| 157/160 [00:03<00:00, 46.85it/s]100%|██████████| 160/160 [00:03<00:00, 45.95it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17614.34it/s]
+0it [00:00, ?it/s]160it [00:00, 5411.70it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs16_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=16 rep=0 pass@1=114/160 (71.25%)
+HUMANEVAL SCORE START pad BS=16 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 35.61it/s]  6%|▋         | 10/160 [00:00<00:03, 39.78it/s]
+ 10%|█         | 16/160 [00:00<00:03, 46.15it/s] 13%|█▎        | 21/160 [00:00<00:03, 46.05it/s]
+ 16%|█▋        | 26/160 [00:00<00:02, 47.06it/s] 19%|█▉        | 31/160 [00:00<00:02, 47.13it/s]
+ 22%|██▎       | 36/160 [00:00<00:02, 46.12it/s] 26%|██▌       | 41/160 [00:00<00:02, 46.01it/s]
+ 29%|██▉       | 46/160 [00:01<00:02, 47.07it/s] 32%|███▎      | 52/160 [00:01<00:02, 47.93it/s]
+ 36%|███▌      | 57/160 [00:01<00:02, 45.95it/s] 39%|███▉      | 63/160 [00:01<00:02, 45.29it/s]
+ 42%|████▎     | 68/160 [00:01<00:02, 45.31it/s] 46%|████▌     | 73/160 [00:01<00:01, 45.92it/s]
+ 49%|████▉     | 78/160 [00:01<00:01, 46.03it/s] 52%|█████▏    | 83/160 [00:01<00:01, 44.72it/s]
+ 55%|█████▌    | 88/160 [00:01<00:01, 45.77it/s] 58%|█████▊    | 93/160 [00:02<00:01, 44.31it/s]
+ 62%|██████▏   | 99/160 [00:02<00:01, 46.34it/s] 65%|██████▌   | 104/160 [00:02<00:01, 43.82it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 43.88it/s] 71%|███████▏  | 114/160 [00:02<00:01, 44.41it/s]
+ 74%|███████▍  | 119/160 [00:02<00:00, 43.87it/s] 78%|███████▊  | 125/160 [00:02<00:00, 43.71it/s]
+ 81%|████████▏ | 130/160 [00:02<00:00, 45.11it/s] 84%|████████▍ | 135/160 [00:02<00:00, 44.76it/s]
+ 88%|████████▊ | 140/160 [00:03<00:00, 44.14it/s] 91%|█████████ | 145/160 [00:03<00:00, 45.32it/s]
+ 94%|█████████▍| 151/160 [00:03<00:00, 41.02it/s] 98%|█████████▊| 157/160 [00:03<00:00, 44.96it/s]100%|██████████| 160/160 [00:03<00:00, 45.41it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16432.14it/s]
+0it [00:00, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=16 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START pad BS=16 rep=0
+Reading samples...
+Running test suites...
+160it [00:00, 4227.49it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  2%|▎         | 4/160 [00:00<00:04, 38.32it/s]
+  5%|▌         | 8/160 [00:00<00:04, 37.94it/s]  8%|▊         | 13/160 [00:00<00:03, 38.65it/s]
+ 11%|█         | 17/160 [00:00<00:03, 37.92it/s] 14%|█▍        | 23/160 [00:00<00:03, 42.39it/s]
+ 18%|█▊        | 29/160 [00:00<00:02, 45.47it/s] 21%|██▏       | 34/160 [00:00<00:02, 44.94it/s]
+ 24%|██▍       | 39/160 [00:00<00:02, 45.62it/s] 28%|██▊       | 45/160 [00:01<00:02, 47.67it/s]
+ 31%|███▏      | 50/160 [00:01<00:02, 44.38it/s] 35%|███▌      | 56/160 [00:01<00:02, 45.74it/s]
+ 38%|███▊      | 61/160 [00:01<00:02, 46.28it/s] 42%|████▏     | 67/160 [00:01<00:01, 48.36it/s]
+ 45%|████▌     | 72/160 [00:01<00:01, 47.41it/s] 48%|████▊     | 77/160 [00:01<00:01, 44.43it/s]
+ 52%|█████▏    | 83/160 [00:01<00:01, 45.80it/s] 55%|█████▌    | 88/160 [00:01<00:01, 45.83it/s]
+ 58%|█████▊    | 93/160 [00:02<00:01, 45.39it/s] 62%|██████▏   | 99/160 [00:02<00:01, 44.95it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 48.27it/s] 70%|███████   | 112/160 [00:02<00:00, 49.30it/s]
+ 73%|███████▎  | 117/160 [00:02<00:00, 48.78it/s] 76%|███████▋  | 122/160 [00:02<00:00, 48.76it/s]
+ 79%|███████▉  | 127/160 [00:02<00:00, 46.79it/s] 82%|████████▎ | 132/160 [00:02<00:00, 46.04it/s]
+ 86%|████████▌ | 137/160 [00:02<00:00, 46.95it/s] 89%|████████▉ | 142/160 [00:03<00:00, 47.08it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 45.16it/s] 96%|█████████▌| 153/160 [00:03<00:00, 46.72it/s]
+100%|██████████| 160/160 [00:03<00:00, 51.47it/s]100%|██████████| 160/160 [00:03<00:00, 46.34it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 18141.94it/s]
+0it [00:00, ?it/s]160it [00:00, 4707.35it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  2%|▎         | 4/160 [00:00<00:03, 39.46it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs16_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad BS=16 rep=0 pass@1=117/160 (73.12%)
+HUMANEVAL SCORE START split_fused_ragged BS=16 rep=0
+Reading samples...
+Running test suites...
+  6%|▌         | 9/160 [00:00<00:03, 39.17it/s]  9%|▉         | 15/160 [00:00<00:03, 43.93it/s]
+ 12%|█▎        | 20/160 [00:00<00:03, 44.66it/s] 16%|█▌        | 25/160 [00:00<00:03, 43.56it/s]
+ 19%|█▉        | 31/160 [00:00<00:02, 45.70it/s] 23%|██▎       | 37/160 [00:00<00:02, 44.84it/s]
+ 27%|██▋       | 43/160 [00:00<00:02, 46.22it/s] 31%|███       | 49/160 [00:01<00:02, 47.64it/s]
+ 34%|███▍      | 54/160 [00:01<00:02, 48.11it/s] 38%|███▊      | 60/160 [00:01<00:02, 49.18it/s]
+ 41%|████      | 65/160 [00:01<00:01, 48.13it/s] 44%|████▍     | 71/160 [00:01<00:01, 48.92it/s]
+ 48%|████▊     | 77/160 [00:01<00:01, 46.76it/s] 52%|█████▏    | 83/160 [00:01<00:01, 46.97it/s]
+ 56%|█████▌    | 89/160 [00:01<00:01, 48.95it/s] 59%|█████▉    | 94/160 [00:02<00:01, 49.10it/s]
+ 62%|██████▏   | 99/160 [00:02<00:01, 46.57it/s] 65%|██████▌   | 104/160 [00:02<00:01, 45.99it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 46.63it/s] 72%|███████▏  | 115/160 [00:02<00:01, 43.51it/s]
+ 75%|███████▌  | 120/160 [00:02<00:00, 43.77it/s] 78%|███████▊  | 125/160 [00:02<00:00, 44.94it/s]
+ 81%|████████▏ | 130/160 [00:02<00:00, 44.58it/s] 84%|████████▍ | 135/160 [00:02<00:00, 45.38it/s]
+ 88%|████████▊ | 140/160 [00:03<00:00, 42.19it/s] 91%|█████████ | 145/160 [00:03<00:00, 42.31it/s]
+ 94%|█████████▍| 151/160 [00:03<00:00, 45.61it/s] 98%|█████████▊| 156/160 [00:03<00:00, 44.06it/s]100%|██████████| 160/160 [00:03<00:00, 46.12it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17847.15it/s]
+0it [00:00, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs16_g2_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=16 rep=0 pass@1=115/160 (71.88%)
+HUMANEVAL SCORE START split_fused_ragged BS=16 rep=0
+Reading samples...
+Running test suites...
+160it [00:00, 8365.60it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  2%|▏         | 3/160 [00:00<00:05, 26.80it/s]
+  4%|▍         | 7/160 [00:00<00:04, 33.71it/s]  8%|▊         | 13/160 [00:00<00:03, 42.27it/s]
+ 11%|█▏        | 18/160 [00:00<00:03, 40.48it/s] 14%|█▍        | 23/160 [00:00<00:03, 43.44it/s]
+ 18%|█▊        | 28/160 [00:00<00:03, 43.75it/s] 21%|██        | 33/160 [00:00<00:02, 43.06it/s]
+ 24%|██▍       | 38/160 [00:00<00:02, 43.34it/s] 27%|██▋       | 43/160 [00:01<00:02, 41.98it/s]
+ 30%|███       | 48/160 [00:01<00:02, 44.06it/s] 33%|███▎      | 53/160 [00:01<00:02, 45.17it/s]
+ 36%|███▋      | 58/160 [00:01<00:02, 45.13it/s] 39%|███▉      | 63/160 [00:01<00:02, 45.68it/s]
+ 42%|████▎     | 68/160 [00:01<00:01, 46.73it/s] 46%|████▌     | 73/160 [00:01<00:02, 42.30it/s]
+ 49%|████▉     | 78/160 [00:01<00:01, 43.15it/s] 52%|█████▏    | 83/160 [00:01<00:01, 41.10it/s]
+ 55%|█████▌    | 88/160 [00:02<00:01, 41.20it/s] 58%|█████▊    | 93/160 [00:02<00:01, 41.47it/s]
+ 61%|██████▏   | 98/160 [00:02<00:01, 41.60it/s] 64%|██████▍   | 103/160 [00:02<00:01, 41.94it/s]
+ 68%|██████▊   | 108/160 [00:02<00:01, 40.82it/s] 71%|███████   | 113/160 [00:02<00:01, 43.00it/s]
+ 74%|███████▍  | 118/160 [00:02<00:01, 39.46it/s] 77%|███████▋  | 123/160 [00:02<00:00, 41.33it/s]
+ 80%|████████  | 128/160 [00:03<00:00, 43.51it/s] 84%|████████▍ | 134/160 [00:03<00:00, 43.17it/s]
+ 88%|████████▊ | 140/160 [00:03<00:00, 44.40it/s] 91%|█████████▏| 146/160 [00:03<00:00, 46.44it/s]
+ 95%|█████████▌| 152/160 [00:03<00:00, 47.72it/s] 98%|█████████▊| 157/160 [00:03<00:00, 45.77it/s]100%|██████████| 160/160 [00:03<00:00, 43.72it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 15867.98it/s]
+0it [00:00, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs16_g3_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=16 rep=0 pass@1=118/160 (73.75%)
+HUMANEVAL SCORE START split_fused_ragged BS=16 rep=0
+Reading samples...
+Running test suites...
+160it [00:00, 3390.47it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]  3%|▎         | 5/160 [00:00<00:04, 37.35it/s]
+  6%|▋         | 10/160 [00:00<00:03, 43.30it/s] 10%|█         | 16/160 [00:00<00:02, 49.03it/s]
+ 13%|█▎        | 21/160 [00:00<00:02, 47.47it/s] 17%|█▋        | 27/160 [00:00<00:02, 48.80it/s]
+ 20%|██        | 32/160 [00:00<00:02, 46.67it/s] 24%|██▍       | 39/160 [00:00<00:02, 48.12it/s]
+ 28%|██▊       | 45/160 [00:00<00:02, 50.29it/s] 32%|███▏      | 51/160 [00:01<00:02, 48.28it/s]
+ 35%|███▌      | 56/160 [00:01<00:02, 48.20it/s] 38%|███▊      | 61/160 [00:01<00:02, 48.01it/s]
+ 41%|████▏     | 66/160 [00:01<00:02, 44.67it/s] 44%|████▍     | 71/160 [00:01<00:01, 45.97it/s]
+ 48%|████▊     | 77/160 [00:01<00:01, 48.31it/s] 52%|█████▏    | 83/160 [00:01<00:01, 50.44it/s]
+ 56%|█████▌    | 89/160 [00:01<00:01, 47.50it/s] 59%|█████▉    | 95/160 [00:01<00:01, 48.58it/s]
+ 63%|██████▎   | 101/160 [00:02<00:01, 49.06it/s] 66%|██████▋   | 106/160 [00:02<00:01, 44.27it/s]
+ 71%|███████   | 113/160 [00:02<00:00, 49.27it/s] 74%|███████▍  | 119/160 [00:02<00:00, 48.66it/s]
+ 78%|███████▊  | 124/160 [00:02<00:00, 43.97it/s] 81%|████████  | 129/160 [00:02<00:00, 43.98it/s]
+ 84%|████████▍ | 135/160 [00:02<00:00, 46.86it/s] 88%|████████▊ | 140/160 [00:02<00:00, 47.47it/s]
+ 91%|█████████ | 145/160 [00:03<00:00, 47.41it/s] 94%|█████████▍| 150/160 [00:03<00:00, 45.80it/s]
+ 97%|█████████▋| 155/160 [00:03<00:00, 43.33it/s]100%|██████████| 160/160 [00:03<00:00, 47.36it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 8633.14it/s]
+0it [00:00, ?it/s]160it [00:00, 5123.24it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=16 rep=0 pass@1=116/160 (72.50%)
+HUMANEVAL SCORE START split_fused_ragged BS=16 rep=0
+Reading samples...
+Running test suites...
+  2%|▏         | 3/160 [00:00<00:05, 29.55it/s]  6%|▌         | 9/160 [00:00<00:03, 43.60it/s]
+  9%|▉         | 15/160 [00:00<00:03, 47.31it/s] 12%|█▎        | 20/160 [00:00<00:03, 42.53it/s]
+ 16%|█▌        | 25/160 [00:00<00:03, 43.12it/s] 19%|█▉        | 31/160 [00:00<00:02, 44.69it/s]
+ 22%|██▎       | 36/160 [00:00<00:02, 45.00it/s] 26%|██▌       | 41/160 [00:00<00:02, 45.33it/s]
+ 30%|███       | 48/160 [00:01<00:02, 43.93it/s] 34%|███▍      | 54/160 [00:01<00:02, 47.53it/s]
+ 37%|███▋      | 59/160 [00:01<00:02, 47.31it/s] 41%|████      | 65/160 [00:01<00:01, 48.54it/s]
+ 44%|████▍     | 70/160 [00:01<00:01, 46.14it/s] 48%|████▊     | 76/160 [00:01<00:01, 49.03it/s]
+ 51%|█████     | 81/160 [00:01<00:01, 47.37it/s] 54%|█████▍    | 86/160 [00:01<00:01, 47.68it/s]
+ 57%|█████▋    | 91/160 [00:01<00:01, 47.42it/s] 60%|██████    | 96/160 [00:02<00:01, 47.00it/s]
+ 64%|██████▍   | 102/160 [00:02<00:01, 48.13it/s] 67%|██████▋   | 107/160 [00:02<00:01, 46.29it/s]
+ 70%|███████   | 112/160 [00:02<00:01, 45.42it/s] 73%|███████▎  | 117/160 [00:02<00:00, 43.86it/s]
+ 78%|███████▊  | 124/160 [00:02<00:00, 47.93it/s] 81%|████████  | 129/160 [00:02<00:00, 48.27it/s]
+ 84%|████████▍ | 134/160 [00:02<00:00, 42.91it/s] 88%|████████▊ | 140/160 [00:03<00:00, 43.96it/s]
+ 91%|█████████▏| 146/160 [00:03<00:00, 46.07it/s] 94%|█████████▍| 151/160 [00:03<00:00, 46.94it/s]
+ 98%|█████████▊| 156/160 [00:03<00:00, 46.28it/s]100%|██████████| 160/160 [00:03<00:00, 46.51it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17145.85it/s]
+0it [00:00, ?it/s]160it [00:00, 5157.38it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs16_g5_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_fused_ragged BS=16 rep=0 pass@1=116/160 (72.50%)
+HUMANEVAL SCORE START pad_adaptive BS=16 rep=0
+Reading samples...
+Running test suites...
+  2%|▎         | 4/160 [00:00<00:04, 34.22it/s]  6%|▌         | 9/160 [00:00<00:04, 35.79it/s]
+  9%|▉         | 14/160 [00:00<00:03, 36.72it/s] 12%|█▎        | 20/160 [00:00<00:03, 43.86it/s]
+ 16%|█▌        | 25/160 [00:00<00:03, 43.29it/s] 19%|█▉        | 30/160 [00:00<00:02, 43.99it/s]
+ 22%|██▏       | 35/160 [00:00<00:02, 43.88it/s] 25%|██▌       | 40/160 [00:00<00:02, 43.17it/s]
+ 28%|██▊       | 45/160 [00:01<00:02, 42.83it/s] 31%|███▏      | 50/160 [00:01<00:02, 43.68it/s]
+ 34%|███▍      | 55/160 [00:01<00:02, 43.35it/s] 38%|███▊      | 60/160 [00:01<00:02, 42.20it/s]
+ 41%|████      | 65/160 [00:01<00:02, 41.80it/s] 44%|████▍     | 70/160 [00:01<00:02, 41.36it/s]
+ 48%|████▊     | 76/160 [00:01<00:01, 42.76it/s] 51%|█████     | 81/160 [00:01<00:01, 43.60it/s]
+ 54%|█████▍    | 86/160 [00:02<00:01, 43.08it/s] 57%|█████▋    | 91/160 [00:02<00:01, 43.16it/s]
+ 60%|██████    | 96/160 [00:02<00:01, 43.23it/s] 63%|██████▎   | 101/160 [00:02<00:01, 43.00it/s]
+ 66%|██████▋   | 106/160 [00:02<00:01, 42.83it/s] 69%|██████▉   | 111/160 [00:02<00:01, 41.93it/s]
+ 73%|███████▎  | 117/160 [00:02<00:01, 42.98it/s] 76%|███████▋  | 122/160 [00:02<00:00, 43.67it/s]
+ 79%|███████▉  | 127/160 [00:02<00:00, 43.69it/s] 82%|████████▎ | 132/160 [00:03<00:00, 44.26it/s]
+ 86%|████████▌ | 137/160 [00:03<00:00, 42.77it/s] 89%|████████▉ | 142/160 [00:03<00:00, 44.05it/s]
+ 92%|█████████▏| 147/160 [00:03<00:00, 43.62it/s] 95%|█████████▌| 152/160 [00:03<00:00, 44.46it/s]
+ 99%|█████████▉| 159/160 [00:03<00:00, 51.38it/s]100%|██████████| 160/160 [00:03<00:00, 43.72it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 17053.05it/s]
+0it [00:00, ?it/s]160it [00:00, 4192.18it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_adaptive_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE pad_adaptive BS=16 rep=0 pass@1=116/160 (72.50%)
+HUMANEVAL SCORE START split_adaptive BS=16 rep=0
+Reading samples...
+Running test suites...
+  3%|▎         | 5/160 [00:00<00:04, 37.20it/s]  7%|▋         | 11/160 [00:00<00:03, 40.09it/s]
+ 10%|█         | 16/160 [00:00<00:03, 41.06it/s] 13%|█▎        | 21/160 [00:00<00:03, 43.77it/s]
+ 16%|█▋        | 26/160 [00:00<00:02, 44.86it/s] 19%|█▉        | 31/160 [00:00<00:02, 44.56it/s]
+ 23%|██▎       | 37/160 [00:00<00:02, 43.58it/s] 27%|██▋       | 43/160 [00:00<00:02, 45.48it/s]
+ 30%|███       | 48/160 [00:01<00:02, 44.35it/s] 33%|███▎      | 53/160 [00:01<00:02, 44.12it/s]
+ 36%|███▋      | 58/160 [00:01<00:02, 43.35it/s] 39%|███▉      | 63/160 [00:01<00:02, 43.49it/s]
+ 42%|████▎     | 68/160 [00:01<00:02, 44.47it/s] 46%|████▌     | 73/160 [00:01<00:01, 44.17it/s]
+ 49%|████▉     | 78/160 [00:01<00:01, 42.83it/s] 52%|█████▏    | 83/160 [00:01<00:01, 42.25it/s]
+ 55%|█████▌    | 88/160 [00:02<00:01, 41.43it/s] 59%|█████▉    | 94/160 [00:02<00:01, 45.17it/s]
+ 62%|██████▏   | 99/160 [00:02<00:01, 40.88it/s] 65%|██████▌   | 104/160 [00:02<00:01, 40.99it/s]
+ 68%|██████▊   | 109/160 [00:02<00:01, 43.14it/s] 72%|███████▏  | 115/160 [00:02<00:01, 43.31it/s]
+ 76%|███████▌  | 121/160 [00:02<00:00, 45.72it/s] 79%|███████▉  | 126/160 [00:02<00:00, 45.38it/s]
+ 82%|████████▏ | 131/160 [00:03<00:00, 44.73it/s] 86%|████████▌ | 137/160 [00:03<00:00, 42.35it/s]
+ 89%|████████▉ | 142/160 [00:03<00:00, 44.19it/s] 92%|█████████▏| 147/160 [00:03<00:00, 44.43it/s]
+Writing results to /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_adaptive_similar_bs16_g4_rep0_first160_qwen14b_bf16_eager_g2_3_4_5_adaptive_greedy_256_ar_pad_fusedsplit_bs2_4_8_16_r1_acceptance.normalized.jsonl_results.jsonl...
+HUMANEVAL SCORE split_adaptive BS=16 rep=0 pass@1=114/160 (71.25%)
+HUMANEVAL TIMING ROW {'methods': 'ar', 'draft length': '', 'batch size': 2, 'e2e throughput': 33.27894082881179, 'e2e speedup vs ar': 1.0, 'first round throughput': 23.87324772944958, 'first round speedup vs ar': 1.0, 'after first round throughput': 33.38368550655483, 'after first round speedup vs ar': 1.0, 'acceptance length': '', 'pass@1': 0.76875, 'mean PTL first (ms/token)': 47.44466864200389, 'mean PTL first speedup vs ar': 1.0, 'mean PTL last (ms/token)': 47.14241283093449, 'mean PTL last speedup vs ar': 1.0, 'mean PTL all (ms/token)': 47.29354073646919, 'mean PTL all speedup vs ar': 1.0}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=2)', 'draft length': 2, 'batch size': 2, 'e2e throughput': 39.99299104507101, 'e2e speedup vs ar': 1.2017507182934866, 'first round throughput': 30.66534353203841, 'first round speedup vs ar': 1.2845065690082138, 'after first round throughput': 40.21650714385065, 'after first round speedup vs ar': 1.2046754734720408, 'acceptance length': 1.7100093545369504, 'pass@1': 0.75625, 'mean PTL first (ms/token)': 40.806600208234656, 'mean PTL first speedup vs ar': 1.1626714404016851, 'mean PTL last (ms/token)': 39.71476936891778, 'mean PTL last speedup vs ar': 1.1870247159946963, 'mean PTL all (ms/token)': 40.26068478857622, 'mean PTL all speedup vs ar': 1.1746829688770846}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=3)', 'draft length': 3, 'batch size': 2, 'e2e throughput': 41.074704498992496, 'e2e speedup vs ar': 1.2342551618539312, 'first round throughput': 33.78418460146324, 'first round speedup vs ar': 1.4151482439395004, 'after first round throughput': 41.28440899249348, 'after first round speedup vs ar': 1.2366642078624708, 'acceptance length': 2.4599487617421008, 'pass@1': 0.75625, 'mean PTL first (ms/token)': 40.12343017847347, 'mean PTL first speedup vs ar': 1.1824679104195415, 'mean PTL last (ms/token)': 38.39438931964048, 'mean PTL last speedup vs ar': 1.2278464032456688, 'mean PTL all (ms/token)': 39.258909749056976, 'mean PTL all speedup vs ar': 1.2046575169501545}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=4)', 'draft length': 4, 'batch size': 2, 'e2e throughput': 41.32843446679883, 'e2e speedup vs ar': 1.2418795020969555, 'first round throughput': 32.28484787239468, 'first round speedup vs ar': 1.3523441903787858, 'after first round throughput': 41.62673952141882, 'after first round speedup vs ar': 1.2469186337513716, 'acceptance length': 3.1121852970795567, 'pass@1': 0.74375, 'mean PTL first (ms/token)': 40.027967729318945, 'mean PTL first speedup vs ar': 1.1852879707218436, 'mean PTL last (ms/token)': 38.61384844367865, 'mean PTL last speedup vs ar': 1.22086802354589, 'mean PTL all (ms/token)': 39.3209080864988, 'mean PTL all speedup vs ar': 1.2027581009175083}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=5)', 'draft length': 5, 'batch size': 2, 'e2e throughput': 40.77372075683736, 'e2e speedup vs ar': 1.2252108913735873, 'first round throughput': 30.726535271315008, 'first round speedup vs ar': 1.287069761916446, 'after first round throughput': 41.150713825750834, 'after first round speedup vs ar': 1.2326594023799726, 'acceptance length': 3.733098591549296, 'pass@1': 0.7625, 'mean PTL first (ms/token)': 41.33008612625716, 'mean PTL first speedup vs ar': 1.1479450707425969, 'mean PTL last (ms/token)': 39.08194177910983, 'mean PTL last speedup vs ar': 1.2062454086181857, 'mean PTL all (ms/token)': 40.20601395268349, 'mean PTL all speedup vs ar': 1.1762802647416544}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=2)', 'draft length': 2, 'batch size': 2, 'e2e throughput': 41.09918918996992, 'e2e speedup vs ar': 1.2349909031476032, 'first round throughput': 29.51345475304096, 'first round speedup vs ar': 1.2362563773270667, 'after first round throughput': 41.39410239654593, 'after first round speedup vs ar': 1.2399500465105409, 'acceptance length': 1.72437266417512, 'pass@1': 0.74375, 'mean PTL first (ms/token)': 40.0232463026038, 'mean PTL first speedup vs ar': 1.1854277957187414, 'mean PTL last (ms/token)': 38.4533859515277, 'mean PTL last speedup vs ar': 1.2259625950848572, 'mean PTL all (ms/token)': 39.23831612706575, 'mean PTL all speedup vs ar': 1.2052897627746852}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=3)', 'draft length': 3, 'batch size': 2, 'e2e throughput': 43.17702529207562, 'e2e speedup vs ar': 1.2974278692996863, 'first round throughput': 32.96093068543449, 'first round speedup vs ar': 1.380663873594983, 'after first round throughput': 43.48827038095299, 'after first round speedup vs ar': 1.3026803278629657, 'acceptance length': 2.457774798927614, 'pass@1': 0.75, 'mean PTL first (ms/token)': 38.27137739939103, 'mean PTL first speedup vs ar': 1.239690647840619, 'mean PTL last (ms/token)': 36.878132099311365, 'mean PTL last speedup vs ar': 1.2783297349220892, 'mean PTL all (ms/token)': 37.5747547493512, 'mean PTL all speedup vs ar': 1.2586520138840243}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=4)', 'draft length': 4, 'batch size': 2, 'e2e throughput': 42.915844668992264, 'e2e speedup vs ar': 1.2895796440683942, 'first round throughput': 31.696583381378435, 'first round speedup vs ar': 1.3277030314680702, 'after first round throughput': 43.308147571521594, 'after first round speedup vs ar': 1.2972847938858671, 'acceptance length': 3.161060142711519, 'pass@1': 0.74375, 'mean PTL first (ms/token)': 38.99838128985984, 'mean PTL first speedup vs ar': 1.2165804598238597, 'mean PTL last (ms/token)': 37.23098303855199, 'mean PTL last speedup vs ar': 1.266214560655554, 'mean PTL all (ms/token)': 38.11468216420592, 'mean PTL all speedup vs ar': 1.240822120271628}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=5)', 'draft length': 5, 'batch size': 2, 'e2e throughput': 43.57315285024492, 'e2e speedup vs ar': 1.3093311194724304, 'first round throughput': 31.12828554685541, 'first round speedup vs ar': 1.3038982336892584, 'after first round throughput': 44.06278483099894, 'after first round speedup vs ar': 1.3198897653869668, 'acceptance length': 3.7302141527001864, 'pass@1': 0.75, 'mean PTL first (ms/token)': 38.73883554343118, 'mean PTL first speedup vs ar': 1.2247314091001098, 'mean PTL last (ms/token)': 36.86455052495843, 'mean PTL last speedup vs ar': 1.2788006949662285, 'mean PTL all (ms/token)': 37.801693034194805, 'mean PTL all speedup vs ar': 1.251095835672974}
+HUMANEVAL TIMING ROW {'methods': 'pad_adaptive', 'draft length': 4, 'batch size': 2, 'e2e throughput': 40.56367867643647, 'e2e speedup vs ar': 1.218899329912501, 'first round throughput': 32.0557493458298, 'first round speedup vs ar': 1.3427477362573692, 'after first round throughput': 40.84088635568382, 'after first round speedup vs ar': 1.2233785975387523, 'acceptance length': 4.640905327077008, 'pass@1': 0.75, 'mean PTL first (ms/token)': 41.030036775782925, 'mean PTL first speedup vs ar': 1.1563399004801054, 'mean PTL last (ms/token)': 40.31370378857907, 'mean PTL last speedup vs ar': 1.1693892746289911, 'mean PTL all (ms/token)': 40.671870282181, 'mean PTL all speedup vs ar': 1.1628071295553195}
+HUMANEVAL TIMING ROW {'methods': 'split_adaptive', 'draft length': 4, 'batch size': 2, 'e2e throughput': 41.99375871488984, 'e2e speedup vs ar': 1.2618718525600747, 'first round throughput': 31.49342579897152, 'first round speedup vs ar': 1.3191931887893842, 'after first round throughput': 42.3516904445914, 'after first round speedup vs ar': 1.2686343584286315, 'acceptance length': 4.663643858202803, 'pass@1': 0.75, 'mean PTL first (ms/token)': 39.802783408510955, 'mean PTL first speedup vs ar': 1.191993739610152, 'mean PTL last (ms/token)': 39.13089151447151, 'mean PTL last speedup vs ar': 1.204736488395623, 'mean PTL all (ms/token)': 39.46683746149123, 'mean PTL all speedup vs ar': 1.198310880181739}
+HUMANEVAL TIMING ROW {'methods': 'ar', 'draft length': '', 'batch size': 4, 'e2e throughput': 54.71730595013659, 'e2e speedup vs ar': 1.0, 'first round throughput': 23.75941634145051, 'first round speedup vs ar': 1.0, 'after first round throughput': 55.294813941338234, 'after first round speedup vs ar': 1.0, 'acceptance length': '', 'pass@1': 0.7375, 'mean PTL first (ms/token)': 47.09577794068704, 'mean PTL first speedup vs ar': 1.0, 'mean PTL last (ms/token)': 45.285752257840215, 'mean PTL last speedup vs ar': 1.0, 'mean PTL all (ms/token)': 46.00656045690909, 'mean PTL all speedup vs ar': 1.0}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=2)', 'draft length': 2, 'batch size': 4, 'e2e throughput': 63.97909777013854, 'e2e speedup vs ar': 1.1692662249936452, 'first round throughput': 39.22899296910204, 'first round speedup vs ar': 1.6510924513184868, 'after first round throughput': 64.75438840579035, 'after first round speedup vs ar': 1.171075256252561, 'acceptance length': 1.7102497611573633, 'pass@1': 0.75625, 'mean PTL first (ms/token)': 43.43080472029495, 'mean PTL first speedup vs ar': 1.0843864912012435, 'mean PTL last (ms/token)': 39.317550281736935, 'mean PTL last speedup vs ar': 1.151794858360632, 'mean PTL all (ms/token)': 40.564036084502185, 'mean PTL all speedup vs ar': 1.1341711747092709}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=3)', 'draft length': 3, 'batch size': 4, 'e2e throughput': 66.42272153751924, 'e2e speedup vs ar': 1.213925290803785, 'first round throughput': 45.67478655551583, 'first round speedup vs ar': 1.922386724451304, 'after first round throughput': 67.14916111620046, 'after first round speedup vs ar': 1.2143844301101798, 'acceptance length': 2.4726190476190477, 'pass@1': 0.74375, 'mean PTL first (ms/token)': 43.365182664627255, 'mean PTL first speedup vs ar': 1.086027431382246, 'mean PTL last (ms/token)': 39.111253821297645, 'mean PTL last speedup vs ar': 1.1578701226187822, 'mean PTL all (ms/token)': 40.04243947953702, 'mean PTL all speedup vs ar': 1.1489449957318392}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=4)', 'draft length': 4, 'batch size': 4, 'e2e throughput': 64.86031955159218, 'e2e speedup vs ar': 1.1853712171191109, 'first round throughput': 45.6924555653877, 'first round speedup vs ar': 1.9231303879158412, 'after first round throughput': 65.58808487397474, 'after first round speedup vs ar': 1.1861525557090498, 'acceptance length': 3.1044806517311607, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 43.798190265100565, 'mean PTL first speedup vs ar': 1.0752905007176534, 'mean PTL last (ms/token)': 39.908134292864176, 'mean PTL last speedup vs ar': 1.134749921545132, 'mean PTL all (ms/token)': 40.510734721583525, 'mean PTL all speedup vs ar': 1.1356634426182715}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=5)', 'draft length': 5, 'batch size': 4, 'e2e throughput': 66.55808074857445, 'e2e speedup vs ar': 1.2163990823895507, 'first round throughput': 45.841510448485806, 'first round speedup vs ar': 1.9294038956887603, 'after first round throughput': 67.43629143244758, 'after first round speedup vs ar': 1.219577147035708, 'acceptance length': 3.7221042698749707, 'pass@1': 0.73125, 'mean PTL first (ms/token)': 43.19504049888597, 'mean PTL first speedup vs ar': 1.0903052155235662, 'mean PTL last (ms/token)': 39.51388307179777, 'mean PTL last speedup vs ar': 1.1460719306061316, 'mean PTL all (ms/token)': 40.048066764320076, 'mean PTL all speedup vs ar': 1.148783553714448}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=2)', 'draft length': 2, 'batch size': 4, 'e2e throughput': 63.7521469225982, 'e2e speedup vs ar': 1.1651185272296662, 'first round throughput': 37.40882015710138, 'first round speedup vs ar': 1.57448396961832, 'after first round throughput': 64.59817457292648, 'after first round speedup vs ar': 1.1682501480420586, 'acceptance length': 1.7205586142070632, 'pass@1': 0.74375, 'mean PTL first (ms/token)': 44.02556457864704, 'mean PTL first speedup vs ar': 1.069737058262033, 'mean PTL last (ms/token)': 40.0216704612495, 'mean PTL last speedup vs ar': 1.1315307865944177, 'mean PTL all (ms/token)': 41.33427932840546, 'mean PTL all speedup vs ar': 1.1130364724973634}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=3)', 'draft length': 3, 'batch size': 4, 'e2e throughput': 68.83494959209249, 'e2e speedup vs ar': 1.2580105763032483, 'first round throughput': 43.65199094103755, 'first round speedup vs ar': 1.8372501375331598, 'after first round throughput': 69.79386476270294, 'after first round speedup vs ar': 1.2622135746174428, 'acceptance length': 2.467142129393785, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 41.09832619076145, 'mean PTL first speedup vs ar': 1.1459293432556816, 'mean PTL last (ms/token)': 37.4410639622282, 'mean PTL last speedup vs ar': 1.2095209768484678, 'mean PTL all (ms/token)': 38.21493005583922, 'mean PTL all speedup vs ar': 1.2038896941505541}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=4)', 'draft length': 4, 'batch size': 4, 'e2e throughput': 68.42656406249517, 'e2e speedup vs ar': 1.2505470229994824, 'first round throughput': 44.38031060425613, 'first round speedup vs ar': 1.8679040750184823, 'after first round throughput': 69.42637148955669, 'after first round speedup vs ar': 1.255567503368589, 'acceptance length': 3.120402712143004, 'pass@1': 0.75625, 'mean PTL first (ms/token)': 41.896813622061565, 'mean PTL first speedup vs ar': 1.1240897306779403, 'mean PTL last (ms/token)': 38.2704474055114, 'mean PTL last speedup vs ar': 1.1833086709960576, 'mean PTL all (ms/token)': 38.78831850598023, 'mean PTL all speedup vs ar': 1.1860931906552223}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=5)', 'draft length': 5, 'batch size': 4, 'e2e throughput': 67.06986165156975, 'e2e speedup vs ar': 1.2257522640586498, 'first round throughput': 44.19373562259645, 'first round speedup vs ar': 1.8600513997263632, 'after first round throughput': 68.0799950945538, 'after first round speedup vs ar': 1.2312184496502556, 'acceptance length': 3.700700934579439, 'pass@1': 0.75, 'mean PTL first (ms/token)': 41.89698126728523, 'mean PTL first speedup vs ar': 1.1240852327817048, 'mean PTL last (ms/token)': 39.527129399059596, 'mean PTL last speedup vs ar': 1.1456878591066526, 'mean PTL all (ms/token)': 39.40017631865539, 'mean PTL all speedup vs ar': 1.1676739739645703}
+HUMANEVAL TIMING ROW {'methods': 'pad_adaptive', 'draft length': 4, 'batch size': 4, 'e2e throughput': 62.104082461968176, 'e2e speedup vs ar': 1.134998907266434, 'first round throughput': 46.0253830100756, 'first round speedup vs ar': 1.93714282996843, 'after first round throughput': 62.67707482589486, 'after first round speedup vs ar': 1.1335072922460396, 'acceptance length': 4.7578411980785535, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 43.4025363187074, 'mean PTL first speedup vs ar': 1.0850927603599005, 'mean PTL last (ms/token)': 44.20516907525983, 'mean PTL last speedup vs ar': 1.0244447245692168, 'mean PTL all (ms/token)': 42.22019058731207, 'mean PTL all speedup vs ar': 1.0896814963865866}
+HUMANEVAL TIMING ROW {'methods': 'split_adaptive', 'draft length': 4, 'batch size': 4, 'e2e throughput': 65.12866227849072, 'e2e speedup vs ar': 1.1902753826703731, 'first round throughput': 44.1467962133049, 'first round speedup vs ar': 1.8580757868317965, 'after first round throughput': 65.95689417014403, 'after first round speedup vs ar': 1.1928224270745733, 'acceptance length': 4.832177931831311, 'pass@1': 0.74375, 'mean PTL first (ms/token)': 43.80528643633895, 'mean PTL first speedup vs ar': 1.0751163106564792, 'mean PTL last (ms/token)': 42.57474102835669, 'mean PTL last speedup vs ar': 1.0636765172024856, 'mean PTL all (ms/token)': 41.620983723523146, 'mean PTL all speedup vs ar': 1.10536936758915}
+HUMANEVAL TIMING ROW {'methods': 'ar', 'draft length': '', 'batch size': 8, 'e2e throughput': 88.6918476865896, 'e2e speedup vs ar': 1.0, 'first round throughput': 23.101332927848585, 'first round speedup vs ar': 1.0, 'after first round throughput': 90.7318225118187, 'after first round speedup vs ar': 1.0, 'acceptance length': '', 'pass@1': 0.7375, 'mean PTL first (ms/token)': 56.21999511592859, 'mean PTL first speedup vs ar': 1.0, 'mean PTL last (ms/token)': 49.563744606536744, 'mean PTL last speedup vs ar': 1.0, 'mean PTL all (ms/token)': 51.68771304252082, 'mean PTL all speedup vs ar': 1.0}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=2)', 'draft length': 2, 'batch size': 8, 'e2e throughput': 104.65424364156749, 'e2e speedup vs ar': 1.1799759095264788, 'first round throughput': 43.688624806776524, 'first round speedup vs ar': 1.8911733337304542, 'after first round throughput': 107.35885755116709, 'after first round speedup vs ar': 1.183254723415068, 'acceptance length': 1.7254615486784433, 'pass@1': 0.73125, 'mean PTL first (ms/token)': 53.062134816076274, 'mean PTL first speedup vs ar': 1.0595125000303527, 'mean PTL last (ms/token)': 41.977563551006874, 'mean PTL last speedup vs ar': 1.1807198992459844, 'mean PTL all (ms/token)': 45.28251998251769, 'mean PTL all speedup vs ar': 1.1414495717657938}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=3)', 'draft length': 3, 'batch size': 8, 'e2e throughput': 106.04720836140739, 'e2e speedup vs ar': 1.1956815775915102, 'first round throughput': 52.959806359787734, 'first round speedup vs ar': 2.2925000269549316, 'after first round throughput': 108.60454106417916, 'after first round speedup vs ar': 1.1969840135199792, 'acceptance length': 2.4666894431158184, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 51.30896514002691, 'mean PTL first speedup vs ar': 1.0957148514396855, 'mean PTL last (ms/token)': 40.718839996400675, 'mean PTL last speedup vs ar': 1.2172189731072376, 'mean PTL all (ms/token)': 43.68880308197367, 'mean PTL all speedup vs ar': 1.183088329189031}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=4)', 'draft length': 4, 'batch size': 8, 'e2e throughput': 110.99668099002453, 'e2e speedup vs ar': 1.2514868489633177, 'first round throughput': 54.777124875424605, 'first round speedup vs ar': 2.3711672848708636, 'after first round throughput': 113.96726975055591, 'after first round speedup vs ar': 1.2560892815275542, 'acceptance length': 3.137479871175523, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 50.71310621056672, 'mean PTL first speedup vs ar': 1.1085890673408294, 'mean PTL last (ms/token)': 40.80499279288194, 'mean PTL last speedup vs ar': 1.2146490224397906, 'mean PTL all (ms/token)': 43.491090953093554, 'mean PTL all speedup vs ar': 1.1884666930582994}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=5)', 'draft length': 5, 'batch size': 8, 'e2e throughput': 105.85619156698756, 'e2e speedup vs ar': 1.1935278644893228, 'first round throughput': 56.16656817004096, 'first round speedup vs ar': 2.4313128746927126, 'after first round throughput': 108.46552773769588, 'after first round speedup vs ar': 1.1954518793399878, 'acceptance length': 3.7039891205802356, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 52.09019344474586, 'mean PTL first speedup vs ar': 1.0792817495593172, 'mean PTL last (ms/token)': 44.70488450770339, 'mean PTL last speedup vs ar': 1.1086874544546936, 'mean PTL all (ms/token)': 44.479207236257814, 'mean PTL all speedup vs ar': 1.1620646197216145}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=2)', 'draft length': 2, 'batch size': 8, 'e2e throughput': 111.49597429281, 'e2e speedup vs ar': 1.2571163776720873, 'first round throughput': 41.025728430159226, 'first round speedup vs ar': 1.7759030856917715, 'after first round throughput': 115.04692337555721, 'after first round speedup vs ar': 1.2679886746523936, 'acceptance length': 1.7254461335095836, 'pass@1': 0.73125, 'mean PTL first (ms/token)': 51.46814602544531, 'mean PTL first speedup vs ar': 1.0923260202171265, 'mean PTL last (ms/token)': 39.59291358003863, 'mean PTL last speedup vs ar': 1.2518337279306733, 'mean PTL all (ms/token)': 43.10304556560433, 'mean PTL all speedup vs ar': 1.1991661462494645}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=3)', 'draft length': 3, 'batch size': 8, 'e2e throughput': 112.00411145931459, 'e2e speedup vs ar': 1.2628456208861896, 'first round throughput': 49.562682110976944, 'first round speedup vs ar': 2.145446856498453, 'after first round throughput': 115.36474624014761, 'after first round speedup vs ar': 1.2714915566158744, 'acceptance length': 2.4617064158548874, 'pass@1': 0.73125, 'mean PTL first (ms/token)': 50.42065747189659, 'mean PTL first speedup vs ar': 1.1150190801709483, 'mean PTL last (ms/token)': 40.60838017268905, 'mean PTL last speedup vs ar': 1.2205299594754724, 'mean PTL all (ms/token)': 42.68005431108412, 'mean PTL all speedup vs ar': 1.2110507794995329}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=4)', 'draft length': 4, 'batch size': 8, 'e2e throughput': 112.16231108209581, 'e2e speedup vs ar': 1.264629320593746, 'first round throughput': 51.614129114328726, 'first round speedup vs ar': 2.2342489619769106, 'after first round throughput': 115.54767070055611, 'after first round speedup vs ar': 1.2735076569800512, 'acceptance length': 3.1047151277013754, 'pass@1': 0.75, 'mean PTL first (ms/token)': 50.64992397149182, 'mean PTL first speedup vs ar': 1.1099719546977378, 'mean PTL last (ms/token)': 41.117960312397635, 'mean PTL last speedup vs ar': 1.2054037756243612, 'mean PTL all (ms/token)': 42.45987972930396, 'mean PTL all speedup vs ar': 1.21733065124177}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=5)', 'draft length': 5, 'batch size': 8, 'e2e throughput': 112.7925029431315, 'e2e speedup vs ar': 1.271734729686841, 'first round throughput': 53.49401291548017, 'first round speedup vs ar': 2.315624517535666, 'after first round throughput': 116.35499126077242, 'after first round speedup vs ar': 1.2824055335779907, 'acceptance length': 3.68707015130674, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 49.390240165718524, 'mean PTL first speedup vs ar': 1.1382814687131357, 'mean PTL last (ms/token)': 41.311043912198365, 'mean PTL last speedup vs ar': 1.1997698414951339, 'mean PTL all (ms/token)': 42.216937071183956, 'mean PTL all speedup vs ar': 1.2243359331201065}
+HUMANEVAL TIMING ROW {'methods': 'pad_adaptive', 'draft length': 4, 'batch size': 8, 'e2e throughput': 123.42341182650485, 'e2e speedup vs ar': 1.3915981575064957, 'first round throughput': 57.87069197553575, 'first round speedup vs ar': 2.5050802114441115, 'after first round throughput': 127.07109056755968, 'after first round speedup vs ar': 1.4005129297497296, 'acceptance length': 4.884988584474886, 'pass@1': 0.73125, 'mean PTL first (ms/token)': 43.01906784794586, 'mean PTL first speedup vs ar': 1.3068622340828584, 'mean PTL last (ms/token)': 40.11123218467015, 'mean PTL last speedup vs ar': 1.2356574931018744, 'mean PTL all (ms/token)': 37.179562762712884, 'mean PTL all speedup vs ar': 1.3902184211364115}
+HUMANEVAL TIMING ROW {'methods': 'split_adaptive', 'draft length': 4, 'batch size': 8, 'e2e throughput': 130.3770365933838, 'e2e speedup vs ar': 1.47000023107081, 'first round throughput': 54.763770095233966, 'first round speedup vs ar': 2.3705891892158486, 'after first round throughput': 135.07385003068936, 'after first round speedup vs ar': 1.4887152742147847, 'acceptance length': 4.885673758865249, 'pass@1': 0.73125, 'mean PTL first (ms/token)': 43.305901672612414, 'mean PTL first speedup vs ar': 1.298206317026839, 'mean PTL last (ms/token)': 36.69273371916438, 'mean PTL last speedup vs ar': 1.3507781945570851, 'mean PTL all (ms/token)': 35.949107911126156, 'mean PTL all speedup vs ar': 1.4378023835891518}
+HUMANEVAL TIMING ROW {'methods': 'ar', 'draft length': '', 'batch size': 16, 'e2e throughput': 147.0325872936382, 'e2e speedup vs ar': 1.0, 'first round throughput': 21.3805205493343, 'first round speedup vs ar': 1.0, 'after first round throughput': 154.43282166585607, 'after first round speedup vs ar': 1.0, 'acceptance length': '', 'pass@1': 0.74375, 'mean PTL first (ms/token)': 71.84429341192283, 'mean PTL first speedup vs ar': 1.0, 'mean PTL last (ms/token)': 53.90755624240896, 'mean PTL last speedup vs ar': 1.0, 'mean PTL all (ms/token)': 56.62621252431118, 'mean PTL all speedup vs ar': 1.0}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=2)', 'draft length': 2, 'batch size': 16, 'e2e throughput': 180.79674493731562, 'e2e speedup vs ar': 1.22963724073118, 'first round throughput': 44.5168039705345, 'first round speedup vs ar': 2.0821197438955976, 'after first round throughput': 191.53428907846188, 'after first round speedup vs ar': 1.2402434081848333, 'acceptance length': 1.7210484086654185, 'pass@1': 0.725, 'mean PTL first (ms/token)': 65.9876182477635, 'mean PTL first speedup vs ar': 1.0887541529710814, 'mean PTL last (ms/token)': 43.91541199389799, 'mean PTL last speedup vs ar': 1.2275316066691886, 'mean PTL all (ms/token)': 47.50301894830184, 'mean PTL all speedup vs ar': 1.1920550267749976}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=3)', 'draft length': 3, 'batch size': 16, 'e2e throughput': 188.85900855559646, 'e2e speedup vs ar': 1.2844704159250555, 'first round throughput': 55.86367057153051, 'first round speedup vs ar': 2.6128302368797973, 'after first round throughput': 199.97744871616186, 'after first round speedup vs ar': 1.2949154626524277, 'acceptance length': 2.4560901749663526, 'pass@1': 0.7125, 'mean PTL first (ms/token)': 64.91114278568895, 'mean PTL first speedup vs ar': 1.106809868517096, 'mean PTL last (ms/token)': 44.21956892641718, 'mean PTL last speedup vs ar': 1.2190882351683008, 'mean PTL all (ms/token)': 45.09873537366531, 'mean PTL all speedup vs ar': 1.2556053302855394}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=4)', 'draft length': 4, 'batch size': 16, 'e2e throughput': 187.83544456239164, 'e2e speedup vs ar': 1.2775089387991672, 'first round throughput': 59.716433841640225, 'first round speedup vs ar': 2.7930299313268847, 'after first round throughput': 198.98044305714313, 'after first round speedup vs ar': 1.2884595444851359, 'acceptance length': 3.0964590964590966, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 63.23953180087025, 'mean PTL first speedup vs ar': 1.1360661814851414, 'mean PTL last (ms/token)': 45.70262632064019, 'mean PTL last speedup vs ar': 1.1795286306787858, 'mean PTL all (ms/token)': 44.742553044720346, 'mean PTL all speedup vs ar': 1.2656008356902002}
+HUMANEVAL TIMING ROW {'methods': 'pad (gamma=5)', 'draft length': 5, 'batch size': 16, 'e2e throughput': 179.41438946520745, 'e2e speedup vs ar': 1.2202355461983383, 'first round throughput': 63.28835170203435, 'first round speedup vs ar': 2.9600940517795244, 'after first round throughput': 189.24302718743857, 'after first round speedup vs ar': 1.225406783001743, 'acceptance length': 3.6796184271754306, 'pass@1': 0.73125, 'mean PTL first (ms/token)': 63.64406706974274, 'mean PTL first speedup vs ar': 1.1288451024538404, 'mean PTL last (ms/token)': 46.58401677626127, 'mean PTL last speedup vs ar': 1.1572114208468103, 'mean PTL all (ms/token)': 45.16365519442117, 'mean PTL all speedup vs ar': 1.2538004791805673}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=2)', 'draft length': 2, 'batch size': 16, 'e2e throughput': 206.93549914662998, 'e2e speedup vs ar': 1.4074124855965429, 'first round throughput': 42.205941720025095, 'first round speedup vs ar': 1.9740371438869955, 'after first round throughput': 222.90259974623618, 'after first round speedup vs ar': 1.443362863812248, 'acceptance length': 1.7279322853688028, 'pass@1': 0.71875, 'mean PTL first (ms/token)': 63.199930104668134, 'mean PTL first speedup vs ar': 1.136778051699399, 'mean PTL last (ms/token)': 38.40235261512091, 'mean PTL last speedup vs ar': 1.4037566079007067, 'mean PTL all (ms/token)': 43.11067274709764, 'mean PTL all speedup vs ar': 1.3135079764702455}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=3)', 'draft length': 3, 'batch size': 16, 'e2e throughput': 202.3420469814304, 'e2e speedup vs ar': 1.3761714372701197, 'first round throughput': 52.76114065875674, 'first round speedup vs ar': 2.4677201164028486, 'after first round throughput': 217.11865267537803, 'after first round speedup vs ar': 1.4059100282785375, 'acceptance length': 2.4450568377540476, 'pass@1': 0.7375, 'mean PTL first (ms/token)': 63.833940608685666, 'mean PTL first speedup vs ar': 1.125487361846297, 'mean PTL last (ms/token)': 38.984879277329355, 'mean PTL last speedup vs ar': 1.3827811510950991, 'mean PTL all (ms/token)': 42.09007260274707, 'mean PTL all speedup vs ar': 1.3453579198771775}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=4)', 'draft length': 4, 'batch size': 16, 'e2e throughput': 209.11432075188551, 'e2e speedup vs ar': 1.4222311162508767, 'first round throughput': 56.37720016219619, 'first round speedup vs ar': 2.63684880974292, 'after first round throughput': 224.8202737998504, 'after first round speedup vs ar': 1.455780392890124, 'acceptance length': 3.121719822365765, 'pass@1': 0.725, 'mean PTL first (ms/token)': 62.333034251640996, 'mean PTL first speedup vs ar': 1.1525877774838378, 'mean PTL last (ms/token)': 40.641799691046614, 'mean PTL last speedup vs ar': 1.3264067204751464, 'mean PTL all (ms/token)': 41.987873880422555, 'mean PTL all speedup vs ar': 1.3486325286576122}
+HUMANEVAL TIMING ROW {'methods': 'split_fused_ragged (gamma=5)', 'draft length': 5, 'batch size': 16, 'e2e throughput': 211.73243841402308, 'e2e speedup vs ar': 1.4400374931250655, 'first round throughput': 60.05284002055648, 'first round speedup vs ar': 2.8087641683928166, 'after first round throughput': 228.01125704968482, 'after first round speedup vs ar': 1.4764429904870175, 'acceptance length': 3.7294255568581476, 'pass@1': 0.725, 'mean PTL first (ms/token)': 59.871427451841136, 'mean PTL first speedup vs ar': 1.1999762903550668, 'mean PTL last (ms/token)': 40.857322068191685, 'mean PTL last speedup vs ar': 1.319409924919606, 'mean PTL all (ms/token)': 41.82874084265154, 'mean PTL all speedup vs ar': 1.3537632590310031}
+HUMANEVAL TIMING ROW {'methods': 'pad_adaptive', 'draft length': 4, 'batch size': 16, 'e2e throughput': 170.05016140033513, 'e2e speedup vs ar': 1.1565474329899985, 'first round throughput': 59.718280327873316, 'first round speedup vs ar': 2.7931162943426413, 'after first round throughput': 178.4638053768359, 'after first round speedup vs ar': 1.1556080077522335, 'acceptance length': 4.972753623188406, 'pass@1': 0.725, 'mean PTL first (ms/token)': 63.315521034757744, 'mean PTL first speedup vs ar': 1.1347027117171338, 'mean PTL last (ms/token)': 51.0739952673339, 'mean PTL last speedup vs ar': 1.0554795245651627, 'mean PTL all (ms/token)': 46.239493164405005, 'mean PTL all speedup vs ar': 1.2246287458856022}
+HUMANEVAL TIMING ROW {'methods': 'split_adaptive', 'draft length': 4, 'batch size': 16, 'e2e throughput': 179.69815441824102, 'e2e speedup vs ar': 1.2221654921936902, 'first round throughput': 56.982289720720466, 'first round speedup vs ar': 2.665149783852885, 'after first round throughput': 190.28386170023512, 'after first round speedup vs ar': 1.2321465064722408, 'acceptance length': 4.917053364269141, 'pass@1': 0.7125, 'mean PTL first (ms/token)': 61.95534654752225, 'mean PTL first speedup vs ar': 1.1596140997583697, 'mean PTL last (ms/token)': 48.55959821534259, 'mean PTL last speedup vs ar': 1.1101318425937194, 'mean PTL all (ms/token)': 44.30501999789843, 'mean PTL all speedup vs ar': 1.278099243087966}
+HUMANEVAL REPORT TABLE:
+# HumanEval timing and pass@1 (first 160 tasks)
+
+Decoding: greedy. One continuation per task per repetition. E2E, first-round, and later throughput use generated tokens/s; PTL uses ms/generated token.
+Pass@1 removes a Markdown code fence and a repeated leading function definition before appending the generated code to the official HumanEval prompt. Raw text is preserved.
+
+| Method | Draft length | Batch | E2E | First round | Later rounds | Mean accepted draft length | pass@1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ar | n/a | 2 | 33.3 tok/s | 23.9 tok/s | 33.4 tok/s | n/a | 76.88% |
+| pad | 2 | 2 | 40.0 tok/s | 30.7 tok/s | 40.2 tok/s | 1.7100093545369504 | 75.62% |
+| pad | 3 | 2 | 41.1 tok/s | 33.8 tok/s | 41.3 tok/s | 2.4599487617421008 | 75.62% |
+| pad | 4 | 2 | 41.3 tok/s | 32.3 tok/s | 41.6 tok/s | 3.1121852970795567 | 74.38% |
+| pad | 5 | 2 | 40.8 tok/s | 30.7 tok/s | 41.2 tok/s | 3.733098591549296 | 76.25% |
+| split_fused_ragged | 2 | 2 | 41.1 tok/s | 29.5 tok/s | 41.4 tok/s | 1.72437266417512 | 74.38% |
+| split_fused_ragged | 3 | 2 | 43.2 tok/s | 33.0 tok/s | 43.5 tok/s | 2.457774798927614 | 75.00% |
+| split_fused_ragged | 4 | 2 | 42.9 tok/s | 31.7 tok/s | 43.3 tok/s | 3.161060142711519 | 74.38% |
+| split_fused_ragged | 5 | 2 | 43.6 tok/s | 31.1 tok/s | 44.1 tok/s | 3.7302141527001864 | 75.00% |
+| pad_adaptive | adaptive (initial 4) | 2 | 40.6 tok/s | 32.1 tok/s | 40.8 tok/s | 4.640905327077008 | 75.00% |
+| split_adaptive | adaptive (initial 4) | 2 | 42.0 tok/s | 31.5 tok/s | 42.4 tok/s | 4.663643858202803 | 75.00% |
+| ar | n/a | 4 | 54.7 tok/s | 23.8 tok/s | 55.3 tok/s | n/a | 73.75% |
+| pad | 2 | 4 | 64.0 tok/s | 39.2 tok/s | 64.8 tok/s | 1.7102497611573633 | 75.62% |
+| pad | 3 | 4 | 66.4 tok/s | 45.7 tok/s | 67.1 tok/s | 2.4726190476190477 | 74.38% |
+| pad | 4 | 4 | 64.9 tok/s | 45.7 tok/s | 65.6 tok/s | 3.1044806517311607 | 73.75% |
+| pad | 5 | 4 | 66.6 tok/s | 45.8 tok/s | 67.4 tok/s | 3.7221042698749707 | 73.12% |
+| split_fused_ragged | 2 | 4 | 63.8 tok/s | 37.4 tok/s | 64.6 tok/s | 1.7205586142070632 | 74.38% |
+| split_fused_ragged | 3 | 4 | 68.8 tok/s | 43.7 tok/s | 69.8 tok/s | 2.467142129393785 | 73.75% |
+| split_fused_ragged | 4 | 4 | 68.4 tok/s | 44.4 tok/s | 69.4 tok/s | 3.120402712143004 | 75.62% |
+| split_fused_ragged | 5 | 4 | 67.1 tok/s | 44.2 tok/s | 68.1 tok/s | 3.700700934579439 | 75.00% |
+| pad_adaptive | adaptive (initial 4) | 4 | 62.1 tok/s | 46.0 tok/s | 62.7 tok/s | 4.7578411980785535 | 73.75% |
+| split_adaptive | adaptive (initial 4) | 4 | 65.1 tok/s | 44.1 tok/s | 66.0 tok/s | 4.832177931831311 | 74.38% |
+| ar | n/a | 8 | 88.7 tok/s | 23.1 tok/s | 90.7 tok/s | n/a | 73.75% |
+| pad | 2 | 8 | 104.7 tok/s | 43.7 tok/s | 107.4 tok/s | 1.7254615486784433 | 73.12% |
+| pad | 3 | 8 | 106.0 tok/s | 53.0 tok/s | 108.6 tok/s | 2.4666894431158184 | 73.75% |
+| pad | 4 | 8 | 111.0 tok/s | 54.8 tok/s | 114.0 tok/s | 3.137479871175523 | 73.75% |
+| pad | 5 | 8 | 105.9 tok/s | 56.2 tok/s | 108.5 tok/s | 3.7039891205802356 | 73.75% |
+| split_fused_ragged | 2 | 8 | 111.5 tok/s | 41.0 tok/s | 115.0 tok/s | 1.7254461335095836 | 73.12% |
+| split_fused_ragged | 3 | 8 | 112.0 tok/s | 49.6 tok/s | 115.4 tok/s | 2.4617064158548874 | 73.12% |
+| split_fused_ragged | 4 | 8 | 112.2 tok/s | 51.6 tok/s | 115.5 tok/s | 3.1047151277013754 | 75.00% |
+| split_fused_ragged | 5 | 8 | 112.8 tok/s | 53.5 tok/s | 116.4 tok/s | 3.68707015130674 | 73.75% |
+| pad_adaptive | adaptive (initial 4) | 8 | 123.4 tok/s | 57.9 tok/s | 127.1 tok/s | 4.884988584474886 | 73.12% |
+| split_adaptive | adaptive (initial 4) | 8 | 130.4 tok/s | 54.8 tok/s | 135.1 tok/s | 4.885673758865249 | 73.12% |
+| ar | n/a | 16 | 147.0 tok/s | 21.4 tok/s | 154.4 tok/s | n/a | 74.38% |
+| pad | 2 | 16 | 180.8 tok/s | 44.5 tok/s | 191.5 tok/s | 1.7210484086654185 | 72.50% |
+| pad | 3 | 16 | 188.9 tok/s | 55.9 tok/s | 200.0 tok/s | 2.4560901749663526 | 71.25% |
+| pad | 4 | 16 | 187.8 tok/s | 59.7 tok/s | 199.0 tok/s | 3.0964590964590966 | 73.75% |
+| pad | 5 | 16 | 179.4 tok/s | 63.3 tok/s | 189.2 tok/s | 3.6796184271754306 | 73.12% |
+| split_fused_ragged | 2 | 16 | 206.9 tok/s | 42.2 tok/s | 222.9 tok/s | 1.7279322853688028 | 71.88% |
+| split_fused_ragged | 3 | 16 | 202.3 tok/s | 52.8 tok/s | 217.1 tok/s | 2.4450568377540476 | 73.75% |
+| split_fused_ragged | 4 | 16 | 209.1 tok/s | 56.4 tok/s | 224.8 tok/s | 3.121719822365765 | 72.50% |
+| split_fused_ragged | 5 | 16 | 211.7 tok/s | 60.1 tok/s | 228.0 tok/s | 3.7294255568581476 | 72.50% |
+| pad_adaptive | adaptive (initial 4) | 16 | 170.1 tok/s | 59.7 tok/s | 178.5 tok/s | 4.972753623188406 | 72.50% |
+| split_adaptive | adaptive (initial 4) | 16 | 179.7 tok/s | 57.0 tok/s | 190.3 tok/s | 4.917053364269141 | 71.25% |
+
+HUMANEVAL REPORT FILES: /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pass1_report.json /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pass1_report.md /kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pass1_report.csv /kaggle/working/bass_humaneval_first160_fixed_and_adaptive_timing_greedy.csv /kaggle/working/bass_humaneval_first160_fixed_and_adaptive_timing_greedy_extended.csv
+PASS EXPERIMENT: humaneval_pass1
+ 96%|█████████▌| 153/160 [00:03<00:00, 46.97it/s] 99%|█████████▉| 159/160 [00:03<00:00, 48.97it/s]100%|██████████| 160/160 [00:03<00:00, 44.31it/s]
+  0%|          | 0/160 [00:00<?, ?it/s]100%|██████████| 160/160 [00:00<00:00, 16778.89it/s]
+CELL 135/152: %%writefile experiments/summarize_gpu_phases.py
+Overwriting experiments/summarize_gpu_phases.py
+CELL 136/152: %%writefile experiments/first_round_profile_report.py
+Overwriting experiments/first_round_profile_report.py
+CELL 137/152: ## EXPERIMENT: current versus fused SPLIT profiler
+CELL 138/152: %%writefile experiments/split_fused_profile.py
+Overwriting experiments/split_fused_profile.py
+CELL 139/152: %%experiment split_fused_profile
+SKIP EXPERIMENT: split_fused_profile
+CELL 140/152: ## EXPERIMENT: Focused AR/PAD first and later round profile
+CELL 141/152: %%experiment first_round_profile_report
+SKIP EXPERIMENT: first_round_profile_report
+CELL 142/152: ## EXPERIMENT: GPU phase and CUDA kernel execution breakdown
+CELL 143/152: %%experiment gpu_phase_summary
+SKIP EXPERIMENT: gpu_phase_summary
+CELL 144/152: ## EXPERIMENT: Performance result Tables 1 and 2
+CELL 145/152: %%experiment performance_tables
+SKIP EXPERIMENT: performance_tables
+CELL 146/152: ## Dual-GPU suite result
+CELL 147/152: from experiments.dual_gpu import finish_split_worker
+CELL 148/152: ## EXPERIMENT: committed CLI correctness smoke
+CELL 149/152: %%writefile bass_cli.py
+Overwriting bass_cli.py
+CELL 150/152: %%experiment cli_interface_smoke
+SKIP EXPERIMENT: cli_interface_smoke
+CELL 151/152: ## EXPERIMENT: Qwen2.5-3B focused end-to-end timing
+CELL 152/152: %%experiment qwen3b_focused_timing
+SKIP EXPERIMENT: qwen3b_focused_timing
+NOTEBOOK COMPLETE

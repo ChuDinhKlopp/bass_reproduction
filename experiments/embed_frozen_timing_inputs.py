@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import argparse
 import json
 import textwrap
 import zlib
@@ -27,8 +28,9 @@ def _replace_experiment_cell(cells, selector, module_path):
     matches[0]["source"] = _source_lines(source)
 
 
-def _asset_cells():
-    compressed = zlib.compress(FROZEN_INPUTS.read_bytes(), level=9)
+def _asset_cells(input_path):
+    payload = json.loads(input_path.read_text())
+    compressed = zlib.compress(input_path.read_bytes(), level=9)
     encoded = base64.b64encode(compressed).decode()
     chunks = textwrap.wrap(encoded, width=100)
     code = (
@@ -49,9 +51,9 @@ def _asset_cells():
         "id": "frozen-timing-inputs-heading",
         "metadata": {"tags": ["frozen-timing-inputs-generated"]},
         "source": [
-            "## Frozen CNN/DailyMail benchmark inputs\n",
+            f"## Frozen {payload['dataset']} benchmark inputs\n",
             "\n",
-            "This embedded, hashed artifact contains the assignment's 16 development and 64 test records for both workloads.\n",
+            "This embedded, hashed artifact contains the selected 16 development and 64 test records.\n",
         ],
     }
     code_cell = {
@@ -66,6 +68,12 @@ def _asset_cells():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=FROZEN_INPUTS)
+    args = parser.parse_args()
+    input_path = args.input.resolve()
+    if not input_path.is_file():
+        parser.error(f"Frozen input file does not exist: {input_path}")
     notebook = json.loads(NOTEBOOK.read_text())
     cells = notebook["cells"]
     cells[:] = [
@@ -73,11 +81,11 @@ def main():
         for cell in cells
         if "frozen-timing-inputs-generated" not in cell.get("metadata", {}).get("tags", [])
     ]
-    cells[2:2] = _asset_cells()
+    cells[2:2] = _asset_cells(input_path)
     _replace_experiment_cell(cells, "timing_benchmark", "experiments/timing_benchmark.py")
     _replace_experiment_cell(cells, "adaptive_bs8_benchmark", "experiments/adaptive_bs8_benchmark.py")
     NOTEBOOK.write_text(json.dumps(notebook, indent=1, ensure_ascii=False) + "\n")
-    print("Updated:", NOTEBOOK)
+    print("Updated:", NOTEBOOK, "with", input_path)
 
 
 if __name__ == "__main__":

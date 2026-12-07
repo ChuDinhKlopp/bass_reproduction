@@ -4,6 +4,7 @@ import torch
 import torch.nn.functional as F
 
 import bass.split_assisted_decoding as causal_split_module
+from bass.integration import same_tokenizer_validation
 
 
 CAUSAL_ORACLE_PROMPTS = [
@@ -177,7 +178,10 @@ old_causal_trace = causal_split_module.SPLIT_ATTENTION_TRACE
 causal_split_module.SPLIT_ATTENTION_TRACE = _validate_causal_event
 try:
     torch.manual_seed(SEED)
-    with patched_decoder(_split_assisted_decoding):
+    with patched_decoder(_split_assisted_decoding), same_tokenizer_validation(
+        model, assistant_model, tokenizer, assistant_tokenizer,
+        encoding_equal_at_load=SAME_TOKENIZER_ENCODING_AT_LOAD,
+    ):
         causal_output = model.generate(
             **causal_inputs,
             generation_config=causal_config,

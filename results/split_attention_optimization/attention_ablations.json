@@ -1,0 +1,2884 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "assistant": "Qwen/Qwen2.5-0.5B-Instruct",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "dtype": "torch.bfloat16",
+  "variants": [
+    "baseline",
+    "full_mask",
+    "view_slice",
+    "full_mask_single_stream",
+    "view_slice_single_stream",
+    "native_gqa",
+    "single_stream"
+  ],
+  "max_new_tokens": 32,
+  "gamma": 4,
+  "compiled_forwards": false,
+  "microbenchmark": [
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.3207474499999705,
+      "cuda_event_ms_per_call": 1.3178879737854003
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.731447400000107,
+      "cuda_event_ms_per_call": 0.7296512126922607
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7858871000003376,
+      "cuda_event_ms_per_call": 0.784281587600708
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.4791811499998744,
+      "cuda_event_ms_per_call": 0.47687678337097167
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.5317683499999504,
+      "cuda_event_ms_per_call": 0.5297152042388916
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.0023713784758001566,
+      "wall_ms_per_call": 1.8671425000000852,
+      "cuda_event_ms_per_call": 1.8652671813964843
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.002100850000076,
+      "cuda_event_ms_per_call": 0.9994239807128906
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.4267527999997753,
+      "cuda_event_ms_per_call": 1.424947166442871
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6017771999999866,
+      "cuda_event_ms_per_call": 0.6000127792358398
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6594804499997053,
+      "cuda_event_ms_per_call": 0.6578176021575928
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.3537530499997388,
+      "cuda_event_ms_per_call": 0.35148799419403076
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.401232649999983,
+      "cuda_event_ms_per_call": 0.3991039991378784
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.0023713784758001566,
+      "wall_ms_per_call": 2.0303005500000637,
+      "cuda_event_ms_per_call": 2.028544044494629
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.187878250000196,
+      "cuda_event_ms_per_call": 1.1857407569885254
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.283507000000128,
+      "cuda_event_ms_per_call": 1.2816896438598633
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7311578999999568,
+      "cuda_event_ms_per_call": 0.7294976234436035
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.8090624000001156,
+      "cuda_event_ms_per_call": 0.8072704315185547
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.5013889500002477,
+      "cuda_event_ms_per_call": 0.49873919486999513
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.5304913499998065,
+      "cuda_event_ms_per_call": 0.5284351825714111
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.0023709842935204506,
+      "wall_ms_per_call": 1.924700200000018,
+      "cuda_event_ms_per_call": 1.922867202758789
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.0063494000000617,
+      "cuda_event_ms_per_call": 1.004032039642334
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.4183906999999607,
+      "cuda_event_ms_per_call": 1.4166015625
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6204755000002393,
+      "cuda_event_ms_per_call": 0.6180352210998535
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6754486500000212,
+      "cuda_event_ms_per_call": 0.673638391494751
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.35103800000015895,
+      "cuda_event_ms_per_call": 0.3490303993225098
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.4245784500000127,
+      "cuda_event_ms_per_call": 0.42239999771118164
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.0023709842935204506,
+      "wall_ms_per_call": 2.1051750499999855,
+      "cuda_event_ms_per_call": 2.1033472061157226
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.1488857499998062,
+      "cuda_event_ms_per_call": 1.146675205230713
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.464748599999922,
+      "cuda_event_ms_per_call": 2.46297607421875
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.4384704499999401,
+      "cuda_event_ms_per_call": 1.4366208076477052
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.5272931000001932,
+      "cuda_event_ms_per_call": 1.5254528045654296
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.9272428999999249,
+      "cuda_event_ms_per_call": 0.9251328468322754
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.0334042499998475,
+      "cuda_event_ms_per_call": 1.031270408630371
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002365893218666315,
+      "wall_ms_per_call": 3.6901348500002484,
+      "cuda_event_ms_per_call": 3.688345718383789
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.9291752499999149,
+      "cuda_event_ms_per_call": 1.9268608093261719
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.765194499999879,
+      "cuda_event_ms_per_call": 2.7633663177490235
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.1382066500001287,
+      "cuda_event_ms_per_call": 1.1364864349365233
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.2496941000001982,
+      "cuda_event_ms_per_call": 1.2479488372802734
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6492913500000697,
+      "cuda_event_ms_per_call": 0.6471168041229248
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7605227999999187,
+      "cuda_event_ms_per_call": 0.7585792064666748
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002365893218666315,
+      "wall_ms_per_call": 4.020712699999862,
+      "cuda_event_ms_per_call": 4.018841552734375
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.2100309499997195,
+      "cuda_event_ms_per_call": 2.207846450805664
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.488389999999896,
+      "cuda_event_ms_per_call": 2.486476707458496
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.3926254499999402,
+      "cuda_event_ms_per_call": 1.3908991813659668
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.5024277999998503,
+      "cuda_event_ms_per_call": 1.5007743835449219
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.9855426499999709,
+      "cuda_event_ms_per_call": 0.983296012878418
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.0200670999999772,
+      "cuda_event_ms_per_call": 1.0179583549499511
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002367074368521571,
+      "wall_ms_per_call": 3.820584650000214,
+      "cuda_event_ms_per_call": 3.818751907348633
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.9589761999998956,
+      "cuda_event_ms_per_call": 1.955788803100586
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.783011249999845,
+      "cuda_event_ms_per_call": 2.7809791564941406
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.132531600000064,
+      "cuda_event_ms_per_call": 1.1308032035827638
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.2484835500000457,
+      "cuda_event_ms_per_call": 1.246771240234375
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6629174999996934,
+      "cuda_event_ms_per_call": 0.660428810119629
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.750724650000123,
+      "cuda_event_ms_per_call": 0.7486464023590088
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002367074368521571,
+      "wall_ms_per_call": 4.112105400000132,
+      "cuda_event_ms_per_call": 4.110284805297852
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "kv_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.2431848499998353,
+      "cuda_event_ms_per_call": 2.240870475769043
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.278176949999832,
+      "cuda_event_ms_per_call": 1.275648021697998
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7525857000000968,
+      "cuda_event_ms_per_call": 0.7507967948913574
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.8108408999998318,
+      "cuda_event_ms_per_call": 0.809011173248291
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.47519759999978817,
+      "cuda_event_ms_per_call": 0.47354879379272463
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.5408123999998793,
+      "cuda_event_ms_per_call": 0.5389823913574219
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002326846355572343,
+      "wall_ms_per_call": 1.9469605000001167,
+      "cuda_event_ms_per_call": 1.9450368881225586
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.9877146999997422,
+      "cuda_event_ms_per_call": 0.9858048439025879
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.42949384999973,
+      "cuda_event_ms_per_call": 1.427609634399414
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.612590350000275,
+      "cuda_event_ms_per_call": 0.610918378829956
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6962654500000554,
+      "cuda_event_ms_per_call": 0.693555212020874
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.3741422999997468,
+      "cuda_event_ms_per_call": 0.372377610206604
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.4098872499998407,
+      "cuda_event_ms_per_call": 0.4076543807983398
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002326846355572343,
+      "wall_ms_per_call": 2.03824114999982,
+      "cuda_event_ms_per_call": 2.03637752532959
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.1491602999999628,
+      "cuda_event_ms_per_call": 1.146777629852295
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.280546399999949,
+      "cuda_event_ms_per_call": 1.2786687850952148
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7393274999998312,
+      "cuda_event_ms_per_call": 0.7376383781433106
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.807746849999802,
+      "cuda_event_ms_per_call": 0.8059904098510742
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.4909207499999013,
+      "cuda_event_ms_per_call": 0.4887551784515381
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.5512345999999724,
+      "cuda_event_ms_per_call": 0.5490176200866699
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002326779067516327,
+      "wall_ms_per_call": 1.9215911500001681,
+      "cuda_event_ms_per_call": 1.9198463439941407
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.9903611999998674,
+      "cuda_event_ms_per_call": 0.9882623672485351
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.431045350000204,
+      "cuda_event_ms_per_call": 1.429196834564209
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.611791849999932,
+      "cuda_event_ms_per_call": 0.6099967956542969
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.6731336499999685,
+      "cuda_event_ms_per_call": 0.6713344097137451
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.37772435000000826,
+      "cuda_event_ms_per_call": 0.3759615898132324
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.40865524999986746,
+      "cuda_event_ms_per_call": 0.4069375991821289
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002326779067516327,
+      "wall_ms_per_call": 2.1404289500001283,
+      "cuda_event_ms_per_call": 2.1386240005493162
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.13828060000003,
+      "cuda_event_ms_per_call": 1.1356160163879394
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.512024750000208,
+      "cuda_event_ms_per_call": 2.51013126373291
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.4470890500000166,
+      "cuda_event_ms_per_call": 1.4453248023986816
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.5049237999999576,
+      "cuda_event_ms_per_call": 1.5028223991394043
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.9267434000001629,
+      "cuda_event_ms_per_call": 0.9246720314025879
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.028764200000154,
+      "cuda_event_ms_per_call": 1.0267647743225097
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002328830771148205,
+      "wall_ms_per_call": 3.7312439000000808,
+      "cuda_event_ms_per_call": 3.7293567657470703
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.9579151500000336,
+      "cuda_event_ms_per_call": 1.9556352615356445
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.7821097499998615,
+      "cuda_event_ms_per_call": 2.7800575256347657
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.1263634500000563,
+      "cuda_event_ms_per_call": 1.1247103691101075
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.2745053499997994,
+      "cuda_event_ms_per_call": 1.2722687721252441
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7413750000001329,
+      "cuda_event_ms_per_call": 0.7395840167999268
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7708493999999178,
+      "cuda_event_ms_per_call": 0.7684095859527588
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.002328830771148205,
+      "wall_ms_per_call": 4.143094200000164,
+      "cuda_event_ms_per_call": 4.140748977661133
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 1,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.24202974999983,
+      "cuda_event_ms_per_call": 2.239795112609863
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.4687471500001834,
+      "cuda_event_ms_per_call": 2.467020797729492
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.4027860000002335,
+      "cuda_event_ms_per_call": 1.401036834716797
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.5173449999998923,
+      "cuda_event_ms_per_call": 1.5156224250793457
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.9198193499997842,
+      "cuda_event_ms_per_call": 0.9176063537597656
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.0303622499996834,
+      "cuda_event_ms_per_call": 1.0283007621765137
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.0023310272954404354,
+      "wall_ms_per_call": 3.815063949999953,
+      "cuda_event_ms_per_call": 3.813273620605469
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "bool",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.9482499999998737,
+      "cuda_event_ms_per_call": 1.9455488204956055
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "baseline",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.7731481000000002,
+      "cuda_event_ms_per_call": 2.7707391738891602
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.1279985000001602,
+      "cuda_event_ms_per_call": 1.1258367538452148
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 1.3067063000001156,
+      "cuda_event_ms_per_call": 1.304524803161621
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "full_mask_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.736209500000129,
+      "cuda_event_ms_per_call": 0.7343616008758544
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "view_slice_single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 0.7673678999999822,
+      "cuda_event_ms_per_call": 0.7654399871826172
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "native_gqa",
+      "relative_l2_vs_baseline": 0.0023310272954404354,
+      "wall_ms_per_call": 4.181075199999995,
+      "cuda_event_ms_per_call": 4.178790283203125
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "kv_lengths": [
+        128,
+        256,
+        640,
+        1024,
+        128,
+        256,
+        640,
+        1024
+      ],
+      "query_length": 5,
+      "mask_kind": "additive",
+      "variant": "single_stream",
+      "relative_l2_vs_baseline": 0.0,
+      "wall_ms_per_call": 2.2495583499999583,
+      "cuda_event_ms_per_call": 2.247065544128418
+    }
+  ],
+  "generation": [
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "pad",
+      "variant": "baseline",
+      "elapsed_seconds": 2.0851669879999974,
+      "generated_token_count": 128,
+      "tokens_per_second": 61.38597087745577,
+      "first_mismatch_vs_split_baseline": null,
+      "exact_split_baseline": null,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "baseline",
+      "elapsed_seconds": 3.7475341289999875,
+      "generated_token_count": 128,
+      "tokens_per_second": 34.15579300785613,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        24,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "full_mask",
+      "elapsed_seconds": 3.274448573000001,
+      "generated_token_count": 128,
+      "tokens_per_second": 39.090551323799936,
+      "first_mismatch_vs_split_baseline": [
+        24,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": false,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "view_slice",
+      "elapsed_seconds": 2.9767114620000115,
+      "generated_token_count": 128,
+      "tokens_per_second": 43.000472714274615,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        24,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 2856,
+        "misses": 120,
+        "fallback_rows": 8
+      }
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "full_mask_single_stream",
+      "elapsed_seconds": 2.7465097480000082,
+      "generated_token_count": 128,
+      "tokens_per_second": 46.6046042957644,
+      "first_mismatch_vs_split_baseline": [
+        24,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": false,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "view_slice_single_stream",
+      "elapsed_seconds": 2.5759434539999972,
+      "generated_token_count": 128,
+      "tokens_per_second": 49.69053175497234,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        24,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 2856,
+        "misses": 120,
+        "fallback_rows": 8
+      }
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "native_gqa",
+      "elapsed_seconds": 4.685632269999999,
+      "generated_token_count": 128,
+      "tokens_per_second": 27.317551319493543,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        24,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "single_stream",
+      "elapsed_seconds": 3.190816936999994,
+      "generated_token_count": 128,
+      "tokens_per_second": 40.11511864430104,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        24,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "pad",
+      "variant": "baseline",
+      "elapsed_seconds": 2.0692392539999958,
+      "generated_token_count": 256,
+      "tokens_per_second": 123.71696482421386,
+      "first_mismatch_vs_split_baseline": null,
+      "exact_split_baseline": null,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "baseline",
+      "elapsed_seconds": 5.57291468999999,
+      "generated_token_count": 256,
+      "tokens_per_second": 45.93646489140863,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        31,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "full_mask",
+      "elapsed_seconds": 4.295164098999976,
+      "generated_token_count": 256,
+      "tokens_per_second": 59.601913710259254,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        31,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": false,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "view_slice",
+      "elapsed_seconds": 4.232861820000011,
+      "generated_token_count": 256,
+      "tokens_per_second": 60.47917718230626,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        31,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 2856,
+        "misses": 120,
+        "fallback_rows": 18
+      }
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "full_mask_single_stream",
+      "elapsed_seconds": 3.264267989000018,
+      "generated_token_count": 256,
+      "tokens_per_second": 78.4249335111801,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        31,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": false,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "view_slice_single_stream",
+      "elapsed_seconds": 3.3757883589999835,
+      "generated_token_count": 256,
+      "tokens_per_second": 75.8341379184788,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        31,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 2856,
+        "misses": 120,
+        "fallback_rows": 18
+      }
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "native_gqa",
+      "elapsed_seconds": 7.320829190000012,
+      "generated_token_count": 256,
+      "tokens_per_second": 34.9687164330629,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        12,
+        null,
+        null,
+        14
+      ],
+      "exact_split_baseline": false,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        12,
+        null,
+        null,
+        14
+      ]
+    },
+    {
+      "workload": "similar",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "single_stream",
+      "elapsed_seconds": 4.749127158999983,
+      "generated_token_count": 256,
+      "tokens_per_second": 53.904642143527184,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        31,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "pad",
+      "variant": "baseline",
+      "elapsed_seconds": 1.9338035490000038,
+      "generated_token_count": 128,
+      "tokens_per_second": 66.19079795679895,
+      "first_mismatch_vs_split_baseline": null,
+      "exact_split_baseline": null,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "baseline",
+      "elapsed_seconds": 3.5005968819999964,
+      "generated_token_count": 128,
+      "tokens_per_second": 36.56519282702147,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "full_mask",
+      "elapsed_seconds": 2.870129306999985,
+      "generated_token_count": 128,
+      "tokens_per_second": 44.59729381802402,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "view_slice",
+      "elapsed_seconds": 2.9075569160000043,
+      "generated_token_count": 128,
+      "tokens_per_second": 44.02321388641728,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 2764,
+        "misses": 116,
+        "fallback_rows": 2
+      }
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "full_mask_single_stream",
+      "elapsed_seconds": 2.3326829030000056,
+      "generated_token_count": 128,
+      "tokens_per_second": 54.872438870873694,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "view_slice_single_stream",
+      "elapsed_seconds": 2.4170985410000014,
+      "generated_token_count": 128,
+      "tokens_per_second": 52.9560536439875,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 2764,
+        "misses": 116,
+        "fallback_rows": 2
+      }
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "native_gqa",
+      "elapsed_seconds": 4.451411002000015,
+      "generated_token_count": 128,
+      "tokens_per_second": 28.754927357300804,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 4,
+      "method": "split",
+      "variant": "single_stream",
+      "elapsed_seconds": 3.246600408000006,
+      "generated_token_count": 128,
+      "tokens_per_second": 39.42585594598982,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "pad",
+      "variant": "baseline",
+      "elapsed_seconds": 2.5842113870000105,
+      "generated_token_count": 256,
+      "tokens_per_second": 99.06310346275049,
+      "first_mismatch_vs_split_baseline": null,
+      "exact_split_baseline": null,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "baseline",
+      "elapsed_seconds": 6.6292401299999995,
+      "generated_token_count": 256,
+      "tokens_per_second": 38.61679392808479,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "full_mask",
+      "elapsed_seconds": 4.878709785000012,
+      "generated_token_count": 256,
+      "tokens_per_second": 52.4728896125555,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "view_slice",
+      "elapsed_seconds": 4.925815525000019,
+      "generated_token_count": 256,
+      "tokens_per_second": 51.97108959942202,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 3286,
+        "misses": 138,
+        "fallback_rows": 24
+      }
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "full_mask_single_stream",
+      "elapsed_seconds": 3.758322077999992,
+      "generated_token_count": 256,
+      "tokens_per_second": 68.11550332488575,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "view_slice_single_stream",
+      "elapsed_seconds": 4.0789487839999765,
+      "generated_token_count": 256,
+      "tokens_per_second": 62.761268541586446,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "slice_cache_stats": {
+        "hits": 3286,
+        "misses": 138,
+        "fallback_rows": 24
+      }
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "native_gqa",
+      "elapsed_seconds": 8.477394888999982,
+      "generated_token_count": 256,
+      "tokens_per_second": 30.197956253303484,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "workload": "mixed",
+      "batch_size": 8,
+      "method": "split",
+      "variant": "single_stream",
+      "elapsed_seconds": 5.509257741999988,
+      "generated_token_count": 256,
+      "tokens_per_second": 46.467239687912304,
+      "first_mismatch_vs_split_baseline": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "exact_split_baseline": true,
+      "first_mismatch_vs_pad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "invalid_variants": {},
+  "input_sha256": "7fad591da4b71650a4e9b87eb7ce5230c1443ff95911cce889d37c8df5db8fb6"
+}

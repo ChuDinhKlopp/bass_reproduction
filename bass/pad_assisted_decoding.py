@@ -7,6 +7,7 @@ pinned Transformers package.
 
 import copy
 import math
+import time
 from typing import Optional
 
 import torch
@@ -36,12 +37,54 @@ PAD_ASSISTED_DECODING_TRACE = None
 PAD_ASSISTANT_CACHE_TRACE = None
 PAD_FLOW_TRACE = None
 PAD_PROFILE_RANGES = False
+PAD_ACCEPTANCE_ITEM_OBSERVER = None
 
 BASS_ADAPTIVE_INITIAL_DRAFT_LENGTH = 4
 BASS_ADAPTIVE_DRAFT_INCREASE = 2
 BASS_ADAPTIVE_DECREASE_PARAMETER = 10
 BASS_ADAPTIVE_MIN_DRAFT_LENGTH = 1
 BASS_ADAPTIVE_MAX_DRAFT_LENGTH = 8
+
+
+def _pad_speculative_sampling(candidate_input_ids, candidate_logits, candidate_length, new_logits):
+    """Apply upstream rejection sampling independently to each PAD request.
+
+    The two Qwen models can have different padded embedding widths despite
+    sharing token IDs. Missing assistant vocabulary entries have zero mass.
+    """
+    batch_size = new_logits.shape[0]
+    p = new_logits.softmax(dim=-1)
+    selected = torch.zeros((batch_size, candidate_length + 1), dtype=torch.long, device=new_logits.device)
+    if candidate_length == 0 or candidate_logits is None:
+        selected[:, 0] = torch.multinomial(p[:, 0, :], 1).squeeze(1)
+        return selected, torch.zeros(batch_size, dtype=torch.long, device=new_logits.device)
+
+    q = candidate_logits.float().softmax(dim=-1)
+    common_width = max(p.shape[-1], q.shape[-1])
+    if p.shape[-1] < common_width:
+        p = torch.nn.functional.pad(p, (0, common_width - p.shape[-1]))
+    if q.shape[-1] < common_width:
+        q = torch.nn.functional.pad(q, (0, common_width - q.shape[-1]))
+    drafts = candidate_input_ids[:, -candidate_length:]
+    q_draft = q[:, :candidate_length].gather(-1, drafts.unsqueeze(-1)).squeeze(-1)
+    p_draft = p[:, :candidate_length].gather(-1, drafts.unsqueeze(-1)).squeeze(-1)
+    accepted = torch.rand_like(q_draft) * q_draft <= p_draft
+    n_matches = ((~accepted).cumsum(dim=-1) == 0).sum(dim=-1)
+
+    row = torch.arange(batch_size, device=new_logits.device)
+    target_next = p[row, n_matches]
+    assistant_next = q[row, n_matches.clamp(max=candidate_length - 1)]
+    residual = (target_next - assistant_next).clamp_min(0)
+    residual_sum = residual.sum(dim=-1, keepdim=True)
+    correction = torch.where(
+        (n_matches < candidate_length)[:, None] & (residual_sum > 0),
+        residual / residual_sum.clamp_min(torch.finfo(residual.dtype).tiny),
+        target_next,
+    )
+    next_token = torch.multinomial(correction, 1).squeeze(1)
+    selected[:, :candidate_length] = drafts
+    selected.scatter_(1, n_matches[:, None], next_token[:, None])
+    return selected, n_matches
 
 
 def _pad_profile_start(name: str):
@@ -292,10 +335,11 @@ def _pad_assisted_decoding(
         assistant_model: Optional["PreTrainedModel"] = None,
         assistant_tokenizer: Optional["PreTrainedTokenizerBase"] = None,
         tokenizer: Optional["PreTrainedTokenizerBase"] = None,
+        bass_fixed_width: bool = False,
         **model_kwargs,
 ) -> GenerateNonBeamOutput | torch.LongTensor:
     
-    """Hugging Face assisted-decoding flow with per-sequence greedy PAD FIX.
+    """Hugging Face assisted-decoding flow with per-sequence PAD acceptance.
 
     Preserves draft -> verify -> accept -> crop -> update. Full-attention,
     decoder-only DynamicCache and same-tokenizer assistance only.
@@ -311,11 +355,9 @@ def _pad_assisted_decoding(
         raise ValueError("assisted generate is not supported with Static cache classes`")
     
     # BASS PAD FIX: first implementation targets decoder-only, full-attention,
-    # same-tokenizer, greedy assisted generation with a DynamicCache.
+    # same-tokenizer assisted generation with a DynamicCache.
     if self.config.is_encoder_decoder:
         raise NotImplementedError("PAD FIX currently supports decoder-only models")
-    if generation_config.do_sample:
-        raise NotImplementedError("PAD FIX currently supports greedy decoding only")
     if generation_config.assistant_ensemble_weight is not None:
         raise NotImplementedError("PAD FIX does not yet implement assistant ensembling")
     if streamer is not None and input_ids.shape[0] != 1:
@@ -373,7 +415,6 @@ def _pad_assisted_decoding(
         current_draft_length = int(candidate_generator.num_assistant_tokens)
         adaptive_state = 0
     # init values
-    do_sample = generation_config.do_sample
     output_attentions = generation_config.output_attentions
     output_hidden_states = generation_config.output_hidden_states
     output_scores = generation_config.output_scores
@@ -433,7 +474,9 @@ def _pad_assisted_decoding(
 
     iter = 0
     while self._has_unfinished_sequences(this_peer_finished, synced_gpus, device=input_ids.device):
-        round_profile = _pad_profile_start("bass.speculative_round")
+        round_profile = _pad_profile_start(
+            "bass.speculative_round.first" if iter == 0 else "bass.speculative_round.later"
+        )
         cur_len = input_ids.shape[1]
         # Snapshot the committed state before generating and verifying candidates.
         old_attention_dtype = model_kwargs["attention_mask"].dtype
@@ -626,104 +669,115 @@ def _pad_assisted_decoding(
                 }
             )
     
-        # 3. Select the accepted tokens. There are two possible cases:
-        # Case 1: speculative sampling (not yet implemented for batched PAD FIX)
+        # 3. Per-row speculative acceptance, then the unchanged PAD commit path.
         phase_profile = _pad_profile_start("bass.round.acceptance")
-        assistant_ensemble_weight = generation_config.assistant_ensemble_weight
-        if do_sample and candidate_logits is not None:
-            raise NotImplementedError("Batched speculative sampling is not yet implemented")
-
-        # Case 2: greedy assisted generation. Select the candidate prefix through
-        # its *first* mismatch separately in each row, then one target bonus token.
-        else:
-            if do_sample:
-                raise NotImplementedError("Batched multinomial sampling is not yet implemented")
-            selected_tokens = new_logits.argmax(dim=-1)
-            candidate_new_tokens = candidate_input_ids[:, cur_len:]
-            matches = candidate_new_tokens == selected_tokens[:, :-1]
-            n_matches = ((~matches).cumsum(dim=-1) == 0).sum(dim=-1)  # [B]
-            trace_callback = PAD_ASSISTED_DECODING_TRACE
-            raw_n_matches = (
-                n_matches.clone()
-                if adaptive_draft_length or trace_callback is not None or flow_trace is not None
-                else None
+        candidate_new_tokens = candidate_input_ids[:, cur_len:]
+        if generation_config.do_sample:
+            selected_tokens, n_matches = _pad_speculative_sampling(
+                candidate_input_ids, candidate_logits, candidate_length, new_logits
             )
+        else:
+            selected_tokens = new_logits.argmax(dim=-1)
+            matches = candidate_new_tokens == selected_tokens[:, :-1]
+            n_matches = ((~matches).cumsum(dim=-1) == 0).sum(dim=-1)
+        trace_callback = PAD_ASSISTED_DECODING_TRACE
+        raw_n_matches = (
+            n_matches.clone()
+            if adaptive_draft_length or trace_callback is not None or flow_trace is not None
+            else None
+        )
 
-            # BASS PAD FIX: lengths and EOS are per sequence, NOT per batch.
-            accepted_lengths = n_matches + 1
-            remaining_tokens = (max_new_tokens - generated_counts).clamp(min=0)
-            accepted_lengths = torch.minimum(accepted_lengths, remaining_tokens)
-            positions = torch.arange(selected_tokens.shape[1], device=input_ids.device)[None, :]
-            proposed_valid = positions < accepted_lengths[:, None]
-            if eos_token_id is not None:
-                eos_found = torch.isin(selected_tokens, eos_token_id.to(selected_tokens.device)) & proposed_valid
-                first_eos = eos_found.long().argmax(dim=-1) + 1
-                accepted_lengths = torch.where(
-                    eos_found.any(dim=-1), torch.minimum(accepted_lengths, first_eos), accepted_lengths
-                )
-            accepted_lengths = torch.where(previous_finished, 0, accepted_lengths)
-            accepted_draft_counts = None
-            if adaptive_draft_length:
-                # Algorithm 1 consumes accepted *draft* tokens only. Correction
-                # and bonus tokens are progress, but are not part of x_i.
-                accepted_draft_counts = _bass_accepted_draft_counts(
-                    raw_n_matches,
-                    accepted_lengths,
-                    previous_finished,
-                )
-            n_matches = (accepted_lengths - 1).clamp(min=0)
-            max_accepted = int(accepted_lengths.max().item())
-            if max_accepted == 0:
+        # BASS PAD FIX: lengths and EOS are per sequence, NOT per batch.
+        accepted_lengths = n_matches + 1
+        remaining_tokens = (max_new_tokens - generated_counts).clamp(min=0)
+        accepted_lengths = torch.minimum(accepted_lengths, remaining_tokens)
+        positions = torch.arange(selected_tokens.shape[1], device=input_ids.device)[None, :]
+        proposed_valid = positions < accepted_lengths[:, None]
+        if eos_token_id is not None:
+            eos_found = torch.isin(selected_tokens, eos_token_id.to(selected_tokens.device)) & proposed_valid
+            first_eos = eos_found.long().argmax(dim=-1) + 1
+            accepted_lengths = torch.where(
+                eos_found.any(dim=-1), torch.minimum(accepted_lengths, first_eos), accepted_lengths
+            )
+        accepted_lengths = torch.where(previous_finished, 0, accepted_lengths)
+        accepted_draft_counts = None
+        if adaptive_draft_length:
+            # Algorithm 1 consumes accepted *draft* tokens only. Correction
+            # and bonus tokens are progress, but are not part of x_i.
+            accepted_draft_counts = _bass_accepted_draft_counts(
+                raw_n_matches,
+                accepted_lengths,
+                previous_finished,
+            )
+        n_matches = (accepted_lengths - 1).clamp(min=0)
+        if bass_fixed_width:
+            # Keep the verification width. Rejected drafts become masked
+            # physical slots; per-row accepted_lengths still controls progress.
+            commit_width = candidate_length + 1
+            cached_draft_width = candidate_length
+        else:
+            max_accepted_tensor = accepted_lengths.max()
+            item_observer = PAD_ACCEPTANCE_ITEM_OBSERVER
+            if item_observer is None:
+                commit_width = int(max_accepted_tensor.item())
+            else:
+                item_start_ns = time.perf_counter_ns()
+                commit_width = int(max_accepted_tensor.item())
+                item_observer(time.perf_counter_ns() - item_start_ns)
+            if commit_width == 0:
                 _pad_profile_end(phase_profile)
                 _pad_profile_end(round_profile)
                 break
-            accepted_valid = positions[:, :max_accepted] < accepted_lengths[:, None]
-            valid_tokens = selected_tokens[:, :max_accepted].masked_fill(~accepted_valid, pad_token_id)
-            _pad_profile_end(phase_profile)
+            # n_matches = clamp(accepted_lengths - 1, min=0), so reuse
+            # the scalar already read for the physical token width.
+            cached_draft_width = commit_width - 1
+        accepted_valid = positions[:, :commit_width] < accepted_lengths[:, None]
+        valid_tokens = selected_tokens[:, :commit_width].masked_fill(~accepted_valid, pad_token_id)
+        _pad_profile_end(phase_profile)
 
-            if flow_trace is not None:
-                flow_trace(
-                    {
-                        "stage": "per_row_acceptance",
-                        "round": iter,
-                        "candidate_length": candidate_length,
-                        "candidate_tokens": candidate_new_tokens.detach(),
-                        "selected_tokens": selected_tokens.detach(),
-                        "raw_n_matches": raw_n_matches.detach() if raw_n_matches is not None else n_matches.detach(),
-                        "accepted_lengths": accepted_lengths.detach(),
-                        "accepted_valid": accepted_valid.detach(),
-                        "committed_tokens": valid_tokens.detach(),
-                    }
-                )
+        if flow_trace is not None:
+            flow_trace(
+                {
+                    "stage": "per_row_acceptance",
+                    "round": iter,
+                    "candidate_length": candidate_length,
+                    "candidate_tokens": candidate_new_tokens.detach(),
+                    "selected_tokens": selected_tokens.detach(),
+                    "raw_n_matches": raw_n_matches.detach() if raw_n_matches is not None else n_matches.detach(),
+                    "accepted_lengths": accepted_lengths.detach(),
+                    "accepted_valid": accepted_valid.detach(),
+                    "committed_tokens": valid_tokens.detach(),
+                }
+            )
 
-            if trace_callback is not None:
-                commit_kinds = []
-                for row in range(batch_size):
-                    accepted = int(accepted_lengths[row].item())
-                    raw_matches = int(raw_n_matches[row].item())
-                    if previous_finished[row] or accepted == 0:
-                        kind = "finished"
-                    elif accepted < raw_matches + 1:
-                        kind = "truncated"
-                    elif raw_matches == candidate_length:
-                        kind = "bonus"
-                    else:
-                        kind = "correction"
-                    commit_kinds.append(kind)
-                trace_callback(
-                    {
-                        "round": iter,
-                        "candidate_length": candidate_length,
-                        "candidate_tokens": candidate_new_tokens.detach().cpu().clone(),
-                        "selected_tokens": selected_tokens.detach().cpu().clone(),
-                        "raw_n_matches": raw_n_matches.detach().cpu().clone(),
-                        "committed_n_matches": n_matches.detach().cpu().clone(),
-                        "accepted_lengths": accepted_lengths.detach().cpu().clone(),
-                        "committed_tokens": valid_tokens.detach().cpu().clone(),
-                        "commit_kinds": commit_kinds,
-                        "generated_counts_before": generated_counts.detach().cpu().clone(),
-                    }
-                )
+        if trace_callback is not None:
+            commit_kinds = []
+            for row in range(batch_size):
+                accepted = int(accepted_lengths[row].item())
+                raw_matches = int(raw_n_matches[row].item())
+                if previous_finished[row] or accepted == 0:
+                    kind = "finished"
+                elif accepted < raw_matches + 1:
+                    kind = "truncated"
+                elif raw_matches == candidate_length:
+                    kind = "bonus"
+                else:
+                    kind = "correction"
+                commit_kinds.append(kind)
+            trace_callback(
+                {
+                    "round": iter,
+                    "candidate_length": candidate_length,
+                    "candidate_tokens": candidate_new_tokens.detach().cpu().clone(),
+                    "selected_tokens": selected_tokens.detach().cpu().clone(),
+                    "raw_n_matches": raw_n_matches.detach().cpu().clone(),
+                    "committed_n_matches": n_matches.detach().cpu().clone(),
+                    "accepted_lengths": accepted_lengths.detach().cpu().clone(),
+                    "committed_tokens": valid_tokens.detach().cpu().clone(),
+                    "commit_kinds": commit_kinds,
+                    "generated_counts_before": generated_counts.detach().cpu().clone(),
+                }
+            )
         # 4. Update variables according to the number of matching assistant tokens. Remember: the token generated
         # by the model after the last candidate match is also valid, as it is generated from a correct sequence.
         # Because of this last token, assisted generation search reduces to a normal greedy search/sample if there
@@ -735,7 +789,7 @@ def _pad_assisted_decoding(
         unpacked_input_ids = torch.cat((input_ids, valid_tokens), dim=-1)
         unpacked_mask = torch.cat((old_attention_mask, accepted_valid), dim=-1)
         input_ids, packed_attention_mask = _pad_pack_ids(unpacked_input_ids, unpacked_mask, pad_token_id)
-        if previous_finished.any():
+        if bass_fixed_width or previous_finished.any():
             # Already-finished rows have no uncached bonus. Preserve cache/ID
             # prefix alignment by putting a single masked placeholder at the end.
             shifted_ids = torch.cat((input_ids[:, 1:], input_ids.new_full((batch_size, 1), pad_token_id)), dim=-1)
@@ -763,11 +817,12 @@ def _pad_assisted_decoding(
         # BASS PAD FIX: keep the longest accepted draft prefix in the shared T;
         # rejected candidates for the other rows are masked and then left-packed.
         phase_profile = _pad_profile_start("bass.round.target_cache_pack")
-        number_of_tokens_to_crop = candidate_length - int(n_matches.max().item())
-        outputs.past_key_values.crop(-number_of_tokens_to_crop)
+        number_of_tokens_to_crop = candidate_length - cached_draft_width
+        if number_of_tokens_to_crop:
+            outputs.past_key_values.crop(-number_of_tokens_to_crop)
         cache_valid_before_pack = torch.cat(
             (old_attention_mask,
-             torch.arange(int(n_matches.max().item()), device=input_ids.device)[None, :] < n_matches[:, None]),
+             torch.arange(cached_draft_width, device=input_ids.device)[None, :] < n_matches[:, None]),
             dim=-1,
         )
         cached_valid = _pad_pack_dynamic_cache(outputs.past_key_values, cache_valid_before_pack)
@@ -792,7 +847,7 @@ def _pad_assisted_decoding(
         # schedule stays constant; optional BASS Algorithm 1 updates the one
         # common draft length from the full per-request acceptance vector.
         phase_profile = _pad_profile_start("bass.round.candidate_strategy")
-        candidate_generator.update_candidate_strategy(input_ids, new_logits, int(n_matches.max().item()))
+        candidate_generator.update_candidate_strategy(input_ids, new_logits, cached_draft_width)
         if adaptive_draft_length:
             draft_length_before = current_draft_length
             adaptive_state_before = adaptive_state
@@ -833,7 +888,7 @@ def _pad_assisted_decoding(
             outputs,
             model_kwargs,
             is_encoder_decoder=self.config.is_encoder_decoder,
-            num_new_tokens=max_accepted,
+            num_new_tokens=commit_width,
         )
         # BASS PAD FIX: override the upstream all-ones mask extension with the
         # actual packed validity mask and per-row logical RoPE positions.
@@ -884,7 +939,7 @@ def _pad_assisted_decoding(
         # Store scores, attentions and hidden_states when required
         # Assistant: modified to append one tuple element per token, as in the other generation methods.
         if return_dict_in_generate:
-            newly_added_length = max_accepted
+            newly_added_length = commit_width
             if output_scores:
                 scores += tuple(new_logits[:, i, :] for i in range(newly_added_length))
             if output_logits:

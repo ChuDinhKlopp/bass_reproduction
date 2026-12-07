@@ -1046,14 +1046,52 @@ Version-18 events report `execution: "4_cuda_streams"` for target and assistant 
 
 ### 11.6 Current SPLIT performance limitation
 
-This is a functional PyTorch realization, not the paper's optimized custom CUDA implementation:
+The original per-row SDPA path is a functional PyTorch realization. The current
+default uses a fused Triton attention kernel for supported short CUDA queries:
 
-- boolean indexing compacts each row at every layer;
-- the Python loop launches row kernels;
-- compact tensors may be newly allocated;
+- `fused_ragged` reads masked rectangular K/V across rows and heads in one launch;
+- long queries and unsupported shapes fall back to full-mask per-row SDPA on one stream;
+- the optional `baseline` path compacts each row at every layer;
+- the fallback path still launches per-row attention kernels;
+- the compacted path allocates new K/V tensors;
 - KV remains physically rectangular between attention calls.
 
-It therefore demonstrates SPLIT semantics but should not yet be used as evidence of the paper's expected performance.
+The fused kernel improves the measured SPLIT throughput, while its token output
+can differ from the full-mask path.
+
+The full-mask path was selected earlier after an A100 ablation showed higher
+throughput than the compacted path. `split_attention_ablation("full_mask_single_stream")`
+selects that former default. `split_attention_ablation("full_mask")`
+restores separate concurrent streams. Both paths process masked physical K/V
+width. On Qwen2.5-7B/0.5B BF16 the full-mask path
+differs from compact SPLIT on 15 of 32 correctness prompts; these differences
+remain to be classified individually. The compacted path is selected with
+`split_attention_ablation("baseline")`.
+
+The opt-in `view_slice` path checks once per shared attention mask whether
+each row's valid keys form a contiguous suffix. For such rows it passes
+K/V and mask views to per-row SDPA without explicit K/V copies in Python;
+the SDPA backend may still materialize an internal copy. Irregular rows keep
+the full masked width. The check transfers one small span record per mask to
+the CPU; the record is reused across layers and cleared at the next model
+forward. This also supports PyTorch inference tensors, which have no version
+counter. The
+`full_mask_single_stream` and `view_slice_single_stream` ablations isolate
+stream overhead. The A100 view-slice validation passed controlled semantics,
+invalid-tail isolation, permutation, and causal-offset checks. Its 32-token
+ablation showed only 0.99×–1.10× the full-mask throughput. In contrast,
+`full_mask_single_stream` measured 1.19×–1.32× multi-stream full-mask throughput
+across similar and mixed BS4/BS8 in a 32-token, one-repetition ablation. A
+subsequent 128-token A100 check found exact agreement with the multi-stream
+full-mask path on all 32 prompts at BS1/4/8, with deterministic outputs,
+correct EOS/length stops, and passing controlled, isolation and causal-offset
+checks. It served as the default until `fused_ragged` was promoted. The fused
+path keeps projections and FFN batched and replaces the per-row attention
+launches with one launch for supported short queries. On 160 Qwen2.5-14B
+HumanEval tasks, it reached 1.29×, 1.69×, and 2.03× the former default's E2E
+throughput at BS4, BS8, and BS16. Exact generated-token agreement was 121/160,
+125/160, and 116/160, respectively; pass@1 was close. The multi-stream and
+full-mask single-stream paths remain available for comparison.
 
 ### 11.7 Measured bottleneck mapping for one speculative round
 
@@ -1476,7 +1514,7 @@ It records upstream batch-size-1 forward I/O, the first two PAD and SPLIT rounds
 | Draft length | Scalar | Fixed common window or Algorithm 1 common adaptive window, clipped by active budgets | Same as PAD |
 | Target forward | One request | One rectangular batched forward | Same model call as PAD |
 | QKV projection | Normal | Batched | Batched |
-| Attention | One SDPA | One masked rectangular SDPA | One compact SDPA per row, separate CUDA streams |
+| Attention | One SDPA | One masked rectangular SDPA | One fused Triton kernel for supported short CUDA queries; full-mask SDPA per row on fallback; compact K/V and concurrent streams remain optional |
 | Output projection/FFN | Normal | Batched | Batched |
 | Acceptance/cache count | `n_matches: int` | `n_matches: LongTensor[B]` | Same named tensor as PAD |
 | Commit length | Scalar | Independent per row | Same as PAD |
@@ -1507,7 +1545,7 @@ Known implementation limitations include:
 - greedy decoding only;
 - full-attention `DynamicCache` only;
 - no custom CUDA kernel;
-- SPLIT compaction via PyTorch boolean indexing;
+- full-width masked per-row attention by default, with optional K/V compaction;
 - Python CUDA-stream launch loop;
 - rectangular cache storage retained in SPLIT;
 - no demonstrated performance gain yet;

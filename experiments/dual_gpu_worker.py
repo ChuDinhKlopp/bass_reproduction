@@ -59,6 +59,10 @@ def main() -> int:
     print("torch:", torch.__version__)
 
     tokenizer = AutoTokenizer.from_pretrained(TARGET_ID)
+    assistant_tokenizer = AutoTokenizer.from_pretrained(ASSISTANT_ID)
+    same_tokenizer_encoding_at_load = (
+        tokenizer.backend_tokenizer.to_str() == assistant_tokenizer.backend_tokenizer.to_str()
+    )
     tokenizer.padding_side = "left"
     model = AutoModelForCausalLM.from_pretrained(
         TARGET_ID, dtype="auto", attn_implementation="sdpa"
@@ -112,6 +116,8 @@ def main() -> int:
             "DEVICE": device,
             "SEED": SEED,
             "tokenizer": tokenizer,
+            "assistant_tokenizer": assistant_tokenizer,
+            "SAME_TOKENIZER_ENCODING_AT_LOAD": same_tokenizer_encoding_at_load,
             "model": model,
             "assistant_model": assistant_model,
             "target_cfg": target_cfg,

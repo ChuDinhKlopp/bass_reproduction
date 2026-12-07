@@ -15,6 +15,7 @@ dist/
 
 # Full Kaggle downloads and profiler traces stay outside the submission tree.
 kaggle-output/
+modal_runner/output/
 
 # Supplied references and private working handoff (not submission artifacts)
 BASS_Reproduction_Assignment.pdf

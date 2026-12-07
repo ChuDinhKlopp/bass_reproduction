@@ -1,0 +1,306 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "assistant": "Qwen/Qwen2.5-0.5B-Instruct",
+  "max_new_tokens": 128,
+  "gamma": 4,
+  "oracles": {
+    "split_controlled_semantics.py": "PASS",
+    "split_isolation_invariants.py": "PASS",
+    "causal_offset_oracle.py": "PASS"
+  },
+  "cases": [
+    {
+      "case": 0,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 1,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 85,
+      "single_stream_length": 85,
+      "single_stream_stop": "EOS"
+    },
+    {
+      "case": 2,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 3,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 101,
+      "single_stream_length": 101,
+      "single_stream_stop": "EOS"
+    },
+    {
+      "case": 4,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 5,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 75,
+      "single_stream_length": 75,
+      "single_stream_stop": "EOS"
+    },
+    {
+      "case": 6,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 7,
+      "batch_size": 1,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 8,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 9,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 124,
+      "single_stream_length": 124,
+      "single_stream_stop": "EOS"
+    },
+    {
+      "case": 10,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 11,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 12,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 13,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 14,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 15,
+      "batch_size": 4,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 16,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 17,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 18,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 19,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 20,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 21,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 22,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 23,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 24,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 25,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 26,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 27,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 115,
+      "single_stream_length": 115,
+      "single_stream_stop": "EOS"
+    },
+    {
+      "case": 28,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 29,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 30,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    },
+    {
+      "case": 31,
+      "batch_size": 8,
+      "first_mismatch_vs_full_mask": null,
+      "single_stream_deterministic": true,
+      "full_mask_length": 128,
+      "single_stream_length": 128,
+      "single_stream_stop": "generation cap (128)"
+    }
+  ],
+  "summary": {
+    "exact_matches": 32,
+    "nondeterministic": [],
+    "premature": []
+  }
+}

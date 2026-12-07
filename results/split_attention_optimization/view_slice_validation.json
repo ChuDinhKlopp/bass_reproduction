@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "assistant": "Qwen/Qwen2.5-0.5B-Instruct",
+  "attention": [
+    {
+      "mask": "bool",
+      "slice_starts": [
+        2,
+        4,
+        null,
+        null
+      ],
+      "relative_l2": {
+        "full_mask": 0.0,
+        "view_slice": 0.0,
+        "full_mask_single_stream": 0.0,
+        "view_slice_single_stream": 0.0
+      }
+    },
+    {
+      "mask": "additive",
+      "slice_starts": [
+        2,
+        4,
+        null,
+        null
+      ],
+      "relative_l2": {
+        "full_mask": 0.0,
+        "view_slice": 0.0,
+        "full_mask_single_stream": 0.0,
+        "view_slice_single_stream": 0.0
+      }
+    }
+  ],
+  "oracles": {
+    "split_controlled_semantics.py": "PASS",
+    "split_isolation_invariants.py": "PASS",
+    "causal_offset_oracle.py": "PASS"
+  },
+  "generation_slice_cache_stats": {
+    "hits": 3682,
+    "misses": 154,
+    "fallback_rows": 35
+  }
+}

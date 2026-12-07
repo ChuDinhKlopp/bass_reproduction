@@ -6,6 +6,7 @@ from transformers import LogitsProcessor, LogitsProcessorList
 
 import bass.pad_assisted_decoding as controlled_pad_module
 import bass.split_assisted_decoding as controlled_split_module
+from bass.integration import same_tokenizer_validation
 
 
 CONTROLLED_PROMPT = "Continue with one short sentence: The observatory opened"
@@ -94,7 +95,10 @@ def _run_controlled_case(*, forced_offsets, max_new_tokens, replacement=None):
     )
     try:
         with _replace_first_draft_token(replacement):
-            with patched_decoder(_split_assisted_decoding):
+            with patched_decoder(_split_assisted_decoding), same_tokenizer_validation(
+                model, assistant_model, tokenizer, assistant_tokenizer,
+                encoding_equal_at_load=SAME_TOKENIZER_ENCODING_AT_LOAD,
+            ):
                 output = model.generate(
                     **encoded,
                     generation_config=_controlled_config(max_new_tokens),
