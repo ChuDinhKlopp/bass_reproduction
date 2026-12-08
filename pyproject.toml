@@ -17,6 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+benchmark = ["human-eval==1.0.3"]
 notebook = [
   "human-eval==1.0.3",
   "ipykernel>=7,<8",
@@ -28,6 +29,7 @@ report = ["reportlab>=5.1,<6"]
 
 [project.scripts]
 bass = "bass_cli:main"
+bass-benchmark = "bass_benchmark:main"
 bass-plot = "plot_results:main"
 
 [tool.hatch.build.targets.wheel]
@@ -35,7 +37,12 @@ packages = ["bass"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "bass_cli.py" = "bass_cli.py"
+"bass_benchmark.py" = "bass_benchmark.py"
 "plot_results.py" = "plot_results.py"
+"experiments/__init__.py" = "experiments/__init__.py"
+"experiments/timing/__init__.py" = "experiments/timing/__init__.py"
+"experiments/timing/aggregate_raw_timing.py" = "experiments/timing/aggregate_raw_timing.py"
+"experiments/timing/humaneval_score.py" = "experiments/timing/humaneval_score.py"
 
 [tool.ruff]
 line-length = 100

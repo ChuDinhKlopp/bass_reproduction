@@ -1,0 +1,20 @@
+{
+  "input": "experiments/inputs/frozen_humaneval_all164_7b.json",
+  "output_dir": "results/generated/humaneval-local",
+  "target_model": "Qwen/Qwen2.5-14B-Instruct",
+  "target_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "assistant_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "assistant_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "auto",
+  "dtype": "bfloat16",
+  "attention_backend": "sdpa",
+  "methods": "ar,pad,split_fused_ragged",
+  "batch_sizes": "4,8,16",
+  "gammas": "2,3,4,5",
+  "max_new_tokens": 256,
+  "input_count": 160,
+  "repetitions": 1,
+  "seed": 1234,
+  "workload": "similar",
+  "score": true
+}

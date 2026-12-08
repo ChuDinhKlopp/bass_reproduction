@@ -3,7 +3,7 @@
   "device": "cuda",
   "dtype": "auto",
   "attention_backend": "sdpa",
-  "input": "experiments/frozen_timing_inputs.json",
+  "input": "experiments/inputs/frozen_timing_inputs.json",
   "split": "test",
   "workload": "both",
   "methods": ["ar", "pad", "split"],

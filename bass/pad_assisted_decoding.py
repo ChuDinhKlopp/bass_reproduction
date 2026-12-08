@@ -38,6 +38,13 @@ PAD_ASSISTANT_CACHE_TRACE = None
 PAD_FLOW_TRACE = None
 PAD_PROFILE_RANGES = False
 PAD_ACCEPTANCE_ITEM_OBSERVER = None
+# Opt-in ablation: keep invalid target K/V values after gathering. The mask
+# must exclude these slots in every subsequent target attention call.
+PAD_SKIP_TARGET_CACHE_ZEROING = False
+# Keep rejected target K/V in physical slots and mask them during subsequent
+# target forwards. Assistant IDs and cache stay left-packed. SPLIT shares this
+# decoder and therefore uses the same default target-cache layout.
+PAD_KEEP_TARGET_CACHE_HOLES = True
 
 BASS_ADAPTIVE_INITIAL_DRAFT_LENGTH = 4
 BASS_ADAPTIVE_DRAFT_INCREASE = 2
@@ -231,8 +238,14 @@ def _pad_assistant_seed_attention_mask(
     return temporary_mask
 
 
-def _pad_pack_dynamic_cache(cache: Cache, valid_mask: torch.Tensor, output_length: int | None = None):
-    """Stable left-pack DynamicCache K/V on T=-2; zero invalid slots.
+def _pad_pack_dynamic_cache(
+    cache: Cache,
+    valid_mask: torch.Tensor,
+    output_length: int | None = None,
+    *,
+    zero_invalid: bool = True,
+):
+    """Stable left-pack DynamicCache K/V on T=-2; optionally zero invalid slots.
 
     `valid_mask` describes the *current physical layout*. No RoPE is recomputed:
     the cached keys retain their original logical position encodings.
@@ -269,9 +282,10 @@ def _pad_pack_dynamic_cache(cache: Cache, valid_mask: torch.Tensor, output_lengt
         packed_valid = packed_valid[:, -output_length:] if output_length else packed_valid[:, :0]
     elif output_length > source_length:
         packed_valid = torch.cat((packed_valid.new_zeros((batch, output_length - source_length)), packed_valid), dim=-1)
-    for layer in cache.layers:
-        layer.keys = layer.keys.masked_fill(~packed_valid[:, None, :, None], 0)
-        layer.values = layer.values.masked_fill(~packed_valid[:, None, :, None], 0)
+    if zero_invalid:
+        for layer in cache.layers:
+            layer.keys = layer.keys.masked_fill(~packed_valid[:, None, :, None], 0)
+            layer.values = layer.values.masked_fill(~packed_valid[:, None, :, None], 0)
     return packed_valid
 
 
@@ -369,6 +383,7 @@ def _pad_assisted_decoding(
         model_kwargs["attention_mask"] = torch.ones_like(input_ids, dtype=torch.long)
     if model_kwargs["attention_mask"].shape != input_ids.shape:
         raise ValueError("Expected 2D attention_mask aligned with input_ids")
+    committed_attention_mask = model_kwargs["attention_mask"]
     if model_kwargs.get("position_ids") is None:
         model_kwargs["position_ids"] = _pad_position_ids(model_kwargs["attention_mask"])
     if model_kwargs.get("token_type_ids") is not None:
@@ -480,7 +495,10 @@ def _pad_assisted_decoding(
         cur_len = input_ids.shape[1]
         # Snapshot the committed state before generating and verifying candidates.
         old_attention_dtype = model_kwargs["attention_mask"].dtype
-        old_attention_mask = model_kwargs["attention_mask"].to(torch.bool)
+        old_target_attention_mask = model_kwargs["attention_mask"].to(torch.bool)
+        old_attention_mask = committed_attention_mask.to(torch.bool)
+        if old_attention_mask.shape != old_target_attention_mask.shape:
+            raise RuntimeError("PAD target mask and committed IDs have different physical widths")
         previous_finished = unfinished_sequences == 0
 
         # AssistedCandidateGenerator normally derives its draft allowance from
@@ -506,6 +524,7 @@ def _pad_assisted_decoding(
                     "round": iter,
                     "input_ids": input_ids.detach(),
                     "attention_mask": old_attention_mask.detach(),
+                    "target_attention_mask": old_target_attention_mask.detach(),
                     "position_ids": model_kwargs.get("position_ids"),
                     "generated_counts": generated_counts.detach(),
                     "unfinished_sequences": unfinished_sequences.detach(),
@@ -821,13 +840,27 @@ def _pad_assisted_decoding(
         if number_of_tokens_to_crop:
             outputs.past_key_values.crop(-number_of_tokens_to_crop)
         cache_valid_before_pack = torch.cat(
-            (old_attention_mask,
+            (old_target_attention_mask if PAD_KEEP_TARGET_CACHE_HOLES else old_attention_mask,
              torch.arange(cached_draft_width, device=input_ids.device)[None, :] < n_matches[:, None]),
             dim=-1,
         )
-        cached_valid = _pad_pack_dynamic_cache(outputs.past_key_values, cache_valid_before_pack)
+        cached_valid = (
+            cache_valid_before_pack
+            if PAD_KEEP_TARGET_CACHE_HOLES
+            else _pad_pack_dynamic_cache(
+                outputs.past_key_values,
+                cache_valid_before_pack,
+                zero_invalid=not PAD_SKIP_TARGET_CACHE_ZEROING,
+            )
+        )
         T = outputs.past_key_values.get_seq_length()
-        if T != new_cur_len - 1 or not torch.equal(cached_valid, packed_attention_mask[:, :T]):
+        expected_cache_mask = packed_attention_mask[:, :T]
+        aligned = (
+            torch.equal(cached_valid.sum(dim=-1), expected_cache_mask.sum(dim=-1))
+            if PAD_KEEP_TARGET_CACHE_HOLES
+            else torch.equal(cached_valid, expected_cache_mask)
+        )
+        if T != new_cur_len - 1 or not aligned:
             raise RuntimeError("PAD FIX cache / committed token alignment failed")
         _pad_profile_end(phase_profile)
         if flow_trace is not None:
@@ -892,8 +925,13 @@ def _pad_assisted_decoding(
         )
         # BASS PAD FIX: override the upstream all-ones mask extension with the
         # actual packed validity mask and per-row logical RoPE positions.
-        model_kwargs["attention_mask"] = packed_attention_mask.to(dtype=old_attention_dtype)
-        model_kwargs["position_ids"] = _pad_position_ids(packed_attention_mask)
+        committed_attention_mask = packed_attention_mask.to(dtype=old_attention_dtype)
+        target_attention_mask = (
+            torch.cat((cached_valid, packed_attention_mask[:, -1:]), dim=-1)
+            if PAD_KEEP_TARGET_CACHE_HOLES else packed_attention_mask
+        )
+        model_kwargs["attention_mask"] = target_attention_mask.to(dtype=old_attention_dtype)
+        model_kwargs["position_ids"] = _pad_position_ids(target_attention_mask)
         _pad_profile_end(phase_profile)
         phase_profile = _pad_profile_start("bass.round.assistant_cache_sync")
         _pad_sync_assistant_cache(
@@ -911,6 +949,7 @@ def _pad_assisted_decoding(
                     "round": iter,
                     "input_ids": input_ids.detach(),
                     "attention_mask": model_kwargs["attention_mask"].detach(),
+                    "committed_attention_mask": committed_attention_mask.detach(),
                     "position_ids": model_kwargs["position_ids"].detach(),
                     "target_cache": model_kwargs.get("past_key_values"),
                     "assistant_cache": candidate_generator.assistant_kwargs.get("past_key_values"),
@@ -1019,6 +1058,15 @@ def _pad_assisted_decoding(
         if any(cache_key in model_kwargs for cache_key in ALL_CACHE_NAMES):
             cache_key = next(cache_key for cache_key in ALL_CACHE_NAMES if cache_key in model_kwargs)
             cache = model_kwargs[cache_key]
+        if PAD_KEEP_TARGET_CACHE_HOLES and cache is not None:
+            cache_length = cache.get_seq_length()
+            if model_kwargs["attention_mask"].shape[-1] != cache_length + 1:
+                raise RuntimeError("PAD target cache cannot be aligned for return")
+            final_mask = _pad_pack_dynamic_cache(
+                cache, model_kwargs["attention_mask"][:, :cache_length].bool(),
+            )
+            if not torch.equal(final_mask, committed_attention_mask[:, :cache_length].bool()):
+                raise RuntimeError("PAD returned target cache does not match committed IDs")
         if self.config.is_encoder_decoder:
             return GenerateEncoderDecoderOutput(
                 sequences=input_ids,

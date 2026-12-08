@@ -5,7 +5,7 @@ REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 EXPERIMENTS="timing_benchmark,humaneval_pass1"
-MODE="eager"
+MODE="compiled"
 SKIP_PREFETCH=0
 RESUME_RUN_ID=""
 POSITIONAL_SEEN=0
@@ -35,6 +35,7 @@ while (($#)); do
 Usage: ./modal_runner/run.sh [experiment-selector] [--mode compiled|eager] [--skip-prefetch] [--resume-run RUN_ID]
        ./modal_runner/run.sh --experiment timing_benchmark,humaneval_pass1 --mode eager --skip-prefetch
 Each invocation allocates its own Modal A100 and writes to a unique run directory.
+The default mode is compiled; pass --mode eager to disable torch.compile.
 HELP
             exit 0
             ;;

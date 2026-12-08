@@ -1,21 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# Keep a running submission on an immutable copy if the checked-out script is
+# edited while Kaggle is still executing the notebook.
+if [[ "${BASS_RUNNER_SNAPSHOT:-0}" != 1 ]]; then
+    ORIGINAL_SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+    RUNNER_COPY="$(mktemp)"
+    trap 'rm -f -- "$RUNNER_COPY"' EXIT
+    cp -- "${BASH_SOURCE[0]}" "$RUNNER_COPY"
+    BASS_RUNNER_SNAPSHOT=1 BASS_RUNNER_SOURCE_DIR="$ORIGINAL_SCRIPT_DIR" \
+        bash "$RUNNER_COPY" "$@"
+    exit
+fi
+
+SCRIPT_DIR="${BASS_RUNNER_SOURCE_DIR:?missing original script directory}"
 cd "$SCRIPT_DIR"
 
 KAGGLE="$SCRIPT_DIR/.venv/bin/kaggle"
 KERNEL="$(jq -r '.id' "$SCRIPT_DIR/kernel-metadata.json")"
 OUTPUT_DIR="$SCRIPT_DIR/kaggle-output"
 RUN_ID="$(date '+%Y%m%d-%H%M%S')"
-RAW_LOG="$OUTPUT_DIR/${RUN_ID}.log"
-TEXT_LOG="$OUTPUT_DIR/${RUN_ID}.txt"
-LIVE_LOG="$OUTPUT_DIR/${RUN_ID}.live.log"
-ARTIFACT_DIR="$OUTPUT_DIR/${RUN_ID}-artifacts"
 POLL_SECONDS=30
 LIVE_LOG_PID=""
 STAGING_DIR=""
 INPUTS_ONLY=false
+DOWNLOAD_ONLY=false
 MODEL=""
 
 stop_live_log() {
@@ -36,22 +45,62 @@ if [[ "${1:-}" == "--freeze-inputs" && "$#" -eq 1 ]]; then
     INPUTS_ONLY=true
 elif [[ "${1:-}" == "--model" && "$#" -eq 2 && "$2" == "qwen2.5-3b" ]]; then
     MODEL="$2"
+elif [[ "${1:-}" == "--download-only" && "$#" -eq 2 ]]; then
+    DOWNLOAD_ONLY=true
+    RUN_ID="$2"
+    if [[ ! "$RUN_ID" =~ ^[0-9]{8}-[0-9]{6}$ ]]; then
+        echo "Expected a run ID in YYYYMMDD-HHMMSS format" >&2
+        exit 2
+    fi
 else
-    echo "Usage: $0 --model qwen2.5-3b | --freeze-inputs" >&2
+    echo "Usage: $0 --model qwen2.5-3b | --freeze-inputs | --download-only RUN_ID" >&2
     exit 2
 fi
 
+RAW_LOG="$OUTPUT_DIR/${RUN_ID}.log"
+TEXT_LOG="$OUTPUT_DIR/${RUN_ID}.txt"
+LIVE_LOG="$OUTPUT_DIR/${RUN_ID}.live.log"
+ARTIFACT_DIR="$OUTPUT_DIR/${RUN_ID}-artifacts"
+
+download_results() {
+    echo "Downloading execution log..."
+    "$KAGGLE" kernels logs "$KERNEL" \
+        | tee "$RAW_LOG" \
+        | jq -r '.[].data // empty' \
+        | tee "$TEXT_LOG"
+
+    echo "Downloading Kaggle output artifacts..."
+    mkdir -p "$ARTIFACT_DIR"
+    "$KAGGLE" kernels output "$KERNEL" -p "$ARTIFACT_DIR" --force
+}
+
+print_paths() {
+    echo
+    echo "Run completed."
+    echo "Raw log:  $RAW_LOG"
+    echo "Text log: $TEXT_LOG"
+    echo "Live log: $LIVE_LOG"
+    echo "Artifacts: $ARTIFACT_DIR"
+    echo "URL: https://www.kaggle.com/code/$KERNEL"
+}
+
 mkdir -p "$OUTPUT_DIR"
+
+if [[ "$DOWNLOAD_ONLY" == true ]]; then
+    download_results
+    print_paths
+    exit 0
+fi
 
 if [[ "$INPUTS_ONLY" == true ]]; then
     STAGING_DIR="$(mktemp -d)"
-    python3 "$SCRIPT_DIR/experiments/build_frozen_inputs_submission.py" \
+    python3 "$SCRIPT_DIR/experiments/runners/build_frozen_inputs_submission.py" \
         --output-dir "$STAGING_DIR"
     echo "Submitting CPU-only frozen-input notebook..."
     "$KAGGLE" kernels push -p "$STAGING_DIR"
 else
     STAGING_DIR="$(mktemp -d)"
-    python3 "$SCRIPT_DIR/experiments/build_kaggle_model_submission.py" \
+    python3 "$SCRIPT_DIR/experiments/runners/build_kaggle_model_submission.py" \
         --model "$MODEL" --output-dir "$STAGING_DIR"
     echo "Submitting $MODEL notebook on Kaggle T4..."
     "$KAGGLE" kernels push \
@@ -95,19 +144,10 @@ done
 stop_live_log
 LIVE_LOG_PID=""
 
-echo "Downloading execution log..."
-
-"$KAGGLE" kernels logs "$KERNEL" \
-    | tee "$RAW_LOG" \
-    | jq -r '.[].data // empty' \
-    | tee "$TEXT_LOG"
-
-echo "Downloading Kaggle output artifacts..."
-mkdir -p "$ARTIFACT_DIR"
-"$KAGGLE" kernels output "$KERNEL" -p "$ARTIFACT_DIR" --force
+download_results
 
 if [[ "$INPUTS_ONLY" == true && "$RUN_SUCCEEDED" == true ]]; then
-    python3 - "$ARTIFACT_DIR" "$SCRIPT_DIR/experiments" <<'PY'
+    python3 - "$ARTIFACT_DIR" "$SCRIPT_DIR/experiments/inputs" <<'PY'
 import hashlib
 import json
 import shutil
@@ -137,13 +177,7 @@ for dataset in ("xsum", "humaneval"):
 PY
 fi
 
-echo
-echo "Run completed."
-echo "Raw log:  $RAW_LOG"
-echo "Text log: $TEXT_LOG"
-echo "Live log: $LIVE_LOG"
-echo "Artifacts: $ARTIFACT_DIR"
-echo "URL: https://www.kaggle.com/code/$KERNEL"
+print_paths
 
 if [[ "$RUN_SUCCEEDED" != true ]]; then
     exit 1

@@ -215,6 +215,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+benchmark = [
+    { name = "human-eval" },
+]
 kaggle = [
     { name = "kaggle" },
 ]
@@ -231,6 +234,7 @@ report = [
 [package.metadata]
 requires-dist = [
     { name = "datasets", specifier = ">=4.0,<5" },
+    { name = "human-eval", marker = "extra == 'benchmark'", specifier = "==1.0.3" },
     { name = "human-eval", marker = "extra == 'notebook'", specifier = "==1.0.3" },
     { name = "ipykernel", marker = "extra == 'notebook'", specifier = ">=7,<8" },
     { name = "jupyter", marker = "extra == 'notebook'", specifier = ">=1.1,<2" },
@@ -242,7 +246,7 @@ requires-dist = [
     { name = "torch", specifier = "==2.11.0" },
     { name = "transformers", specifier = "==5.20.2" },
 ]
-provides-extras = ["notebook", "kaggle", "report"]
+provides-extras = ["benchmark", "notebook", "kaggle", "report"]
 
 [[package]]
 name = "beautifulsoup4"
