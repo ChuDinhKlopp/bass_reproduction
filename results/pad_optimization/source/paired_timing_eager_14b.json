@@ -1,0 +1,4606 @@
+{
+  "protocol": {
+    "profile": "main",
+    "methods": [
+      "ar",
+      "pad",
+      "pad_cache_no_zero_ablation",
+      "pad_target_cache_holes",
+      "split_fused_ragged"
+    ],
+    "adaptive_methods": [],
+    "adaptive_initial_draft_length": null,
+    "split_attention_variants": {
+      "split_fused_ragged": "fused_ragged"
+    },
+    "torch_compile_forwards": {
+      "enabled": false,
+      "methods": [],
+      "scope": "target transformer-body forward; assistant transformer-body forward for PAD and SPLIT",
+      "backend": null,
+      "mode": null,
+      "dynamic": null,
+      "fullgraph": null
+    },
+    "manual_cuda_graph": {
+      "enabled": false,
+      "methods": [],
+      "scope": "Qwen transformer-body short forwards; prompt prefill outside manual graph; private fixed K/V copied to DynamicCache",
+      "capture_compiled_forwards": null,
+      "graph_capture_in_warmup": false,
+      "timed_capture_policy": null
+    },
+    "sampling": "greedy",
+    "adaptive_draft_length": false,
+    "acceptance_logging": true,
+    "trace_record_shapes": null,
+    "trace_input_count": null,
+    "trace_source_ids": null,
+    "trace_prompt_lengths": null,
+    "run_label": "first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance",
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "batch_sizes": [
+      8
+    ],
+    "workloads": [
+      "similar"
+    ],
+    "input_length_ranges": {
+      "similar": [
+        80,
+        433
+      ]
+    },
+    "selected_workload_batch_pairs": [
+      [
+        "similar",
+        8
+      ]
+    ],
+    "gamma": 4,
+    "gammas": [
+      4
+    ],
+    "max_new_tokens": 256,
+    "warmups_per_shape": 1,
+    "warmup_batch_scope": "first input batch",
+    "repetitions": 1,
+    "available_test_inputs_per_workload": 160,
+    "all_humaneval_rows": true,
+    "humaneval_task_count": 160,
+    "humaneval_task_selection": "first 160 tasks in frozen dataset order",
+    "live_humaneval_fetch": false,
+    "final_batch_size_by_batch_size": {
+      "8": 8
+    },
+    "timed_batches_per_configuration": null,
+    "timed_inputs_by_batch_size": {
+      "8": 160
+    },
+    "timing_boundary": "fresh caches immediately before target prefill through synchronized batch completion",
+    "throughput_phases": {
+      "prefill": "Valid prompt tokens divided by time from batch start to first committed output; PAD/SPLIT include drafting, verification, and commit of the first speculative round.",
+      "first_round_output": "Output tokens committed in the first AR step or PAD round divided by time from batch start to that first commit.",
+      "decode": "Generated tokens after the first committed output/round divided by time from that event to synchronized batch completion.",
+      "end_to_end": "All generated tokens divided by total batch time, including prefill.",
+      "legacy_batch": "First-commit event unavailable; prefill and decode rates are null for the optional BATCH diagnostic."
+    },
+    "per_token_latency_definition": "Milliseconds from batch start through each request's completion, divided by that request's generated-token count. First and Last select the earliest and latest completed request in each input batch before averaging batches; All averages all requests. Configuration values average repetition means. Partial batches contribute one First and Last observation each.",
+    "raw_timing_batches_file": "/kaggle/working/bass_main_humaneval_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance_timing_results.raw_batches.jsonl"
+  },
+  "environment": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_memory_bytes": 85123137536,
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "target": "Qwen/Qwen2.5-14B-Instruct",
+    "assistant": "Qwen/Qwen2.5-0.5B-Instruct",
+    "target_dtype": "torch.bfloat16",
+    "assistant_dtype": "torch.bfloat16",
+    "attention_backend": "sdpa",
+    "assistant_attention_backend": "sdpa",
+    "flash_attn_version": null,
+    "seed": 1234,
+    "dataset": "openai/openai_humaneval/openai_humaneval test streaming",
+    "input_sha256": "51fc771c40aa5fc13f4e4afa43f8d16f4c2f55881a8b092c69cd4ac85b4d3a48"
+  },
+  "configurations": [
+    {
+      "method": "ar",
+      "gamma": null,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "adaptive_draft_length": false,
+      "batch_size": 8,
+      "workload": "similar",
+      "input_padding_fraction": 0.3516299357208448,
+      "exact_same_batch_ar": true,
+      "completion_files": [
+        "/kaggle/working/bass_humaneval_ar_similar_bs8_gnone_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl"
+      ],
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 183.90031152343747,
+          "output_tokens": 20365,
+          "output_tokens_per_second": 110.73934476399486,
+          "prompt_tokens": 28243,
+          "prefill_phase_seconds": 6.07605973815918,
+          "prefill_prompt_tokens_per_second": 4648.242646896125,
+          "first_step_output_tokens": 160,
+          "first_round_output_tokens_per_second": 26.332854990736816,
+          "decode_phase_seconds": 177.82425,
+          "decode_tokens": 20205,
+          "decode_output_tokens_per_second": 113.62342312704818,
+          "mean_request_completion_seconds": 5.069784669303894,
+          "per_token_latency_batches": [
+            {
+              "input_batch": 1,
+              "completion_seconds": [
+                1.7007452392578124,
+                9.4590576171875,
+                3.821402099609375,
+                1.353271240234375,
+                2.320237548828125,
+                1.559047119140625,
+                8.5621650390625,
+                1.0395115966796875
+              ],
+              "generated_tokens": [
+                44,
+                256,
+                105,
+                34,
+                62,
+                40,
+                233,
+                25
+              ],
+              "per_request_ms_per_token": [
+                38.65330089222301,
+                36.94944381713867,
+                36.394305710565476,
+                39.80209530101103,
+                37.42318627142137,
+                38.97617797851562,
+                36.74748943803648,
+                41.5804638671875
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 41.5804638671875,
+              "last_finished_ms_per_token": 36.94944381713867,
+              "all_sequences_ms_per_token": 38.315807909512394
+            },
+            {
+              "input_batch": 2,
+              "completion_seconds": [
+                5.7577412109375,
+                2.573928466796875,
+                6.76884912109375,
+                6.50630126953125,
+                5.3882666015625,
+                3.280574462890625,
+                1.399331787109375,
+                3.06634228515625
+              ],
+              "generated_tokens": [
+                158,
+                70,
+                185,
+                178,
+                148,
+                90,
+                36,
+                84
+              ],
+              "per_request_ms_per_token": [
+                36.441400069224684,
+                36.77040666852679,
+                36.588373627533784,
+                36.55225432320927,
+                36.407206767314186,
+                36.45082736545139,
+                38.870327419704864,
+                36.50407482328869
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 38.870327419704864,
+              "last_finished_ms_per_token": 36.588373627533784,
+              "all_sequences_ms_per_token": 36.82310888303171
+            },
+            {
+              "input_batch": 3,
+              "completion_seconds": [
+                4.6749560546875,
+                2.993095703125,
+                5.4899638671875,
+                6.58090283203125,
+                9.7321328125,
+                1.7708902587890625,
+                3.68173974609375,
+                2.446300048828125
+              ],
+              "generated_tokens": [
+                125,
+                79,
+                147,
+                176,
+                256,
+                45,
+                98,
+                64
+              ],
+              "per_request_ms_per_token": [
+                37.3996484375,
+                37.887287381329116,
+                37.346692974064624,
+                37.39149336381392,
+                38.016143798828125,
+                39.35311686197917,
+                37.568772919323976,
+                38.22343826293945
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 4,
+              "first_finished_ms_per_token": 39.35311686197917,
+              "last_finished_ms_per_token": 38.016143798828125,
+              "all_sequences_ms_per_token": 37.8983242499723
+            },
+            {
+              "input_batch": 4,
+              "completion_seconds": [
+                2.920213623046875,
+                6.5409423828125,
+                2.3668427734375,
+                3.093630859375,
+                0.40264498901367185,
+                1.0046331176757812,
+                4.70932177734375,
+                7.17461181640625
+              ],
+              "generated_tokens": [
+                81,
+                181,
+                65,
+                86,
+                7,
+                25,
+                131,
+                198
+              ],
+              "per_request_ms_per_token": [
+                36.05202003761574,
+                36.13780321995856,
+                36.41296574519231,
+                35.972451853197676,
+                57.52071271623884,
+                40.18532470703125,
+                35.94902120109733,
+                36.23541321417298
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 57.52071271623884,
+              "last_finished_ms_per_token": 36.23541321417298,
+              "all_sequences_ms_per_token": 39.30821408681309
+            },
+            {
+              "input_batch": 5,
+              "completion_seconds": [
+                10.3397158203125,
+                10.3397158203125,
+                1.7251102294921874,
+                5.435744140625,
+                5.31775390625,
+                3.40813525390625,
+                10.3397158203125,
+                9.751095703125
+              ],
+              "generated_tokens": [
+                256,
+                256,
+                39,
+                136,
+                133,
+                84,
+                256,
+                242
+              ],
+              "per_request_ms_per_token": [
+                40.3895149230957,
+                40.3895149230957,
+                44.23359562800481,
+                39.9687069163603,
+                39.983112077067666,
+                40.573038736979164,
+                40.3895149230957,
+                40.293783897210744
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 44.23359562800481,
+              "last_finished_ms_per_token": 40.3895149230957,
+              "all_sequences_ms_per_token": 40.777597753113724
+            },
+            {
+              "input_batch": 6,
+              "completion_seconds": [
+                4.21608154296875,
+                2.186809326171875,
+                4.62061376953125,
+                6.98925341796875,
+                5.286580078125,
+                0.9308334350585937,
+                9.7134560546875,
+                2.50905908203125
+              ],
+              "generated_tokens": [
+                113,
+                57,
+                124,
+                187,
+                142,
+                21,
+                256,
+                66
+              ],
+              "per_request_ms_per_token": [
+                37.31045613246681,
+                38.36507589775219,
+                37.26301427041331,
+                37.37568672710562,
+                37.22943716989437,
+                44.325401669456845,
+                37.94318771362305,
+                38.01604669744318
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 44.325401669456845,
+              "last_finished_ms_per_token": 37.94318771362305,
+              "all_sequences_ms_per_token": 38.47853828476942
+            },
+            {
+              "input_batch": 7,
+              "completion_seconds": [
+                2.32188525390625,
+                2.9886083984375,
+                4.28277783203125,
+                5.37619873046875,
+                3.73972998046875,
+                2.1835693359375,
+                2.0451143798828126,
+                4.35500634765625
+              ],
+              "generated_tokens": [
+                63,
+                82,
+                118,
+                148,
+                103,
+                59,
+                55,
+                120
+              ],
+              "per_request_ms_per_token": [
+                36.8553214905754,
+                36.44644388338415,
+                36.29472739009534,
+                36.32566709776182,
+                36.3080580628034,
+                37.00964976165254,
+                37.18389781605114,
+                36.29171956380208
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 37.18389781605114,
+              "last_finished_ms_per_token": 36.32566709776182,
+              "all_sequences_ms_per_token": 36.58943563326574
+            },
+            {
+              "input_batch": 8,
+              "completion_seconds": [
+                1.9270216064453125,
+                6.12929248046875,
+                2.553845703125,
+                3.8857880859375,
+                4.28427685546875,
+                5.2025693359375,
+                4.721140625,
+                8.732154296875
+              ],
+              "generated_tokens": [
+                51,
+                167,
+                69,
+                106,
+                117,
+                142,
+                129,
+                235
+              ],
+              "per_request_ms_per_token": [
+                37.784737381280635,
+                36.7023501824476,
+                37.012256567028984,
+                36.6583781692217,
+                36.61775090144231,
+                36.63781222491197,
+                36.597989341085274,
+                37.15810339095745
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 37.784737381280635,
+              "last_finished_ms_per_token": 37.15810339095745,
+              "all_sequences_ms_per_token": 36.89617226979699
+            },
+            {
+              "input_batch": 9,
+              "completion_seconds": [
+                5.464515625,
+                5.8703125,
+                1.585474609375,
+                3.0342041015625,
+                3.38870166015625,
+                2.485688232421875,
+                3.428051025390625,
+                3.4675732421875
+              ],
+              "generated_tokens": [
+                131,
+                141,
+                33,
+                70,
+                79,
+                56,
+                80,
+                81
+              ],
+              "per_request_ms_per_token": [
+                41.713859732824424,
+                41.6334219858156,
+                48.04468513257576,
+                43.345772879464285,
+                42.89495772349684,
+                44.38728986467634,
+                42.85063781738281,
+                42.80954619984568
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 48.04468513257576,
+              "last_finished_ms_per_token": 41.6334219858156,
+              "all_sequences_ms_per_token": 43.46002141701022
+            },
+            {
+              "input_batch": 10,
+              "completion_seconds": [
+                2.827790283203125,
+                2.28225732421875,
+                2.710352783203125,
+                10.68960546875,
+                8.3846455078125,
+                6.5871318359375,
+                3.29967724609375,
+                2.165646240234375
+              ],
+              "generated_tokens": [
+                65,
+                51,
+                62,
+                256,
+                202,
+                159,
+                77,
+                48
+              ],
+              "per_request_ms_per_token": [
+                43.504465895432695,
+                44.750143612132355,
+                43.71536747101815,
+                41.75627136230469,
+                41.5081460782797,
+                41.42850211281446,
+                42.85295124797078,
+                45.11763000488281
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 45.11763000488281,
+              "last_finished_ms_per_token": 41.75627136230469,
+              "all_sequences_ms_per_token": 43.079184723104454
+            },
+            {
+              "input_batch": 11,
+              "completion_seconds": [
+                2.93426904296875,
+                10.381732421875,
+                5.38588671875,
+                6.4989970703125,
+                2.666869873046875,
+                2.0295413818359376,
+                3.54593798828125,
+                3.54593798828125
+              ],
+              "generated_tokens": [
+                71,
+                256,
+                134,
+                162,
+                64,
+                47,
+                87,
+                87
+              ],
+              "per_request_ms_per_token": [
+                41.327732999559856,
+                40.55364227294922,
+                40.19318446828358,
+                40.117265866126544,
+                41.66984176635742,
+                43.1817315284242,
+                40.757907911278735,
+                40.757907911278735
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 43.1817315284242,
+              "last_finished_ms_per_token": 40.55364227294922,
+              "all_sequences_ms_per_token": 41.06990184053229
+            },
+            {
+              "input_batch": 12,
+              "completion_seconds": [
+                5.231224609375,
+                10.8060498046875,
+                2.441171875,
+                3.746231201171875,
+                2.32424560546875,
+                9.6400302734375,
+                7.0843330078125,
+                9.8982958984375
+              ],
+              "generated_tokens": [
+                124,
+                256,
+                54,
+                87,
+                51,
+                229,
+                169,
+                235
+              ],
+              "per_request_ms_per_token": [
+                42.18729523689516,
+                42.21113204956055,
+                45.206886574074076,
+                43.06012874910201,
+                45.5734432444853,
+                42.09620206741266,
+                41.919130223742606,
+                42.120408078457444
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 45.5734432444853,
+              "last_finished_ms_per_token": 42.21113204956055,
+              "all_sequences_ms_per_token": 43.04682827796623
+            },
+            {
+              "input_batch": 13,
+              "completion_seconds": [
+                8.8624306640625,
+                6.226126953125,
+                2.874683349609375,
+                1.741822998046875,
+                7.68519580078125,
+                5.54781884765625,
+                7.99736328125,
+                2.05452294921875
+              ],
+              "generated_tokens": [
+                236,
+                168,
+                77,
+                45,
+                206,
+                150,
+                214,
+                54
+              ],
+              "per_request_ms_per_token": [
+                37.552672305349574,
+                37.060279482886905,
+                37.33354999492695,
+                38.707177734375,
+                37.306775731947816,
+                36.985458984375,
+                37.370856454439256,
+                38.0467212818287
+              ],
+              "first_finished_row": 3,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 38.707177734375,
+              "last_finished_ms_per_token": 37.552672305349574,
+              "all_sequences_ms_per_token": 37.54543649626615
+            },
+            {
+              "input_batch": 14,
+              "completion_seconds": [
+                8.9263857421875,
+                6.8773671875,
+                3.9131923828125,
+                4.2281318359375,
+                4.66313232421875,
+                6.8773671875,
+                10.5946298828125,
+                3.24658984375
+              ],
+              "generated_tokens": [
+                217,
+                168,
+                94,
+                102,
+                113,
+                168,
+                256,
+                77
+              ],
+              "per_request_ms_per_token": [
+                41.135418166762676,
+                40.93670944940476,
+                41.62970620013298,
+                41.45227290134804,
+                41.26665773644911,
+                40.93670944940476,
+                41.38527297973633,
+                42.163504464285715
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 42.163504464285715,
+              "last_finished_ms_per_token": 41.38527297973633,
+              "all_sequences_ms_per_token": 41.36328141844054
+            },
+            {
+              "input_batch": 15,
+              "completion_seconds": [
+                3.028936767578125,
+                3.186271240234375,
+                2.950413330078125,
+                4.45823095703125,
+                10.789201171875,
+                3.582376953125,
+                9.324771484375,
+                10.789201171875
+              ],
+              "generated_tokens": [
+                69,
+                73,
+                67,
+                105,
+                256,
+                83,
+                222,
+                256
+              ],
+              "per_request_ms_per_token": [
+                43.89763431272645,
+                43.64755123608733,
+                44.036019851912314,
+                42.45934244791667,
+                42.14531707763672,
+                43.16116810993976,
+                42.00347515484234,
+                42.14531707763672
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 44.036019851912314,
+              "last_finished_ms_per_token": 42.14531707763672,
+              "all_sequences_ms_per_token": 42.93697815858729
+            },
+            {
+              "input_batch": 16,
+              "completion_seconds": [
+                3.068419189453125,
+                3.068419189453125,
+                2.0336690673828124,
+                3.347517333984375,
+                7.854271484375,
+                4.6508515625,
+                3.30838330078125,
+                10.57542578125
+              ],
+              "generated_tokens": [
+                73,
+                73,
+                46,
+                80,
+                192,
+                113,
+                79,
+                256
+              ],
+              "per_request_ms_per_token": [
+                42.033139581549655,
+                42.033139581549655,
+                44.210197117017664,
+                41.84396667480469,
+                40.90766398111979,
+                41.15797842920354,
+                41.878269630142405,
+                41.31025695800781
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 44.210197117017664,
+              "last_finished_ms_per_token": 41.31025695800781,
+              "all_sequences_ms_per_token": 41.921826494174404
+            },
+            {
+              "input_batch": 17,
+              "completion_seconds": [
+                3.551079345703125,
+                11.336884765625,
+                11.336884765625,
+                3.799539794921875,
+                8.3415009765625,
+                9.3552587890625,
+                7.6463994140625,
+                1.9272498779296876
+              ],
+              "generated_tokens": [
+                77,
+                256,
+                256,
+                83,
+                189,
+                212,
+                173,
+                37
+              ],
+              "per_request_ms_per_token": [
+                46.117913580560064,
+                44.284706115722656,
+                44.284706115722656,
+                45.777587890625,
+                44.13492580191799,
+                44.12857919369104,
+                44.19884054371387,
+                52.0878345386402
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 52.0878345386402,
+              "last_finished_ms_per_token": 44.284706115722656,
+              "all_sequences_ms_per_token": 45.626886722574184
+            },
+            {
+              "input_batch": 18,
+              "completion_seconds": [
+                8.175072265625,
+                5.03411083984375,
+                8.09514990234375,
+                6.08163525390625,
+                5.96502001953125,
+                6.159451171875,
+                9.3860732421875,
+                3.2016669921875
+              ],
+              "generated_tokens": [
+                211,
+                131,
+                209,
+                158,
+                155,
+                160,
+                241,
+                82
+              ],
+              "per_request_ms_per_token": [
+                38.74441832049762,
+                38.428327021708014,
+                38.73277465236244,
+                38.49136236649525,
+                38.48400012600806,
+                38.49656982421875,
+                38.94636200077801,
+                39.044719416920735
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 39.044719416920735,
+              "last_finished_ms_per_token": 38.94636200077801,
+              "all_sequences_ms_per_token": 38.67106671612361
+            },
+            {
+              "input_batch": 19,
+              "completion_seconds": [
+                8.636083984375,
+                7.0439814453125,
+                4.45729052734375,
+                9.9874267578125,
+                4.30797802734375,
+                4.49508642578125,
+                3.675485107421875,
+                7.79401123046875
+              ],
+              "generated_tokens": [
+                223,
+                183,
+                116,
+                256,
+                112,
+                117,
+                95,
+                202
+              ],
+              "per_request_ms_per_token": [
+                38.72683401065022,
+                38.49170188695355,
+                38.42491833917026,
+                39.01338577270508,
+                38.46408952985491,
+                38.41954210069444,
+                38.68931692023026,
+                38.58421401222154
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 38.68931692023026,
+              "last_finished_ms_per_token": 39.01338577270508,
+              "all_sequences_ms_per_token": 38.60175032156003
+            },
+            {
+              "input_batch": 20,
+              "completion_seconds": [
+                1.749496826171875,
+                3.55966455078125,
+                7.31974755859375,
+                2.815584228515625,
+                5.9034755859375,
+                2.892958740234375,
+                3.12740771484375,
+                1.8631392822265624
+              ],
+              "generated_tokens": [
+                38,
+                85,
+                179,
+                66,
+                144,
+                68,
+                74,
+                41
+              ],
+              "per_request_ms_per_token": [
+                46.03939016241776,
+                41.878406479779414,
+                40.8924444614176,
+                42.66036709872159,
+                40.996358235677086,
+                42.543510885799634,
+                42.262266416807435,
+                45.44242151772104
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 46.03939016241776,
+              "last_finished_ms_per_token": 40.8924444614176,
+              "all_sequences_ms_per_token": 42.8393956572927
+            }
+          ],
+          "mean_per_token_latency_ms": {
+            "first": 43.387395173803576,
+            "last": 39.56453664625477,
+            "all": 40.26248786569537
+          },
+          "peak_memory_bytes": 31906843136,
+          "target_forward_calls": null,
+          "request_step_metrics": [],
+          "acceptance_summary": null,
+          "adaptive_batches": [],
+          "manual_graph_replays": null,
+          "manual_graph_captures": null,
+          "manual_graph_capture_retries": null
+        }
+      ],
+      "mean_per_token_latency_ms": {
+        "first": 43.387395173803576,
+        "last": 39.56453664625477,
+        "all": 40.26248786569537
+      },
+      "acceptance_summary": null,
+      "median_output_tokens_per_second": 110.73934476399486,
+      "range_output_tokens_per_second": [
+        110.73934476399486,
+        110.73934476399486
+      ],
+      "median_prefill_prompt_tokens_per_second": 4648.242646896125,
+      "median_decode_output_tokens_per_second": 113.62342312704818,
+      "speedup_over_same_batch_ar": 1.0
+    },
+    {
+      "method": "pad",
+      "gamma": 4,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "adaptive_draft_length": false,
+      "batch_size": 8,
+      "workload": "similar",
+      "input_padding_fraction": 0.3516299357208448,
+      "exact_same_batch_ar": false,
+      "completion_files": [
+        "/kaggle/working/bass_humaneval_pad_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl"
+      ],
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 118.55617846679687,
+          "output_tokens": 20430,
+          "output_tokens_per_second": 172.32336824792034,
+          "prompt_tokens": 28243,
+          "prefill_phase_seconds": 7.483629913330078,
+          "prefill_prompt_tokens_per_second": 3773.970696986589,
+          "first_step_output_tokens": 506,
+          "first_round_output_tokens_per_second": 67.61424681072174,
+          "decode_phase_seconds": 111.07254931640622,
+          "decode_tokens": 19924,
+          "decode_output_tokens_per_second": 179.37825432676084,
+          "mean_request_completion_seconds": 3.3799036336898802,
+          "per_token_latency_batches": [
+            {
+              "input_batch": 1,
+              "completion_seconds": [
+                1.2765465087890624,
+                6.66352099609375,
+                2.12098974609375,
+                0.9082491455078125,
+                1.6485863037109374,
+                1.2765465087890624,
+                5.767728515625,
+                0.816643798828125
+              ],
+              "generated_tokens": [
+                44,
+                256,
+                105,
+                34,
+                62,
+                40,
+                242,
+                25
+              ],
+              "per_request_ms_per_token": [
+                29.012420654296875,
+                26.02937889099121,
+                20.19990234375,
+                26.713210161994486,
+                26.590101672757058,
+                31.913662719726563,
+                23.833588907541323,
+                32.665751953125
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 32.665751953125,
+              "last_finished_ms_per_token": 26.02937889099121,
+              "all_sequences_ms_per_token": 27.119752163022817
+            },
+            {
+              "input_batch": 2,
+              "completion_seconds": [
+                3.31993115234375,
+                1.76752392578125,
+                4.61085693359375,
+                4.409203125,
+                3.51645751953125,
+                1.863319091796875,
+                1.009199462890625,
+                1.863319091796875
+              ],
+              "generated_tokens": [
+                158,
+                70,
+                185,
+                178,
+                148,
+                90,
+                36,
+                84
+              ],
+              "per_request_ms_per_token": [
+                21.012222483188292,
+                25.250341796875,
+                24.92355099239865,
+                24.77080407303371,
+                23.75984810494088,
+                20.70354546440972,
+                28.033318413628468,
+                22.182370140438987
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 28.033318413628468,
+              "last_finished_ms_per_token": 24.92355099239865,
+              "all_sequences_ms_per_token": 23.829500183614215
+            },
+            {
+              "input_batch": 3,
+              "completion_seconds": [
+                2.895638427734375,
+                1.823674560546875,
+                3.190798583984375,
+                3.987063720703125,
+                6.17893017578125,
+                1.5348392333984375,
+                2.210617919921875,
+                1.5348392333984375
+              ],
+              "generated_tokens": [
+                125,
+                79,
+                147,
+                162,
+                256,
+                45,
+                98,
+                64
+              ],
+              "per_request_ms_per_token": [
+                23.165107421875,
+                23.084488108188292,
+                21.706112816220237,
+                24.61150444878472,
+                24.136445999145508,
+                34.107538519965274,
+                22.55732571348852,
+                23.981863021850586
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 4,
+              "first_finished_ms_per_token": 34.107538519965274,
+              "last_finished_ms_per_token": 24.136445999145508,
+              "all_sequences_ms_per_token": 24.668798256189767
+            },
+            {
+              "input_batch": 4,
+              "completion_seconds": [
+                1.93759033203125,
+                3.881516845703125,
+                2.0327940673828127,
+                2.128447509765625,
+                0.4481613464355469,
+                0.8165177001953124,
+                2.70752197265625,
+                4.07914013671875
+              ],
+              "generated_tokens": [
+                81,
+                181,
+                65,
+                98,
+                7,
+                25,
+                131,
+                198
+              ],
+              "per_request_ms_per_token": [
+                23.920868296682098,
+                21.44484445139848,
+                31.273754882812504,
+                21.71885214046556,
+                64.02304949079242,
+                32.6607080078125,
+                20.66810666149809,
+                20.60171786221591
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 64.02304949079242,
+              "last_finished_ms_per_token": 20.60171786221591,
+              "all_sequences_ms_per_token": 29.538987724209697
+            },
+            {
+              "input_batch": 5,
+              "completion_seconds": [
+                7.80738525390625,
+                6.31514697265625,
+                1.6711392822265625,
+                4.3085205078125,
+                3.07562744140625,
+                2.7716220703125,
+                7.50322705078125,
+                5.88851025390625
+              ],
+              "generated_tokens": [
+                256,
+                256,
+                39,
+                158,
+                133,
+                84,
+                251,
+                242
+              ],
+              "per_request_ms_per_token": [
+                30.49759864807129,
+                24.668542861938477,
+                42.84972518529647,
+                27.269117138053797,
+                23.12501835643797,
+                32.99550083705357,
+                29.89333486367032,
+                24.332686999612605
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 42.84972518529647,
+              "last_finished_ms_per_token": 30.49759864807129,
+              "all_sequences_ms_per_token": 29.453940611266813
+            },
+            {
+              "input_batch": 6,
+              "completion_seconds": [
+                2.902030517578125,
+                2.1178720703125,
+                2.705620361328125,
+                3.994696044921875,
+                3.2962626953125,
+                0.7762081298828125,
+                5.730759765625,
+                1.8278031005859374
+              ],
+              "generated_tokens": [
+                113,
+                57,
+                124,
+                187,
+                142,
+                21,
+                256,
+                66
+              ],
+              "per_request_ms_per_token": [
+                25.681685996266594,
+                37.15565035635965,
+                21.81951904296875,
+                21.362010935411096,
+                23.21311757262324,
+                36.96229189918155,
+                22.385780334472656,
+                27.693986372514203
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 36.96229189918155,
+              "last_finished_ms_per_token": 22.385780334472656,
+              "all_sequences_ms_per_token": 27.034255313724717
+            },
+            {
+              "input_batch": 7,
+              "completion_seconds": [
+                1.9838594970703125,
+                2.080775634765625,
+                3.3696259765625,
+                3.16783251953125,
+                2.277107666015625,
+                1.397196533203125,
+                1.4916722412109376,
+                2.670884033203125
+              ],
+              "generated_tokens": [
+                63,
+                82,
+                118,
+                148,
+                103,
+                59,
+                55,
+                120
+              ],
+              "per_request_ms_per_token": [
+                31.489833286830358,
+                25.375312619092988,
+                28.55615234375,
+                21.404273780616553,
+                22.107841417627426,
+                23.681297172934322,
+                27.1213134765625,
+                22.257366943359376
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 23.681297172934322,
+              "last_finished_ms_per_token": 28.55615234375,
+              "all_sequences_ms_per_token": 25.24917388009669
+            },
+            {
+              "input_batch": 8,
+              "completion_seconds": [
+                1.3916885986328125,
+                4.022980712890625,
+                2.15840234375,
+                2.2547958984375,
+                4.022980712890625,
+                3.035246826171875,
+                2.93743310546875,
+                4.93145849609375
+              ],
+              "generated_tokens": [
+                51,
+                167,
+                69,
+                106,
+                110,
+                142,
+                129,
+                235
+              ],
+              "per_request_ms_per_token": [
+                27.288011737898284,
+                24.089704867608532,
+                31.28119338768116,
+                21.2716594192217,
+                36.57255193536932,
+                21.374977649097712,
+                22.770799267199614,
+                20.984929770611704
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 27.288011737898284,
+              "last_finished_ms_per_token": 20.984929770611704,
+              "all_sequences_ms_per_token": 25.704228504336
+            },
+            {
+              "input_batch": 9,
+              "completion_seconds": [
+                4.092029541015625,
+                3.776236572265625,
+                1.2710555419921874,
+                2.5040009765625,
+                2.398962158203125,
+                2.08754541015625,
+                2.60724951171875,
+                2.190416015625
+              ],
+              "generated_tokens": [
+                131,
+                141,
+                33,
+                70,
+                79,
+                56,
+                80,
+                81
+              ],
+              "per_request_ms_per_token": [
+                31.23686672531012,
+                26.781819661458332,
+                38.51683460582387,
+                35.77144252232143,
+                30.36660959750791,
+                37.277596609933035,
+                32.59061889648437,
+                27.04217303240741
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 38.51683460582387,
+              "last_finished_ms_per_token": 31.23686672531012,
+              "all_sequences_ms_per_token": 32.44799520640581
+            },
+            {
+              "input_batch": 10,
+              "completion_seconds": [
+                2.203970458984375,
+                1.69203125,
+                2.0000860595703127,
+                7.4621298828125,
+                4.93988427734375,
+                4.409009765625,
+                1.48938623046875,
+                1.898413330078125
+              ],
+              "generated_tokens": [
+                65,
+                51,
+                62,
+                256,
+                202,
+                159,
+                49,
+                50
+              ],
+              "per_request_ms_per_token": [
+                33.90723783052885,
+                33.177083333333336,
+                32.25945257371472,
+                29.148944854736328,
+                24.454872660117573,
+                27.72962116745283,
+                30.3956373565051,
+                37.9682666015625
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 30.3956373565051,
+              "last_finished_ms_per_token": 29.148944854736328,
+              "all_sequences_ms_per_token": 31.130139547243903
+            },
+            {
+              "input_batch": 11,
+              "completion_seconds": [
+                2.0894287109375,
+                5.6247470703125,
+                3.23062353515625,
+                5.554625,
+                1.9893355712890626,
+                1.3923021240234374,
+                2.1898076171875,
+                3.12798681640625
+              ],
+              "generated_tokens": [
+                71,
+                256,
+                134,
+                162,
+                64,
+                47,
+                70,
+                89
+              ],
+              "per_request_ms_per_token": [
+                29.428573393485916,
+                21.971668243408203,
+                24.109130859375,
+                34.28780864197531,
+                31.0833683013916,
+                29.62344944730718,
+                31.28296595982143,
+                35.145919285463485
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 29.62344944730718,
+              "last_finished_ms_per_token": 21.971668243408203,
+              "all_sequences_ms_per_token": 29.616610516528517
+            },
+            {
+              "input_batch": 12,
+              "completion_seconds": [
+                3.593505126953125,
+                6.77006787109375,
+                1.9095155029296875,
+                3.166351318359375,
+                1.59031298828125,
+                5.9921533203125,
+                4.253125,
+                5.44276171875
+              ],
+              "generated_tokens": [
+                124,
+                256,
+                54,
+                87,
+                51,
+                229,
+                169,
+                235
+              ],
+              "per_request_ms_per_token": [
+                28.97988005607359,
+                26.44557762145996,
+                35.361398202401624,
+                36.39484273976293,
+                31.182607613357842,
+                26.166608385644103,
+                25.166420118343197,
+                23.160688164893617
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 31.182607613357842,
+              "last_finished_ms_per_token": 26.44557762145996,
+              "all_sequences_ms_per_token": 29.107252862742108
+            },
+            {
+              "input_batch": 13,
+              "completion_seconds": [
+                5.1770380859375,
+                3.74735888671875,
+                2.24156298828125,
+                1.2538599853515624,
+                5.065666015625,
+                3.33621826171875,
+                4.95902734375,
+                1.74885791015625
+              ],
+              "generated_tokens": [
+                236,
+                168,
+                77,
+                45,
+                206,
+                150,
+                214,
+                54
+              ],
+              "per_request_ms_per_token": [
+                21.936602059057204,
+                22.305707659040177,
+                29.111207640016232,
+                27.863555230034724,
+                24.590611726334952,
+                22.241455078125,
+                23.173024970794394,
+                32.386257595486114
+              ],
+              "first_finished_row": 3,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 27.863555230034724,
+              "last_finished_ms_per_token": 21.936602059057204,
+              "all_sequences_ms_per_token": 25.4510527448611
+            },
+            {
+              "input_batch": 14,
+              "completion_seconds": [
+                4.7299990234375,
+                4.8356494140625,
+                2.750925048828125,
+                2.750925048828125,
+                3.265744873046875,
+                6.54966259765625,
+                5.79501220703125,
+                2.342805908203125
+              ],
+              "generated_tokens": [
+                191,
+                163,
+                110,
+                102,
+                113,
+                161,
+                256,
+                77
+              ],
+              "per_request_ms_per_token": [
+                24.76439279286649,
+                29.666560822469325,
+                25.008409534801135,
+                26.969853419883577,
+                28.900397106609514,
+                40.68113414693323,
+                22.63676643371582,
+                30.42605075588474
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 5,
+              "first_finished_ms_per_token": 30.42605075588474,
+              "last_finished_ms_per_token": 40.68113414693323,
+              "all_sequences_ms_per_token": 28.63169562664548
+            },
+            {
+              "input_batch": 15,
+              "completion_seconds": [
+                2.08319140625,
+                2.08319140625,
+                2.08319140625,
+                4.381021484375,
+                6.74602001953125,
+                2.703337158203125,
+                5.4483486328125,
+                8.18677978515625
+              ],
+              "generated_tokens": [
+                69,
+                76,
+                67,
+                102,
+                256,
+                83,
+                222,
+                256
+              ],
+              "per_request_ms_per_token": [
+                30.191179800724637,
+                27.41041324013158,
+                31.092409048507463,
+                42.951191023284316,
+                26.351640701293945,
+                32.570327207266565,
+                24.542110958614863,
+                31.979608535766605
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 30.191179800724637,
+              "last_finished_ms_per_token": 31.979608535766605,
+              "all_sequences_ms_per_token": 30.886110064448747
+            },
+            {
+              "input_batch": 16,
+              "completion_seconds": [
+                3.02684375,
+                2.312726318359375,
+                1.808363037109375,
+                2.7204423828125,
+                5.539138671875,
+                3.85314599609375,
+                2.41502783203125,
+                6.50753955078125
+              ],
+              "generated_tokens": [
+                71,
+                69,
+                46,
+                90,
+                193,
+                113,
+                79,
+                256
+              ],
+              "per_request_ms_per_token": [
+                42.631602112676056,
+                33.517772729846016,
+                39.31223993716033,
+                30.227137586805554,
+                28.700200372409327,
+                34.09863713357301,
+                30.569972557357595,
+                25.420076370239258
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 39.31223993716033,
+              "last_finished_ms_per_token": 25.420076370239258,
+              "all_sequences_ms_per_token": 33.059704850008394
+            },
+            {
+              "input_batch": 17,
+              "completion_seconds": [
+                2.52271484375,
+                7.9948828125,
+                6.3085537109375,
+                2.417833740234375,
+                7.765775390625,
+                5.75291650390625,
+                4.5474306640625,
+                1.3783673095703124
+              ],
+              "generated_tokens": [
+                77,
+                256,
+                256,
+                83,
+                206,
+                212,
+                173,
+                37
+              ],
+              "per_request_ms_per_token": [
+                32.762530438311686,
+                31.230010986328125,
+                24.64278793334961,
+                29.130526990775603,
+                37.69793878944175,
+                27.13639860333137,
+                26.285726381864162,
+                37.25317052892736
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 37.25317052892736,
+              "last_finished_ms_per_token": 31.230010986328125,
+              "all_sequences_ms_per_token": 30.767386331541207
+            },
+            {
+              "input_batch": 18,
+              "completion_seconds": [
+                4.5844970703125,
+                3.969651123046875,
+                4.3790400390625,
+                3.562763427734375,
+                3.4619921875,
+                4.8940166015625,
+                5.30987451171875,
+                2.069486328125
+              ],
+              "generated_tokens": [
+                215,
+                126,
+                168,
+                158,
+                155,
+                182,
+                241,
+                82
+              ],
+              "per_request_ms_per_token": [
+                21.3232421875,
+                31.505167643229168,
+                26.065714518229168,
+                22.549135618571995,
+                22.335433467741936,
+                26.890201107486263,
+                22.03267432248444,
+                25.237638147865855
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 25.237638147865855,
+              "last_finished_ms_per_token": 22.03267432248444,
+              "all_sequences_ms_per_token": 24.7424008766386
+            },
+            {
+              "input_batch": 19,
+              "completion_seconds": [
+                5.136130859375,
+                4.62273779296875,
+                3.071107666015625,
+                5.84210595703125,
+                2.867612548828125,
+                2.0683564453125,
+                2.165950927734375,
+                4.31657373046875
+              ],
+              "generated_tokens": [
+                221,
+                183,
+                118,
+                256,
+                112,
+                83,
+                83,
+                192
+              ],
+              "per_request_ms_per_token": [
+                23.240411128393664,
+                25.260862256659838,
+                26.026336152674787,
+                22.82072639465332,
+                25.603683471679688,
+                24.91995717243976,
+                26.09579431005271,
+                22.482154846191406
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 24.91995717243976,
+              "last_finished_ms_per_token": 22.82072639465332,
+              "all_sequences_ms_per_token": 24.556240716593145
+            },
+            {
+              "input_batch": 20,
+              "completion_seconds": [
+                1.31376220703125,
+                5.6620888671875,
+                4.28246826171875,
+                1.914870849609375,
+                3.6542431640625,
+                2.015521240234375,
+                2.116727783203125,
+                1.31376220703125
+              ],
+              "generated_tokens": [
+                38,
+                256,
+                179,
+                66,
+                144,
+                62,
+                74,
+                41
+              ],
+              "per_request_ms_per_token": [
+                34.5726896587171,
+                22.117534637451172,
+                23.924403696752794,
+                29.013194691051137,
+                25.376688639322918,
+                32.508407100554436,
+                28.60442950274493,
+                32.04298065929878
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 34.5726896587171,
+              "last_finished_ms_per_token": 22.117534637451172,
+              "all_sequences_ms_per_token": 28.52004107323666
+            }
+          ],
+          "mean_per_token_latency_ms": {
+            "first": 33.45529973137852,
+            "last": 26.256848986974244,
+            "all": 28.075763352667717
+          },
+          "peak_memory_bytes": 32208309760,
+          "target_forward_calls": null,
+          "request_step_metrics": [],
+          "acceptance_summary": {
+            "e2e": {
+              "rounds": 1114,
+              "request_rounds": 4968,
+              "accepted_draft_tokens": 15587,
+              "proposed_draft_tokens": 19856,
+              "committed_tokens": 20430,
+              "accepted_draft_length_histogram": {
+                "0": 565,
+                "1": 391,
+                "2": 294,
+                "3": 264,
+                "4": 3454
+              },
+              "mean_accepted_draft_length": 3.137479871175523,
+              "draft_acceptance_rate": 0.7850020145044319,
+              "mean_committed_tokens_per_request_round": 4.11231884057971
+            },
+            "first": {
+              "rounds": 20,
+              "request_rounds": 160,
+              "accepted_draft_tokens": 346,
+              "proposed_draft_tokens": 640,
+              "committed_tokens": 506,
+              "accepted_draft_length_histogram": {
+                "0": 59,
+                "3": 58,
+                "4": 43
+              },
+              "mean_accepted_draft_length": 2.1625,
+              "draft_acceptance_rate": 0.540625,
+              "mean_committed_tokens_per_request_round": 3.1625
+            },
+            "later": {
+              "rounds": 1094,
+              "request_rounds": 4808,
+              "accepted_draft_tokens": 15241,
+              "proposed_draft_tokens": 19216,
+              "committed_tokens": 19924,
+              "accepted_draft_length_histogram": {
+                "0": 506,
+                "1": 391,
+                "2": 294,
+                "3": 206,
+                "4": 3411
+              },
+              "mean_accepted_draft_length": 3.1699251247920133,
+              "draft_acceptance_rate": 0.7931411323896753,
+              "mean_committed_tokens_per_request_round": 4.143926788685524
+            }
+          },
+          "adaptive_batches": [],
+          "manual_graph_replays": null,
+          "manual_graph_captures": null,
+          "manual_graph_capture_retries": null
+        }
+      ],
+      "mean_per_token_latency_ms": {
+        "first": 33.45529973137852,
+        "last": 26.256848986974244,
+        "all": 28.075763352667717
+      },
+      "acceptance_summary": {
+        "e2e": {
+          "rounds": 1114,
+          "request_rounds": 4968,
+          "accepted_draft_tokens": 15587,
+          "proposed_draft_tokens": 19856,
+          "committed_tokens": 20430,
+          "accepted_draft_length_histogram": {
+            "0": 565,
+            "1": 391,
+            "2": 294,
+            "3": 264,
+            "4": 3454
+          },
+          "mean_accepted_draft_length": 3.137479871175523,
+          "draft_acceptance_rate": 0.7850020145044319,
+          "mean_committed_tokens_per_request_round": 4.11231884057971
+        },
+        "first": {
+          "rounds": 20,
+          "request_rounds": 160,
+          "accepted_draft_tokens": 346,
+          "proposed_draft_tokens": 640,
+          "committed_tokens": 506,
+          "accepted_draft_length_histogram": {
+            "0": 59,
+            "3": 58,
+            "4": 43
+          },
+          "mean_accepted_draft_length": 2.1625,
+          "draft_acceptance_rate": 0.540625,
+          "mean_committed_tokens_per_request_round": 3.1625
+        },
+        "later": {
+          "rounds": 1094,
+          "request_rounds": 4808,
+          "accepted_draft_tokens": 15241,
+          "proposed_draft_tokens": 19216,
+          "committed_tokens": 19924,
+          "accepted_draft_length_histogram": {
+            "0": 506,
+            "1": 391,
+            "2": 294,
+            "3": 206,
+            "4": 3411
+          },
+          "mean_accepted_draft_length": 3.1699251247920133,
+          "draft_acceptance_rate": 0.7931411323896753,
+          "mean_committed_tokens_per_request_round": 4.143926788685524
+        }
+      },
+      "median_output_tokens_per_second": 172.32336824792034,
+      "range_output_tokens_per_second": [
+        172.32336824792034,
+        172.32336824792034
+      ],
+      "median_prefill_prompt_tokens_per_second": 3773.970696986589,
+      "median_decode_output_tokens_per_second": 179.37825432676084,
+      "speedup_over_same_batch_ar": 1.5561169213631516
+    },
+    {
+      "method": "pad_cache_no_zero_ablation",
+      "gamma": 4,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "adaptive_draft_length": false,
+      "batch_size": 8,
+      "workload": "similar",
+      "input_padding_fraction": 0.3516299357208448,
+      "exact_same_batch_ar": false,
+      "completion_files": [
+        "/kaggle/working/bass_humaneval_pad_cache_no_zero_ablation_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl"
+      ],
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 116.61161791992185,
+          "output_tokens": 20430,
+          "output_tokens_per_second": 175.19695176538454,
+          "prompt_tokens": 28243,
+          "prefill_phase_seconds": 7.443590545654297,
+          "prefill_prompt_tokens_per_second": 3794.2710344927254,
+          "first_step_output_tokens": 506,
+          "first_round_output_tokens_per_second": 67.97794651606837,
+          "decode_phase_seconds": 109.16802783203123,
+          "decode_tokens": 19924,
+          "decode_output_tokens_per_second": 182.50764803277005,
+          "mean_request_completion_seconds": 3.3281654024124148,
+          "per_token_latency_batches": [
+            {
+              "input_batch": 1,
+              "completion_seconds": [
+                1.2959129638671876,
+                6.72437841796875,
+                2.156577880859375,
+                0.9222405395507812,
+                1.672152099609375,
+                1.2959129638671876,
+                5.83367724609375,
+                0.8222574462890625
+              ],
+              "generated_tokens": [
+                44,
+                256,
+                105,
+                34,
+                62,
+                40,
+                242,
+                25
+              ],
+              "per_request_ms_per_token": [
+                29.4525673606179,
+                26.26710319519043,
+                20.538836960565476,
+                27.124721751493567,
+                26.97019515498992,
+                32.397824096679685,
+                24.106104322701448,
+                32.8902978515625
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 32.8902978515625,
+              "last_finished_ms_per_token": 26.26710319519043,
+              "all_sequences_ms_per_token": 27.468456336725115
+            },
+            {
+              "input_batch": 2,
+              "completion_seconds": [
+                3.279829345703125,
+                1.731319580078125,
+                4.58096044921875,
+                4.3701015625,
+                3.475280517578125,
+                1.82683837890625,
+                0.9936317138671875,
+                1.82683837890625
+              ],
+              "generated_tokens": [
+                158,
+                70,
+                185,
+                178,
+                148,
+                90,
+                36,
+                84
+              ],
+              "per_request_ms_per_token": [
+                20.758413580399527,
+                24.733136858258927,
+                24.761948374155406,
+                24.551132373595507,
+                23.481625118771113,
+                20.298204210069443,
+                27.600880940755207,
+                21.74807593936012
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 27.600880940755207,
+              "last_finished_ms_per_token": 24.761948374155406,
+              "all_sequences_ms_per_token": 23.491677174420655
+            },
+            {
+              "input_batch": 3,
+              "completion_seconds": [
+                2.881020751953125,
+                1.8185394287109375,
+                3.173158935546875,
+                3.95780615234375,
+                6.09734423828125,
+                1.5203033447265626,
+                2.203327392578125,
+                1.5203033447265626
+              ],
+              "generated_tokens": [
+                125,
+                79,
+                147,
+                162,
+                256,
+                45,
+                98,
+                64
+              ],
+              "per_request_ms_per_token": [
+                23.048166015625,
+                23.019486439378955,
+                21.58611520780187,
+                24.43090217496142,
+                23.817750930786133,
+                33.784518771701386,
+                22.482932577327805,
+                23.75473976135254
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 4,
+              "first_finished_ms_per_token": 33.784518771701386,
+              "last_finished_ms_per_token": 23.817750930786133,
+              "all_sequences_ms_per_token": 24.49057648486689
+            },
+            {
+              "input_batch": 4,
+              "completion_seconds": [
+                1.9022432861328125,
+                3.85363720703125,
+                2.007754638671875,
+                2.103394287109375,
+                0.4415381774902344,
+                0.8014043579101563,
+                2.67828076171875,
+                4.04946240234375
+              ],
+              "generated_tokens": [
+                81,
+                181,
+                65,
+                98,
+                7,
+                25,
+                131,
+                198
+              ],
+              "per_request_ms_per_token": [
+                23.48448501398534,
+                21.290813298515193,
+                30.888532902644233,
+                21.463207011320154,
+                63.07688249860491,
+                32.05617431640625,
+                20.44489131083015,
+                20.451830314867426
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 63.07688249860491,
+              "last_finished_ms_per_token": 20.451830314867426,
+              "all_sequences_ms_per_token": 29.144602083396705
+            },
+            {
+              "input_batch": 5,
+              "completion_seconds": [
+                7.68390771484375,
+                6.2274169921875,
+                1.6724205322265624,
+                4.26959375,
+                3.05360205078125,
+                2.75830712890625,
+                7.3912099609375,
+                5.81380224609375
+              ],
+              "generated_tokens": [
+                256,
+                256,
+                39,
+                158,
+                133,
+                84,
+                251,
+                242
+              ],
+              "per_request_ms_per_token": [
+                30.0152645111084,
+                24.325847625732422,
+                42.88257774939904,
+                27.022745253164558,
+                22.959413915648497,
+                32.83698962983631,
+                29.447051637201195,
+                24.023976223527892
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 42.88257774939904,
+              "last_finished_ms_per_token": 30.0152645111084,
+              "all_sequences_ms_per_token": 29.18923331820229
+            },
+            {
+              "input_batch": 6,
+              "completion_seconds": [
+                2.896640380859375,
+                2.116694091796875,
+                2.701366943359375,
+                3.978525146484375,
+                3.28540478515625,
+                0.7621900024414062,
+                5.69725341796875,
+                1.816074951171875
+              ],
+              "generated_tokens": [
+                113,
+                57,
+                124,
+                187,
+                142,
+                21,
+                256,
+                66
+              ],
+              "per_request_ms_per_token": [
+                25.633985671321902,
+                37.13498406661184,
+                21.78521728515625,
+                21.27553554269719,
+                23.136653416593308,
+                36.294762021019345,
+                22.25489616394043,
+                27.516287138967805
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 36.294762021019345,
+              "last_finished_ms_per_token": 22.25489616394043,
+              "all_sequences_ms_per_token": 26.879040163288508
+            },
+            {
+              "input_batch": 7,
+              "completion_seconds": [
+                1.9117861328125,
+                2.004935791015625,
+                3.267195556640625,
+                3.0614814453125,
+                2.192014404296875,
+                1.358585693359375,
+                1.4499935302734375,
+                2.567358154296875
+              ],
+              "generated_tokens": [
+                63,
+                82,
+                118,
+                148,
+                103,
+                59,
+                55,
+                120
+              ],
+              "per_request_ms_per_token": [
+                30.345811631944443,
+                24.45043647580031,
+                27.688097937632417,
+                20.685685441300677,
+                21.281693245600728,
+                23.026876158633474,
+                26.36351873224432,
+                21.394651285807292
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 23.026876158633474,
+              "last_finished_ms_per_token": 27.688097937632417,
+              "all_sequences_ms_per_token": 24.404596363620456
+            },
+            {
+              "input_batch": 8,
+              "completion_seconds": [
+                1.36460205078125,
+                4.00153857421875,
+                2.144121337890625,
+                2.240627685546875,
+                4.00153857421875,
+                3.018826416015625,
+                2.919955078125,
+                4.898619140625
+              ],
+              "generated_tokens": [
+                51,
+                167,
+                69,
+                106,
+                110,
+                142,
+                129,
+                235
+              ],
+              "per_request_ms_per_token": [
+                26.756902956495097,
+                23.961308827657184,
+                31.074222288269926,
+                21.137997033461083,
+                36.377623401988636,
+                21.259340957856516,
+                22.635310683139537,
+                20.845187832446808
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 26.756902956495097,
+              "last_finished_ms_per_token": 20.845187832446808,
+              "all_sequences_ms_per_token": 25.50598674766435
+            },
+            {
+              "input_batch": 9,
+              "completion_seconds": [
+                3.9993994140625,
+                3.69490185546875,
+                1.2733277587890626,
+                2.477449462890625,
+                2.378232666015625,
+                2.080609130859375,
+                2.580175048828125,
+                2.179522216796875
+              ],
+              "generated_tokens": [
+                131,
+                141,
+                33,
+                70,
+                79,
+                56,
+                80,
+                81
+              ],
+              "per_request_ms_per_token": [
+                30.52976651956107,
+                26.20497769835993,
+                38.585689660274625,
+                35.39213518415178,
+                30.1042109622231,
+                37.153734479631694,
+                32.25218811035156,
+                26.90768168885031
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 38.585689660274625,
+              "last_finished_ms_per_token": 30.52976651956107,
+              "all_sequences_ms_per_token": 32.14129803792551
+            },
+            {
+              "input_batch": 10,
+              "completion_seconds": [
+                2.1239306640625,
+                1.63278564453125,
+                1.9271583251953126,
+                7.1739140625,
+                4.77130908203125,
+                4.26028955078125,
+                1.43764306640625,
+                1.828985595703125
+              ],
+              "generated_tokens": [
+                65,
+                51,
+                62,
+                256,
+                202,
+                159,
+                49,
+                50
+              ],
+              "per_request_ms_per_token": [
+                32.67585637019231,
+                32.015404794730394,
+                31.083198793472782,
+                28.023101806640625,
+                23.620341990253714,
+                26.79427390428459,
+                29.33965441645408,
+                36.5797119140625
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 29.33965441645408,
+              "last_finished_ms_per_token": 28.023101806640625,
+              "all_sequences_ms_per_token": 30.016442998761374
+            },
+            {
+              "input_batch": 11,
+              "completion_seconds": [
+                2.031194091796875,
+                5.39548779296875,
+                3.1142099609375,
+                5.3290830078125,
+                1.9340633544921875,
+                1.3568797607421874,
+                2.128662109375,
+                3.015139892578125
+              ],
+              "generated_tokens": [
+                71,
+                256,
+                134,
+                162,
+                64,
+                47,
+                70,
+                89
+              ],
+              "per_request_ms_per_token": [
+                28.608367490096835,
+                21.07612419128418,
+                23.240372842817163,
+                32.89557412229938,
+                30.21973991394043,
+                28.8697821434508,
+                30.409458705357142,
+                33.87797632110253
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 28.8697821434508,
+              "last_finished_ms_per_token": 21.07612419128418,
+              "all_sequences_ms_per_token": 28.649674466293558
+            },
+            {
+              "input_batch": 12,
+              "completion_seconds": [
+                3.4291484375,
+                6.41980810546875,
+                1.834427734375,
+                3.026141845703125,
+                1.54000341796875,
+                5.68734716796875,
+                4.03778125,
+                5.16809228515625
+              ],
+              "generated_tokens": [
+                124,
+                256,
+                54,
+                87,
+                51,
+                229,
+                169,
+                235
+              ],
+              "per_request_ms_per_token": [
+                27.654422883064516,
+                25.077375411987305,
+                33.970883969907405,
+                34.783239605783045,
+                30.19614545036765,
+                24.835577152701966,
+                23.89219674556213,
+                21.991882064494682
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 30.19614545036765,
+              "last_finished_ms_per_token": 25.077375411987305,
+              "all_sequences_ms_per_token": 27.800215410483588
+            },
+            {
+              "input_batch": 13,
+              "completion_seconds": [
+                4.9416337890625,
+                3.5701142578125,
+                2.1406904296875,
+                1.2055416259765626,
+                4.84291943359375,
+                3.185566162109375,
+                4.74427099609375,
+                1.6717493896484374
+              ],
+              "generated_tokens": [
+                236,
+                168,
+                77,
+                45,
+                206,
+                150,
+                214,
+                54
+              ],
+              "per_request_ms_per_token": [
+                20.9391262248411,
+                21.250680106026785,
+                27.801174411525974,
+                26.78981391059028,
+                23.50931763880461,
+                21.237107747395832,
+                22.1694906359521,
+                30.95832203052662
+              ],
+              "first_finished_row": 3,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 26.78981391059028,
+              "last_finished_ms_per_token": 20.9391262248411,
+              "all_sequences_ms_per_token": 24.331879088207913
+            },
+            {
+              "input_batch": 14,
+              "completion_seconds": [
+                4.58769482421875,
+                4.68917919921875,
+                2.67701611328125,
+                2.67701611328125,
+                3.173967041015625,
+                6.34843896484375,
+                5.62230712890625,
+                2.282568359375
+              ],
+              "generated_tokens": [
+                191,
+                163,
+                110,
+                102,
+                113,
+                161,
+                256,
+                77
+              ],
+              "per_request_ms_per_token": [
+                24.01934462941754,
+                28.767970547354295,
+                24.336510120738637,
+                26.245256012561274,
+                28.08820390279314,
+                39.43129791828416,
+                21.96213722229004,
+                29.643744926948052
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 5,
+              "first_finished_ms_per_token": 29.643744926948052,
+              "last_finished_ms_per_token": 39.43129791828416,
+              "all_sequences_ms_per_token": 27.811808160048393
+            },
+            {
+              "input_batch": 15,
+              "completion_seconds": [
+                2.028025390625,
+                2.028025390625,
+                2.028025390625,
+                4.24047119140625,
+                6.52899462890625,
+                2.626029052734375,
+                5.26944140625,
+                7.93639306640625
+              ],
+              "generated_tokens": [
+                69,
+                76,
+                67,
+                102,
+                256,
+                83,
+                222,
+                256
+              ],
+              "per_request_ms_per_token": [
+                29.391672327898547,
+                26.68454461348684,
+                30.269035680970145,
+                41.57324697457108,
+                25.50388526916504,
+                31.63890424981175,
+                23.736222550675677,
+                31.001535415649414
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 29.391672327898547,
+              "last_finished_ms_per_token": 31.001535415649414,
+              "all_sequences_ms_per_token": 29.974880885278562
+            },
+            {
+              "input_batch": 16,
+              "completion_seconds": [
+                3.29844873046875,
+                2.480645751953125,
+                1.916577880859375,
+                2.9415859375,
+                6.05453662109375,
+                4.22171240234375,
+                2.592972412109375,
+                7.05498291015625
+              ],
+              "generated_tokens": [
+                71,
+                69,
+                46,
+                90,
+                193,
+                113,
+                79,
+                256
+              ],
+              "per_request_ms_per_token": [
+                46.457024372799296,
+                35.95138770946558,
+                41.664736540421195,
+                32.68428819444444,
+                31.370656067843264,
+                37.36028674640487,
+                32.8224355963212,
+                27.55852699279785
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 41.664736540421195,
+              "last_finished_ms_per_token": 27.55852699279785,
+              "all_sequences_ms_per_token": 35.73366777756221
+            },
+            {
+              "input_batch": 17,
+              "completion_seconds": [
+                2.50883935546875,
+                7.9064130859375,
+                6.25172607421875,
+                2.4035029296875,
+                7.68322119140625,
+                5.70874365234375,
+                4.5240810546875,
+                1.37362939453125
+              ],
+              "generated_tokens": [
+                77,
+                256,
+                256,
+                83,
+                206,
+                212,
+                173,
+                37
+              ],
+              "per_request_ms_per_token": [
+                32.58232929180195,
+                30.88442611694336,
+                24.420804977416992,
+                28.957866622740966,
+                37.297190249544904,
+                26.928036095961083,
+                26.15075754154624,
+                37.12511877111486
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 37.12511877111486,
+              "last_finished_ms_per_token": 30.88442611694336,
+              "all_sequences_ms_per_token": 30.543316208383793
+            },
+            {
+              "input_batch": 18,
+              "completion_seconds": [
+                4.47510009765625,
+                3.87871142578125,
+                4.27647412109375,
+                3.484624755859375,
+                3.38584033203125,
+                4.77500341796875,
+                5.17565234375,
+                2.0342225341796873
+              ],
+              "generated_tokens": [
+                215,
+                126,
+                168,
+                158,
+                155,
+                182,
+                241,
+                82
+              ],
+              "per_request_ms_per_token": [
+                20.814419058866278,
+                30.783424014136905,
+                25.455203101748513,
+                22.054587062401108,
+                21.844131174395162,
+                26.236282516311814,
+                21.47573586618257,
+                24.80759188024009
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 24.80759188024009,
+              "last_finished_ms_per_token": 21.47573586618257,
+              "all_sequences_ms_per_token": 24.183921834285304
+            },
+            {
+              "input_batch": 19,
+              "completion_seconds": [
+                5.02507470703125,
+                4.51848828125,
+                3.019027587890625,
+                5.7164833984375,
+                2.821847900390625,
+                2.0436024169921874,
+                2.14068896484375,
+                4.21540380859375
+              ],
+              "generated_tokens": [
+                221,
+                183,
+                118,
+                256,
+                112,
+                83,
+                83,
+                192
+              ],
+              "per_request_ms_per_token": [
+                22.737894601951357,
+                24.691192793715846,
+                25.584979558395126,
+                22.330013275146484,
+                25.19507053920201,
+                24.62171586737575,
+                25.791433311370483,
+                21.955228169759113
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 24.62171586737575,
+              "last_finished_ms_per_token": 22.330013275146484,
+              "all_sequences_ms_per_token": 24.113441014614523
+            },
+            {
+              "input_batch": 20,
+              "completion_seconds": [
+                1.2982835693359376,
+                5.5379423828125,
+                4.22278857421875,
+                1.892731201171875,
+                3.60607568359375,
+                1.99231494140625,
+                2.09197802734375,
+                1.2982835693359376
+              ],
+              "generated_tokens": [
+                38,
+                256,
+                179,
+                66,
+                144,
+                62,
+                74,
+                41
+              ],
+              "per_request_ms_per_token": [
+                34.16535708778783,
+                21.632587432861328,
+                23.5909976213338,
+                28.677745472301137,
+                25.042192247178818,
+                32.13411195816532,
+                28.26997334248311,
+                31.665452910632624
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 34.16535708778783,
+              "last_finished_ms_per_token": 21.632587432861328,
+              "all_sequences_ms_per_token": 28.147302259092996
+            }
+          ],
+          "mean_per_token_latency_ms": {
+            "first": 33.075736096554735,
+            "last": 25.803084821615343,
+            "all": 27.701100840656135
+          },
+          "peak_memory_bytes": 32209548800,
+          "target_forward_calls": null,
+          "request_step_metrics": [],
+          "acceptance_summary": {
+            "e2e": {
+              "rounds": 1114,
+              "request_rounds": 4968,
+              "accepted_draft_tokens": 15587,
+              "proposed_draft_tokens": 19856,
+              "committed_tokens": 20430,
+              "accepted_draft_length_histogram": {
+                "0": 565,
+                "1": 391,
+                "2": 294,
+                "3": 264,
+                "4": 3454
+              },
+              "mean_accepted_draft_length": 3.137479871175523,
+              "draft_acceptance_rate": 0.7850020145044319,
+              "mean_committed_tokens_per_request_round": 4.11231884057971
+            },
+            "first": {
+              "rounds": 20,
+              "request_rounds": 160,
+              "accepted_draft_tokens": 346,
+              "proposed_draft_tokens": 640,
+              "committed_tokens": 506,
+              "accepted_draft_length_histogram": {
+                "0": 59,
+                "3": 58,
+                "4": 43
+              },
+              "mean_accepted_draft_length": 2.1625,
+              "draft_acceptance_rate": 0.540625,
+              "mean_committed_tokens_per_request_round": 3.1625
+            },
+            "later": {
+              "rounds": 1094,
+              "request_rounds": 4808,
+              "accepted_draft_tokens": 15241,
+              "proposed_draft_tokens": 19216,
+              "committed_tokens": 19924,
+              "accepted_draft_length_histogram": {
+                "0": 506,
+                "1": 391,
+                "2": 294,
+                "3": 206,
+                "4": 3411
+              },
+              "mean_accepted_draft_length": 3.1699251247920133,
+              "draft_acceptance_rate": 0.7931411323896753,
+              "mean_committed_tokens_per_request_round": 4.143926788685524
+            }
+          },
+          "adaptive_batches": [],
+          "manual_graph_replays": null,
+          "manual_graph_captures": null,
+          "manual_graph_capture_retries": null
+        }
+      ],
+      "mean_per_token_latency_ms": {
+        "first": 33.075736096554735,
+        "last": 25.803084821615343,
+        "all": 27.701100840656135
+      },
+      "acceptance_summary": {
+        "e2e": {
+          "rounds": 1114,
+          "request_rounds": 4968,
+          "accepted_draft_tokens": 15587,
+          "proposed_draft_tokens": 19856,
+          "committed_tokens": 20430,
+          "accepted_draft_length_histogram": {
+            "0": 565,
+            "1": 391,
+            "2": 294,
+            "3": 264,
+            "4": 3454
+          },
+          "mean_accepted_draft_length": 3.137479871175523,
+          "draft_acceptance_rate": 0.7850020145044319,
+          "mean_committed_tokens_per_request_round": 4.11231884057971
+        },
+        "first": {
+          "rounds": 20,
+          "request_rounds": 160,
+          "accepted_draft_tokens": 346,
+          "proposed_draft_tokens": 640,
+          "committed_tokens": 506,
+          "accepted_draft_length_histogram": {
+            "0": 59,
+            "3": 58,
+            "4": 43
+          },
+          "mean_accepted_draft_length": 2.1625,
+          "draft_acceptance_rate": 0.540625,
+          "mean_committed_tokens_per_request_round": 3.1625
+        },
+        "later": {
+          "rounds": 1094,
+          "request_rounds": 4808,
+          "accepted_draft_tokens": 15241,
+          "proposed_draft_tokens": 19216,
+          "committed_tokens": 19924,
+          "accepted_draft_length_histogram": {
+            "0": 506,
+            "1": 391,
+            "2": 294,
+            "3": 206,
+            "4": 3411
+          },
+          "mean_accepted_draft_length": 3.1699251247920133,
+          "draft_acceptance_rate": 0.7931411323896753,
+          "mean_committed_tokens_per_request_round": 4.143926788685524
+        }
+      },
+      "median_output_tokens_per_second": 175.19695176538454,
+      "range_output_tokens_per_second": [
+        175.19695176538454,
+        175.19695176538454
+      ],
+      "median_prefill_prompt_tokens_per_second": 3794.2710344927254,
+      "median_decode_output_tokens_per_second": 182.50764803277005,
+      "speedup_over_same_batch_ar": 1.582065995954376
+    },
+    {
+      "method": "pad_target_cache_holes",
+      "gamma": 4,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "adaptive_draft_length": false,
+      "batch_size": 8,
+      "workload": "similar",
+      "input_padding_fraction": 0.3516299357208448,
+      "exact_same_batch_ar": false,
+      "completion_files": [
+        "/kaggle/working/bass_humaneval_pad_target_cache_holes_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl"
+      ],
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 117.09922045898439,
+          "output_tokens": 20401,
+          "output_tokens_per_second": 174.21977635748422,
+          "prompt_tokens": 28243,
+          "prefill_phase_seconds": 7.392687438964843,
+          "prefill_prompt_tokens_per_second": 3820.3968763969156,
+          "first_step_output_tokens": 506,
+          "first_round_output_tokens_per_second": 68.44601563066387,
+          "decode_phase_seconds": 109.7065322265625,
+          "decode_tokens": 19895,
+          "decode_output_tokens_per_second": 181.3474512065833,
+          "mean_request_completion_seconds": 3.2367040981292723,
+          "per_token_latency_batches": [
+            {
+              "input_batch": 1,
+              "completion_seconds": [
+                1.25268505859375,
+                7.7465380859375,
+                2.0660712890625,
+                0.8952698364257813,
+                1.61173681640625,
+                1.25268505859375,
+                5.4228408203125,
+                0.8048349609375
+              ],
+              "generated_tokens": [
+                44,
+                244,
+                105,
+                34,
+                62,
+                40,
+                232,
+                25
+              ],
+              "per_request_ms_per_token": [
+                28.470114968039773,
+                31.748106909579917,
+                19.676869419642856,
+                26.33146577722886,
+                25.995755103326612,
+                31.31712646484375,
+                23.37431388065733,
+                32.1933984375
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 32.1933984375,
+              "last_finished_ms_per_token": 31.748106909579917,
+              "all_sequences_ms_per_token": 27.388393870102387
+            },
+            {
+              "input_batch": 2,
+              "completion_seconds": [
+                3.182722900390625,
+                1.702667724609375,
+                4.5133037109375,
+                4.22547802734375,
+                2.71596435546875,
+                1.7945445556640625,
+                0.9805933837890625,
+                1.7945445556640625
+              ],
+              "generated_tokens": [
+                158,
+                70,
+                185,
+                178,
+                117,
+                90,
+                36,
+                84
+              ],
+              "per_request_ms_per_token": [
+                20.14381582525712,
+                24.323824637276786,
+                24.396236275337838,
+                23.738640603054776,
+                23.213370559561966,
+                19.939383951822915,
+                27.238705105251736,
+                21.36362566266741
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 27.238705105251736,
+              "last_finished_ms_per_token": 24.396236275337838,
+              "all_sequences_ms_per_token": 23.04470032752882
+            },
+            {
+              "input_batch": 3,
+              "completion_seconds": [
+                2.784868896484375,
+                1.76255859375,
+                3.064132568359375,
+                4.58214208984375,
+                5.88701953125,
+                1.4850543212890626,
+                2.132677490234375,
+                1.4850543212890626
+              ],
+              "generated_tokens": [
+                125,
+                79,
+                147,
+                183,
+                256,
+                45,
+                98,
+                64
+              ],
+              "per_request_ms_per_token": [
+                22.278951171875,
+                22.310868275316455,
+                20.844439240539966,
+                25.039027813353826,
+                22.996170043945312,
+                33.00120713975694,
+                21.762015206473215,
+                23.2039737701416
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 4,
+              "first_finished_ms_per_token": 33.00120713975694,
+              "last_finished_ms_per_token": 22.996170043945312,
+              "all_sequences_ms_per_token": 23.92958158267529
+            },
+            {
+              "input_batch": 4,
+              "completion_seconds": [
+                1.8717957763671875,
+                3.717285400390625,
+                1.9630699462890624,
+                1.7813736572265626,
+                0.43870513916015624,
+                0.7933201904296875,
+                2.603700439453125,
+                3.904732421875
+              ],
+              "generated_tokens": [
+                81,
+                181,
+                65,
+                86,
+                7,
+                25,
+                131,
+                198
+              ],
+              "per_request_ms_per_token": [
+                23.108589831693674,
+                20.537488399948206,
+                30.201076096754807,
+                20.71364717705305,
+                62.67216273716518,
+                31.7328076171875,
+                19.87557587368798,
+                19.720870817550505
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 62.67216273716518,
+              "last_finished_ms_per_token": 19.720870817550505,
+              "all_sequences_ms_per_token": 28.570277318880112
+            },
+            {
+              "input_batch": 5,
+              "completion_seconds": [
+                8.305951171875,
+                5.9869228515625,
+                1.04645947265625,
+                4.09595947265625,
+                2.933585205078125,
+                2.64622412109375,
+                7.09733935546875,
+                5.582103515625
+              ],
+              "generated_tokens": [
+                256,
+                256,
+                18,
+                158,
+                133,
+                84,
+                255,
+                242
+              ],
+              "per_request_ms_per_token": [
+                32.44512176513672,
+                23.386417388916016,
+                58.136637369791664,
+                25.92379413073576,
+                22.05703161712876,
+                31.502668108258927,
+                27.83270335477941,
+                23.06654345299587
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 58.136637369791664,
+              "last_finished_ms_per_token": 32.44512176513672,
+              "all_sequences_ms_per_token": 30.543864648467892
+            },
+            {
+              "input_batch": 6,
+              "completion_seconds": [
+                2.775591064453125,
+                2.0320909423828124,
+                2.589865234375,
+                3.807960205078125,
+                3.149020751953125,
+                0.7501085815429688,
+                5.44855810546875,
+                1.7547392578125
+              ],
+              "generated_tokens": [
+                113,
+                57,
+                124,
+                187,
+                142,
+                21,
+                256,
+                66
+              ],
+              "per_request_ms_per_token": [
+                24.562752782771017,
+                35.65071828741776,
+                20.886009954637096,
+                20.363423556567515,
+                22.176202478543132,
+                35.719456263950896,
+                21.283430099487305,
+                26.586958451704547
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 35.719456263950896,
+              "last_finished_ms_per_token": 21.283430099487305,
+              "all_sequences_ms_per_token": 25.90361898438491
+            },
+            {
+              "input_batch": 7,
+              "completion_seconds": [
+                1.8842781982421875,
+                1.9758946533203126,
+                3.17709375,
+                2.990111328125,
+                2.1588359375,
+                1.3397117919921875,
+                1.4300567626953125,
+                2.527665771484375
+              ],
+              "generated_tokens": [
+                63,
+                82,
+                118,
+                148,
+                103,
+                59,
+                55,
+                120
+              ],
+              "per_request_ms_per_token": [
+                29.90917774987599,
+                24.096276260003812,
+                26.924523305084747,
+                20.203454919763512,
+                20.959572208737864,
+                22.706979525291313,
+                26.001032049005683,
+                21.06388142903646
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 22.706979525291313,
+              "last_finished_ms_per_token": 26.924523305084747,
+              "all_sequences_ms_per_token": 23.983112180849922
+            },
+            {
+              "input_batch": 8,
+              "completion_seconds": [
+                1.3471317138671874,
+                3.848941162109375,
+                2.077857177734375,
+                2.169771240234375,
+                3.848941162109375,
+                1.52909619140625,
+                2.816811279296875,
+                4.70599755859375
+              ],
+              "generated_tokens": [
+                51,
+                167,
+                69,
+                106,
+                110,
+                59,
+                129,
+                235
+              ],
+              "per_request_ms_per_token": [
+                26.414347330729168,
+                23.047551868918415,
+                30.1138721410779,
+                20.469540002211083,
+                34.99037420099432,
+                25.91688460010593,
+                21.835746351138567,
+                20.025521525930852
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 26.414347330729168,
+              "last_finished_ms_per_token": 20.025521525930852,
+              "all_sequences_ms_per_token": 25.351729752638278
+            },
+            {
+              "input_batch": 9,
+              "completion_seconds": [
+                3.0534501953125,
+                3.547181396484375,
+                1.2190343017578125,
+                2.367697998046875,
+                2.2706103515625,
+                1.9814583740234375,
+                2.465671630859375,
+                2.0770703125
+              ],
+              "generated_tokens": [
+                108,
+                141,
+                33,
+                70,
+                79,
+                56,
+                80,
+                81
+              ],
+              "per_request_ms_per_token": [
+                28.27268699363426,
+                25.15731486868351,
+                36.940433386600375,
+                33.82425711495536,
+                28.741903184335442,
+                35.38318525041853,
+                30.820895385742187,
+                25.64284336419753
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 36.940433386600375,
+              "last_finished_ms_per_token": 25.15731486868351,
+              "all_sequences_ms_per_token": 30.5979399435709
+            },
+            {
+              "input_batch": 10,
+              "completion_seconds": [
+                2.078548583984375,
+                1.6012138671875,
+                1.8879473876953126,
+                7.71642138671875,
+                4.60994384765625,
+                4.11665771484375,
+                1.410781005859375,
+                1.792460693359375
+              ],
+              "generated_tokens": [
+                65,
+                51,
+                62,
+                256,
+                202,
+                161,
+                49,
+                50
+              ],
+              "per_request_ms_per_token": [
+                31.97767052283654,
+                31.396350337009803,
+                30.45076431766633,
+                30.142271041870117,
+                22.82150419631807,
+                25.569302576669255,
+                28.79144909917092,
+                35.8492138671875
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 28.79144909917092,
+              "last_finished_ms_per_token": 30.142271041870117,
+              "all_sequences_ms_per_token": 29.624815744841065
+            },
+            {
+              "input_batch": 11,
+              "completion_seconds": [
+                1.9843070068359374,
+                5.2850400390625,
+                4.20121435546875,
+                5.781978515625,
+                1.889644287109375,
+                1.3251693115234375,
+                2.556058837890625,
+                2.941161865234375
+              ],
+              "generated_tokens": [
+                71,
+                256,
+                191,
+                177,
+                64,
+                47,
+                87,
+                89
+              ],
+              "per_request_ms_per_token": [
+                27.947986011773768,
+                20.64468765258789,
+                21.99588667784686,
+                32.66654528601695,
+                29.525691986083984,
+                28.195091734541222,
+                29.379986642420977,
+                33.04676253072331
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 28.195091734541222,
+              "last_finished_ms_per_token": 32.66654528601695,
+              "all_sequences_ms_per_token": 27.92532981524937
+            },
+            {
+              "input_batch": 12,
+              "completion_seconds": [
+                3.3501845703125,
+                6.2470458984375,
+                1.804044189453125,
+                2.96029931640625,
+                1.5164613037109376,
+                5.5375263671875,
+                4.43710791015625,
+                5.03657177734375
+              ],
+              "generated_tokens": [
+                124,
+                256,
+                54,
+                87,
+                51,
+                229,
+                181,
+                235
+              ],
+              "per_request_ms_per_token": [
+                27.01761750252016,
+                24.402523040771484,
+                33.408225730613424,
+                34.02642892420977,
+                29.73453536688113,
+                24.18133784798035,
+                24.514408343404696,
+                21.43222032912234
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 29.73453536688113,
+              "last_finished_ms_per_token": 24.402523040771484,
+              "all_sequences_ms_per_token": 27.33966213568792
+            },
+            {
+              "input_batch": 13,
+              "completion_seconds": [
+                4.841318359375,
+                3.50531982421875,
+                2.10786083984375,
+                1.1864549560546875,
+                4.744365234375,
+                3.13061328125,
+                4.6485361328125,
+                1.6477786865234374
+              ],
+              "generated_tokens": [
+                236,
+                168,
+                77,
+                45,
+                206,
+                150,
+                214,
+                54
+              ],
+              "per_request_ms_per_token": [
+                20.514060844809322,
+                20.864998953683035,
+                27.374816101866884,
+                26.365665690104166,
+                23.030899195995147,
+                20.870755208333332,
+                21.722131461740656,
+                30.5144201208044
+              ],
+              "first_finished_row": 3,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 26.365665690104166,
+              "last_finished_ms_per_token": 20.514060844809322,
+              "all_sequences_ms_per_token": 23.907218447167118
+            },
+            {
+              "input_batch": 14,
+              "completion_seconds": [
+                4.48389306640625,
+                4.88204638671875,
+                2.624639892578125,
+                2.624639892578125,
+                3.107640380859375,
+                6.4860546875,
+                5.48132763671875,
+                2.23974169921875
+              ],
+              "generated_tokens": [
+                191,
+                168,
+                110,
+                102,
+                113,
+                167,
+                256,
+                77
+              ],
+              "per_request_ms_per_token": [
+                23.475879928828533,
+                29.05979992094494,
+                23.860362659801137,
+                25.731763652726716,
+                27.501242308490045,
+                38.83865082335329,
+                21.411436080932617,
+                29.087554535308442
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 5,
+              "first_finished_ms_per_token": 29.087554535308442,
+              "last_finished_ms_per_token": 38.83865082335329,
+              "all_sequences_ms_per_token": 27.370836238798216
+            },
+            {
+              "input_batch": 15,
+              "completion_seconds": [
+                1.987255859375,
+                1.987255859375,
+                1.987255859375,
+                4.32924755859375,
+                6.5418564453125,
+                2.275230712890625,
+                5.127251953125,
+                9.0909443359375
+              ],
+              "generated_tokens": [
+                69,
+                76,
+                67,
+                107,
+                256,
+                73,
+                222,
+                256
+              ],
+              "per_request_ms_per_token": [
+                28.80080955615942,
+                26.14810341282895,
+                29.66053521455224,
+                40.460257556950936,
+                25.554126739501953,
+                31.16754401220034,
+                23.09572951858108,
+                35.51150131225586
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 28.80080955615942,
+              "last_finished_ms_per_token": 35.51150131225586,
+              "all_sequences_ms_per_token": 30.049825915378847
+            },
+            {
+              "input_batch": 16,
+              "completion_seconds": [
+                2.90565576171875,
+                2.228577880859375,
+                1.750169677734375,
+                2.324572509765625,
+                5.2773935546875,
+                3.68180419921875,
+                2.324572509765625,
+                6.1874404296875
+              ],
+              "generated_tokens": [
+                71,
+                68,
+                46,
+                80,
+                193,
+                113,
+                79,
+                256
+              ],
+              "per_request_ms_per_token": [
+                40.924729038292256,
+                32.773204130284924,
+                38.04716690726902,
+                29.057156372070313,
+                27.344008055375646,
+                32.58233804618363,
+                29.424968478045887,
+                24.169689178466797
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 38.04716690726902,
+              "last_finished_ms_per_token": 24.169689178466797,
+              "all_sequences_ms_per_token": 31.79040752574856
+            },
+            {
+              "input_batch": 17,
+              "completion_seconds": [
+                2.407462646484375,
+                7.5575419921875,
+                5.9507578125,
+                2.210375732421875,
+                5.84767431640625,
+                5.437107421875,
+                4.3102978515625,
+                1.3303541259765626
+              ],
+              "generated_tokens": [
+                77,
+                256,
+                256,
+                74,
+                189,
+                212,
+                173,
+                37
+              ],
+              "per_request_ms_per_token": [
+                31.265748655641232,
+                29.521648406982422,
+                23.245147705078125,
+                29.86994233002534,
+                30.94007574818122,
+                25.646733122051888,
+                24.91501648302023,
+                35.955516918285475
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 35.955516918285475,
+              "last_finished_ms_per_token": 29.521648406982422,
+              "all_sequences_ms_per_token": 28.91997867115824
+            },
+            {
+              "input_batch": 18,
+              "completion_seconds": [
+                4.4100556640625,
+                3.439481689453125,
+                4.2158740234375,
+                3.439481689453125,
+                3.34190625,
+                4.2158740234375,
+                5.0890791015625,
+                2.00555126953125
+              ],
+              "generated_tokens": [
+                215,
+                131,
+                168,
+                158,
+                155,
+                160,
+                241,
+                82
+              ],
+              "per_request_ms_per_token": [
+                20.511886809593022,
+                26.25558541567271,
+                25.094488234747026,
+                21.76887145223497,
+                21.56068548387097,
+                26.349212646484375,
+                21.116510794865146,
+                24.457942311356703
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 24.457942311356703,
+              "last_finished_ms_per_token": 21.116510794865146,
+              "all_sequences_ms_per_token": 23.389397893603114
+            },
+            {
+              "input_batch": 19,
+              "completion_seconds": [
+                4.750837890625,
+                5.5342998046875,
+                3.02170263671875,
+                5.5342998046875,
+                2.736079345703125,
+                2.736079345703125,
+                2.172951904296875,
+                4.07526708984375
+              ],
+              "generated_tokens": [
+                223,
+                215,
+                121,
+                256,
+                112,
+                117,
+                95,
+                192
+              ],
+              "per_request_ms_per_token": [
+                21.304205787556054,
+                25.740929324127908,
+                24.972749063791323,
+                21.618358612060547,
+                24.42927987234933,
+                23.385293553018162,
+                22.873177939967107,
+                21.225349426269535
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 22.873177939967107,
+              "last_finished_ms_per_token": 21.618358612060547,
+              "all_sequences_ms_per_token": 23.193667947392495
+            },
+            {
+              "input_batch": 20,
+              "completion_seconds": [
+                1.27548974609375,
+                5.325078125,
+                4.07063525390625,
+                1.8455380859375,
+                3.483912841796875,
+                1.9405181884765625,
+                2.036272705078125,
+                1.27548974609375
+              ],
+              "generated_tokens": [
+                38,
+                256,
+                179,
+                66,
+                144,
+                62,
+                74,
+                41
+              ],
+              "per_request_ms_per_token": [
+                33.565519634046055,
+                20.80108642578125,
+                22.740979072101954,
+                27.962698271780305,
+                24.193839179144966,
+                31.298680459299394,
+                27.51719871727196,
+                31.109506002286587
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 33.565519634046055,
+              "last_finished_ms_per_token": 20.80108642578125,
+              "all_sequences_ms_per_token": 27.398688470214058
+            }
+          ],
+          "mean_per_token_latency_ms": {
+            "first": 33.044887849456344,
+            "last": 26.200007068898493,
+            "all": 27.011152370716875
+          },
+          "peak_memory_bytes": 32209067520,
+          "target_forward_calls": null,
+          "request_step_metrics": [],
+          "acceptance_summary": {
+            "e2e": {
+              "rounds": 1165,
+              "request_rounds": 5011,
+              "accepted_draft_tokens": 15517,
+              "proposed_draft_tokens": 20032,
+              "committed_tokens": 20401,
+              "accepted_draft_length_histogram": {
+                "0": 605,
+                "1": 404,
+                "2": 305,
+                "3": 285,
+                "4": 3412
+              },
+              "mean_accepted_draft_length": 3.096587507483536,
+              "draft_acceptance_rate": 0.7746106230031949,
+              "mean_committed_tokens_per_request_round": 4.071243264817402
+            },
+            "first": {
+              "rounds": 20,
+              "request_rounds": 160,
+              "accepted_draft_tokens": 346,
+              "proposed_draft_tokens": 640,
+              "committed_tokens": 506,
+              "accepted_draft_length_histogram": {
+                "0": 59,
+                "3": 58,
+                "4": 43
+              },
+              "mean_accepted_draft_length": 2.1625,
+              "draft_acceptance_rate": 0.540625,
+              "mean_committed_tokens_per_request_round": 3.1625
+            },
+            "later": {
+              "rounds": 1145,
+              "request_rounds": 4851,
+              "accepted_draft_tokens": 15171,
+              "proposed_draft_tokens": 19392,
+              "committed_tokens": 19895,
+              "accepted_draft_length_histogram": {
+                "0": 546,
+                "1": 404,
+                "2": 305,
+                "3": 227,
+                "4": 3369
+              },
+              "mean_accepted_draft_length": 3.1273964131106986,
+              "draft_acceptance_rate": 0.7823329207920792,
+              "mean_committed_tokens_per_request_round": 4.101216244073387
+            }
+          },
+          "adaptive_batches": [],
+          "manual_graph_replays": null,
+          "manual_graph_captures": null,
+          "manual_graph_capture_retries": null
+        }
+      ],
+      "mean_per_token_latency_ms": {
+        "first": 33.044887849456344,
+        "last": 26.200007068898493,
+        "all": 27.011152370716875
+      },
+      "acceptance_summary": {
+        "e2e": {
+          "rounds": 1165,
+          "request_rounds": 5011,
+          "accepted_draft_tokens": 15517,
+          "proposed_draft_tokens": 20032,
+          "committed_tokens": 20401,
+          "accepted_draft_length_histogram": {
+            "0": 605,
+            "1": 404,
+            "2": 305,
+            "3": 285,
+            "4": 3412
+          },
+          "mean_accepted_draft_length": 3.096587507483536,
+          "draft_acceptance_rate": 0.7746106230031949,
+          "mean_committed_tokens_per_request_round": 4.071243264817402
+        },
+        "first": {
+          "rounds": 20,
+          "request_rounds": 160,
+          "accepted_draft_tokens": 346,
+          "proposed_draft_tokens": 640,
+          "committed_tokens": 506,
+          "accepted_draft_length_histogram": {
+            "0": 59,
+            "3": 58,
+            "4": 43
+          },
+          "mean_accepted_draft_length": 2.1625,
+          "draft_acceptance_rate": 0.540625,
+          "mean_committed_tokens_per_request_round": 3.1625
+        },
+        "later": {
+          "rounds": 1145,
+          "request_rounds": 4851,
+          "accepted_draft_tokens": 15171,
+          "proposed_draft_tokens": 19392,
+          "committed_tokens": 19895,
+          "accepted_draft_length_histogram": {
+            "0": 546,
+            "1": 404,
+            "2": 305,
+            "3": 227,
+            "4": 3369
+          },
+          "mean_accepted_draft_length": 3.1273964131106986,
+          "draft_acceptance_rate": 0.7823329207920792,
+          "mean_committed_tokens_per_request_round": 4.101216244073387
+        }
+      },
+      "median_output_tokens_per_second": 174.21977635748422,
+      "range_output_tokens_per_second": [
+        174.21977635748422,
+        174.21977635748422
+      ],
+      "median_prefill_prompt_tokens_per_second": 3820.3968763969156,
+      "median_decode_output_tokens_per_second": 181.3474512065833,
+      "speedup_over_same_batch_ar": 1.5732418927417116
+    },
+    {
+      "method": "split_fused_ragged",
+      "gamma": 4,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "adaptive_draft_length": false,
+      "batch_size": 8,
+      "workload": "similar",
+      "input_padding_fraction": 0.3516299357208448,
+      "exact_same_batch_ar": false,
+      "completion_files": [
+        "/kaggle/working/bass_humaneval_split_fused_ragged_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl"
+      ],
+      "repetitions": [
+        {
+          "repetition": 0,
+          "elapsed_seconds": 116.83411694335936,
+          "output_tokens": 20766,
+          "output_tokens_per_second": 177.7391787885662,
+          "prompt_tokens": 28243,
+          "prefill_phase_seconds": 7.9209963378906245,
+          "prefill_prompt_tokens_per_second": 3565.586801864519,
+          "first_step_output_tokens": 506,
+          "first_round_output_tokens_per_second": 63.88085266237463,
+          "decode_phase_seconds": 108.91312109375,
+          "decode_tokens": 20260,
+          "decode_output_tokens_per_second": 186.01982751518656,
+          "mean_request_completion_seconds": 3.264214730644226,
+          "per_token_latency_batches": [
+            {
+              "input_batch": 1,
+              "completion_seconds": [
+                1.2488380126953125,
+                7.4626591796875,
+                2.051278564453125,
+                0.8972138671875,
+                1.6035645751953125,
+                1.2488380126953125,
+                5.4810283203125,
+                0.8095218505859375
+              ],
+              "generated_tokens": [
+                44,
+                256,
+                105,
+                34,
+                62,
+                40,
+                242,
+                25
+              ],
+              "per_request_ms_per_token": [
+                28.38268210671165,
+                29.151012420654297,
+                19.535986328125,
+                26.38864315257353,
+                25.863944761214718,
+                31.220950317382812,
+                22.648877356663224,
+                32.3808740234375
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 32.3808740234375,
+              "last_finished_ms_per_token": 29.151012420654297,
+              "all_sequences_ms_per_token": 26.946621308345343
+            },
+            {
+              "input_batch": 2,
+              "completion_seconds": [
+                3.1646044921875,
+                1.529781005859375,
+                4.46860205078125,
+                4.186755859375,
+                3.441404052734375,
+                1.79841455078125,
+                0.9962869873046875,
+                1.79841455078125
+              ],
+              "generated_tokens": [
+                153,
+                56,
+                185,
+                178,
+                145,
+                90,
+                36,
+                84
+              ],
+              "per_request_ms_per_token": [
+                20.683689491421568,
+                27.317517961774552,
+                24.154605679898648,
+                23.521100333567414,
+                23.733821053340517,
+                19.982383897569445,
+                27.674638536241318,
+                21.40969703311012
+              ],
+              "first_finished_row": 6,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 27.674638536241318,
+              "last_finished_ms_per_token": 24.154605679898648,
+              "all_sequences_ms_per_token": 23.55968174836545
+            },
+            {
+              "input_batch": 3,
+              "completion_seconds": [
+                2.841349609375,
+                1.75008642578125,
+                3.02515673828125,
+                4.14327294921875,
+                6.46226953125,
+                1.48128125,
+                2.11046728515625,
+                1.48128125
+              ],
+              "generated_tokens": [
+                125,
+                79,
+                147,
+                176,
+                256,
+                45,
+                98,
+                64
+              ],
+              "per_request_ms_per_token": [
+                22.730796875,
+                22.15299273140823,
+                20.57929753932823,
+                23.541323575106535,
+                25.243240356445312,
+                32.91736111111111,
+                21.53538046077806,
+                23.14501953125
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 4,
+              "first_finished_ms_per_token": 32.91736111111111,
+              "last_finished_ms_per_token": 25.243240356445312,
+              "all_sequences_ms_per_token": 23.980676522553434
+            },
+            {
+              "input_batch": 4,
+              "completion_seconds": [
+                1.869173828125,
+                3.67469189453125,
+                1.957795166015625,
+                1.869173828125,
+                0.46172274780273437,
+                0.8106922607421875,
+                2.584425537109375,
+                3.85875537109375
+              ],
+              "generated_tokens": [
+                81,
+                181,
+                65,
+                86,
+                7,
+                25,
+                131,
+                198
+              ],
+              "per_request_ms_per_token": [
+                23.076220100308642,
+                20.302165163156076,
+                30.119925631009615,
+                21.734579396802324,
+                65.96039254324776,
+                32.4276904296875,
+                19.72843921457538,
+                19.488663490372474
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 65.96039254324776,
+              "last_finished_ms_per_token": 19.488663490372474,
+              "all_sequences_ms_per_token": 29.104759496144972
+            },
+            {
+              "input_batch": 5,
+              "completion_seconds": [
+                7.8106513671875,
+                6.04807763671875,
+                1.6054666748046875,
+                4.042964111328125,
+                2.904082275390625,
+                2.62219384765625,
+                6.825861328125,
+                5.82908447265625
+              ],
+              "generated_tokens": [
+                256,
+                256,
+                39,
+                158,
+                133,
+                84,
+                238,
+                256
+              ],
+              "per_request_ms_per_token": [
+                30.510356903076172,
+                23.625303268432617,
+                41.165812174479164,
+                25.58838045144383,
+                21.835205078125,
+                31.216593424479168,
+                28.680089613970587,
+                22.769861221313477
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 41.165812174479164,
+              "last_finished_ms_per_token": 30.510356903076172,
+              "all_sequences_ms_per_token": 28.173950266915
+            },
+            {
+              "input_batch": 6,
+              "completion_seconds": [
+                2.9023984375,
+                2.17130419921875,
+                2.719704345703125,
+                3.91560546875,
+                3.268667724609375,
+                0.8256971435546875,
+                5.5127783203125,
+                1.8982862548828126
+              ],
+              "generated_tokens": [
+                113,
+                57,
+                124,
+                187,
+                142,
+                21,
+                256,
+                66
+              ],
+              "per_request_ms_per_token": [
+                25.684941924778762,
+                38.09305612664474,
+                21.933099562121974,
+                20.939066677807485,
+                23.018786793023768,
+                39.31891159784226,
+                21.534290313720703,
+                28.761912952769887
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 39.31891159784226,
+              "last_finished_ms_per_token": 21.534290313720703,
+              "all_sequences_ms_per_token": 27.410508243588698
+            },
+            {
+              "input_batch": 7,
+              "completion_seconds": [
+                1.8872464599609375,
+                1.977126708984375,
+                3.1542431640625,
+                2.971556884765625,
+                2.15752978515625,
+                1.3495440673828125,
+                1.4384390869140624,
+                2.518161865234375
+              ],
+              "generated_tokens": [
+                63,
+                82,
+                118,
+                148,
+                103,
+                59,
+                55,
+                120
+              ],
+              "per_request_ms_per_token": [
+                29.956293015252974,
+                24.111301329077744,
+                26.7308742717161,
+                20.078087059227197,
+                20.946891118021846,
+                22.873628260725635,
+                26.153437943892044,
+                20.984682210286458
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 2,
+              "first_finished_ms_per_token": 22.873628260725635,
+              "last_finished_ms_per_token": 26.7308742717161,
+              "all_sequences_ms_per_token": 23.979399401025
+            },
+            {
+              "input_batch": 8,
+              "completion_seconds": [
+                1.3524674072265626,
+                3.8263740234375,
+                2.07291943359375,
+                4.01285693359375,
+                4.01285693359375,
+                2.8983916015625,
+                6.77451220703125,
+                4.67067626953125
+              ],
+              "generated_tokens": [
+                51,
+                167,
+                69,
+                169,
+                110,
+                142,
+                256,
+                235
+              ],
+              "per_request_ms_per_token": [
+                26.518968769148284,
+                22.912419302020957,
+                30.042310631793477,
+                23.74471558339497,
+                36.480517578125,
+                20.411208461707748,
+                26.46293830871582,
+                19.875218168218087
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 26.518968769148284,
+              "last_finished_ms_per_token": 26.46293830871582,
+              "all_sequences_ms_per_token": 25.806037100390544
+            },
+            {
+              "input_batch": 9,
+              "completion_seconds": [
+                3.795026611328125,
+                3.508291748046875,
+                1.235181640625,
+                2.36516943359375,
+                2.36516943359375,
+                1.98592822265625,
+                2.46045947265625,
+                2.080507568359375
+              ],
+              "generated_tokens": [
+                131,
+                141,
+                33,
+                70,
+                79,
+                56,
+                80,
+                81
+              ],
+              "per_request_ms_per_token": [
+                28.969668788764313,
+                24.881501759197697,
+                37.42974668560606,
+                33.788134765625,
+                29.938853589794302,
+                35.463003976004465,
+                30.755743408203124,
+                25.68527862172068
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 0,
+              "first_finished_ms_per_token": 37.42974668560606,
+              "last_finished_ms_per_token": 28.969668788764313,
+              "all_sequences_ms_per_token": 30.863991449364455
+            },
+            {
+              "input_batch": 10,
+              "completion_seconds": [
+                1.9812239990234375,
+                1.6051590576171875,
+                1.887157958984375,
+                7.35802880859375,
+                4.58120703125,
+                4.18872607421875,
+                2.359456298828125,
+                2.169917236328125
+              ],
+              "generated_tokens": [
+                65,
+                51,
+                62,
+                256,
+                202,
+                161,
+                77,
+                55
+              ],
+              "per_request_ms_per_token": [
+                30.480369215745192,
+                31.473707012101716,
+                30.438031596522176,
+                28.742300033569336,
+                22.679242728960396,
+                26.01693213800466,
+                30.642289595170453,
+                39.45304066051136
+              ],
+              "first_finished_row": 1,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 31.473707012101716,
+              "last_finished_ms_per_token": 28.742300033569336,
+              "all_sequences_ms_per_token": 29.99073912257316
+            },
+            {
+              "input_batch": 11,
+              "completion_seconds": [
+                1.893555419921875,
+                5.20116357421875,
+                2.925846923828125,
+                5.13913671875,
+                3.210864501953125,
+                1.337297607421875,
+                2.548471923828125,
+                2.925846923828125
+              ],
+              "generated_tokens": [
+                71,
+                256,
+                134,
+                185,
+                114,
+                47,
+                87,
+                89
+              ],
+              "per_request_ms_per_token": [
+                26.669794646786972,
+                20.317045211791992,
+                21.834678536030783,
+                27.779117398648648,
+                28.165478087308113,
+                28.45314058344415,
+                29.29278073365661,
+                32.874684537394664
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 28.45314058344415,
+              "last_finished_ms_per_token": 20.317045211791992,
+              "all_sequences_ms_per_token": 26.923339966882743
+            },
+            {
+              "input_batch": 12,
+              "completion_seconds": [
+                3.33372119140625,
+                6.18252490234375,
+                1.70995166015625,
+                2.94758349609375,
+                1.5214500732421874,
+                5.4844326171875,
+                3.915158447265625,
+                4.99041015625
+              ],
+              "generated_tokens": [
+                124,
+                256,
+                54,
+                87,
+                51,
+                229,
+                169,
+                235
+              ],
+              "per_request_ms_per_token": [
+                26.88484831779234,
+                24.150487899780273,
+                31.665771484375,
+                33.8802700700431,
+                29.832354377297793,
+                23.949487411299128,
+                23.166618031157544,
+                21.23578789893617
+              ],
+              "first_finished_row": 4,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 29.832354377297793,
+              "last_finished_ms_per_token": 24.150487899780273,
+              "all_sequences_ms_per_token": 26.845703186335168
+            },
+            {
+              "input_batch": 13,
+              "completion_seconds": [
+                4.78310693359375,
+                3.47046728515625,
+                2.101875,
+                1.20154931640625,
+                6.12498291015625,
+                3.194181640625,
+                4.59352294921875,
+                1.650892822265625
+              ],
+              "generated_tokens": [
+                236,
+                168,
+                77,
+                45,
+                249,
+                150,
+                214,
+                54
+              ],
+              "per_request_ms_per_token": [
+                20.267402260990465,
+                20.657543364025297,
+                27.29707792207792,
+                26.70109592013889,
+                24.598324940386547,
+                21.294544270833335,
+                21.46506051036799,
+                30.57208930121528
+              ],
+              "first_finished_row": 3,
+              "last_finished_row": 4,
+              "first_finished_ms_per_token": 26.70109592013889,
+              "last_finished_ms_per_token": 24.598324940386547,
+              "all_sequences_ms_per_token": 24.106642311254465
+            },
+            {
+              "input_batch": 14,
+              "completion_seconds": [
+                4.4184482421875,
+                4.80535498046875,
+                2.323422607421875,
+                2.510894287109375,
+                3.077226318359375,
+                6.085771484375,
+                5.39227099609375,
+                2.22987255859375
+              ],
+              "generated_tokens": [
+                191,
+                168,
+                94,
+                102,
+                113,
+                162,
+                256,
+                77
+              ],
+              "per_request_ms_per_token": [
+                23.133236870091622,
+                28.60330345517113,
+                24.717261781083778,
+                24.61661065793505,
+                27.23209131291482,
+                37.56649064429013,
+                21.06355857849121,
+                28.95938387784091
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 5,
+              "first_finished_ms_per_token": 28.95938387784091,
+              "last_finished_ms_per_token": 37.56649064429013,
+              "all_sequences_ms_per_token": 26.98649214722733
+            },
+            {
+              "input_batch": 15,
+              "completion_seconds": [
+                1.987759765625,
+                2.082054931640625,
+                1.987759765625,
+                3.721532958984375,
+                6.18569677734375,
+                2.55650048828125,
+                5.09962255859375,
+                7.593990234375
+              ],
+              "generated_tokens": [
+                69,
+                76,
+                67,
+                105,
+                256,
+                83,
+                222,
+                256
+              ],
+              "per_request_ms_per_token": [
+                28.808112545289855,
+                27.39545962685033,
+                29.66805620335821,
+                35.44317103794643,
+                24.162878036499023,
+                30.801210702183734,
+                22.971272786458332,
+                29.664024353027344
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 28.808112545289855,
+              "last_finished_ms_per_token": 29.664024353027344,
+              "all_sequences_ms_per_token": 28.614273161451656
+            },
+            {
+              "input_batch": 16,
+              "completion_seconds": [
+                2.8612158203125,
+                2.202581787109375,
+                1.736633544921875,
+                2.577654296875,
+                4.87337548828125,
+                3.622081787109375,
+                2.296439453125,
+                5.95278173828125
+              ],
+              "generated_tokens": [
+                71,
+                69,
+                46,
+                90,
+                192,
+                113,
+                79,
+                256
+              ],
+              "per_request_ms_per_token": [
+                40.29881437059859,
+                31.921475175498188,
+                37.75290315047555,
+                28.64060329861111,
+                25.382164001464844,
+                32.05382112486173,
+                29.068853837025316,
+                23.253053665161133
+              ],
+              "first_finished_row": 2,
+              "last_finished_row": 7,
+              "first_finished_ms_per_token": 37.75290315047555,
+              "last_finished_ms_per_token": 23.253053665161133,
+              "all_sequences_ms_per_token": 31.046461077962057
+            },
+            {
+              "input_batch": 17,
+              "completion_seconds": [
+                2.501095703125,
+                7.2894091796875,
+                5.85909765625,
+                2.307478759765625,
+                7.392923828125,
+                4.854330078125,
+                4.2581357421875,
+                1.344670654296875
+              ],
+              "generated_tokens": [
+                77,
+                256,
+                256,
+                83,
+                213,
+                195,
+                173,
+                37
+              ],
+              "per_request_ms_per_token": [
+                32.481762378246756,
+                28.474254608154297,
+                22.887100219726562,
+                27.800948912838855,
+                34.70856257335681,
+                24.894000400641026,
+                24.613501399927745,
+                36.34245011613176
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 4,
+              "first_finished_ms_per_token": 36.34245011613176,
+              "last_finished_ms_per_token": 34.70856257335681,
+              "all_sequences_ms_per_token": 29.025322576127977
+            },
+            {
+              "input_batch": 18,
+              "completion_seconds": [
+                4.309193359375,
+                3.367429931640625,
+                4.119544921875,
+                3.367429931640625,
+                3.274063720703125,
+                4.5944912109375,
+                4.97697265625,
+                2.071764404296875
+              ],
+              "generated_tokens": [
+                215,
+                131,
+                168,
+                158,
+                155,
+                182,
+                241,
+                82
+              ],
+              "per_request_ms_per_token": [
+                20.042759811046512,
+                25.70557199725668,
+                24.521100725446427,
+                21.31284766861155,
+                21.122991746471776,
+                25.244457202953296,
+                20.651338822614107,
+                25.265419564596037
+              ],
+              "first_finished_row": 7,
+              "last_finished_row": 6,
+              "first_finished_ms_per_token": 25.265419564596037,
+              "last_finished_ms_per_token": 20.651338822614107,
+              "all_sequences_ms_per_token": 22.983310942374548
+            },
+            {
+              "input_batch": 19,
+              "completion_seconds": [
+                4.7737568359375,
+                4.2977041015625,
+                2.89080224609375,
+                5.42243359375,
+                2.705220458984375,
+                1.9696949462890625,
+                2.060861572265625,
+                4.2977041015625
+              ],
+              "generated_tokens": [
+                221,
+                183,
+                118,
+                256,
+                112,
+                83,
+                83,
+                202
+              ],
+              "per_request_ms_per_token": [
+                21.600709664875566,
+                23.484721866461747,
+                24.49832411943856,
+                21.181381225585938,
+                24.153754098074778,
+                23.731264413121234,
+                24.829657497176203,
+                21.275762879022277
+              ],
+              "first_finished_row": 5,
+              "last_finished_row": 3,
+              "first_finished_ms_per_token": 23.731264413121234,
+              "last_finished_ms_per_token": 21.181381225585938,
+              "all_sequences_ms_per_token": 23.094446970469537
+            },
+            {
+              "input_batch": 20,
+              "completion_seconds": [
+                1.275656494140625,
+                5.23740869140625,
+                4.014216064453125,
+                1.83262255859375,
+                3.438741943359375,
+                1.83262255859375,
+                2.01914599609375,
+                1.275656494140625
+              ],
+              "generated_tokens": [
+                38,
+                256,
+                179,
+                66,
+                144,
+                62,
+                74,
+                41
+              ],
+              "per_request_ms_per_token": [
+                33.56990774054276,
+                20.458627700805664,
+                22.42578806957053,
+                27.767008463541668,
+                23.880152384440105,
+                29.558428364415324,
+                27.285756703969597,
+                31.113573027820124
+              ],
+              "first_finished_row": 0,
+              "last_finished_row": 1,
+              "first_finished_ms_per_token": 33.56990774054276,
+              "last_finished_ms_per_token": 20.458627700805664,
+              "all_sequences_ms_per_token": 27.00740530688822
+            }
+          ],
+          "mean_per_token_latency_ms": {
+            "first": 32.856503650140986,
+            "last": 25.876864380186657,
+            "all": 26.822488115311987
+          },
+          "peak_memory_bytes": 32116303360,
+          "target_forward_calls": null,
+          "request_step_metrics": [],
+          "acceptance_summary": {
+            "e2e": {
+              "rounds": 1170,
+              "request_rounds": 5090,
+              "accepted_draft_tokens": 15803,
+              "proposed_draft_tokens": 20346,
+              "committed_tokens": 20766,
+              "accepted_draft_length_histogram": {
+                "0": 600,
+                "1": 407,
+                "2": 325,
+                "3": 286,
+                "4": 3472
+              },
+              "mean_accepted_draft_length": 3.1047151277013754,
+              "draft_acceptance_rate": 0.7767128673940824,
+              "mean_committed_tokens_per_request_round": 4.079764243614931
+            },
+            "first": {
+              "rounds": 20,
+              "request_rounds": 160,
+              "accepted_draft_tokens": 346,
+              "proposed_draft_tokens": 640,
+              "committed_tokens": 506,
+              "accepted_draft_length_histogram": {
+                "0": 59,
+                "3": 58,
+                "4": 43
+              },
+              "mean_accepted_draft_length": 2.1625,
+              "draft_acceptance_rate": 0.540625,
+              "mean_committed_tokens_per_request_round": 3.1625
+            },
+            "later": {
+              "rounds": 1150,
+              "request_rounds": 4930,
+              "accepted_draft_tokens": 15457,
+              "proposed_draft_tokens": 19706,
+              "committed_tokens": 20260,
+              "accepted_draft_length_histogram": {
+                "0": 541,
+                "1": 407,
+                "2": 325,
+                "3": 228,
+                "4": 3429
+              },
+              "mean_accepted_draft_length": 3.135294117647059,
+              "draft_acceptance_rate": 0.7843803917588552,
+              "mean_committed_tokens_per_request_round": 4.109533468559838
+            }
+          },
+          "adaptive_batches": [],
+          "manual_graph_replays": null,
+          "manual_graph_captures": null,
+          "manual_graph_capture_retries": null
+        }
+      ],
+      "mean_per_token_latency_ms": {
+        "first": 32.856503650140986,
+        "last": 25.876864380186657,
+        "all": 26.822488115311987
+      },
+      "acceptance_summary": {
+        "e2e": {
+          "rounds": 1170,
+          "request_rounds": 5090,
+          "accepted_draft_tokens": 15803,
+          "proposed_draft_tokens": 20346,
+          "committed_tokens": 20766,
+          "accepted_draft_length_histogram": {
+            "0": 600,
+            "1": 407,
+            "2": 325,
+            "3": 286,
+            "4": 3472
+          },
+          "mean_accepted_draft_length": 3.1047151277013754,
+          "draft_acceptance_rate": 0.7767128673940824,
+          "mean_committed_tokens_per_request_round": 4.079764243614931
+        },
+        "first": {
+          "rounds": 20,
+          "request_rounds": 160,
+          "accepted_draft_tokens": 346,
+          "proposed_draft_tokens": 640,
+          "committed_tokens": 506,
+          "accepted_draft_length_histogram": {
+            "0": 59,
+            "3": 58,
+            "4": 43
+          },
+          "mean_accepted_draft_length": 2.1625,
+          "draft_acceptance_rate": 0.540625,
+          "mean_committed_tokens_per_request_round": 3.1625
+        },
+        "later": {
+          "rounds": 1150,
+          "request_rounds": 4930,
+          "accepted_draft_tokens": 15457,
+          "proposed_draft_tokens": 19706,
+          "committed_tokens": 20260,
+          "accepted_draft_length_histogram": {
+            "0": 541,
+            "1": 407,
+            "2": 325,
+            "3": 228,
+            "4": 3429
+          },
+          "mean_accepted_draft_length": 3.135294117647059,
+          "draft_acceptance_rate": 0.7843803917588552,
+          "mean_committed_tokens_per_request_round": 4.109533468559838
+        }
+      },
+      "median_output_tokens_per_second": 177.7391787885662,
+      "range_output_tokens_per_second": [
+        177.7391787885662,
+        177.7391787885662
+      ],
+      "median_prefill_prompt_tokens_per_second": 3565.586801864519,
+      "median_decode_output_tokens_per_second": 186.01982751518656,
+      "speedup_over_same_batch_ar": 1.6050228504363993
+    }
+  ]
+}

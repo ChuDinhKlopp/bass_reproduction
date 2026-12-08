@@ -1,0 +1,127 @@
+{
+  "evaluator": "openai/human-eval 1.0.3, first 160 official tasks and tests",
+  "task_count": 160,
+  "completion_policy": "raw text preserved; remove enclosing Markdown code fence and a repeated leading definition of the task entry point before appending to the official prompt",
+  "timeout_seconds_per_task": 3.0,
+  "cpu_workers": 4,
+  "timing_result": "/kaggle/working/bass_main_humaneval_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance_timing_results.json",
+  "scores": [
+    {
+      "method": "ar",
+      "batch_size": 8,
+      "workload": "similar",
+      "gamma": null,
+      "repetition": 0,
+      "passed": 118,
+      "total": 160,
+      "pass_at_1": 0.7375,
+      "samples": "/kaggle/working/bass_humaneval_ar_similar_bs8_gnone_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl",
+      "evaluated_samples": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_ar_similar_bs8_gnone_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl",
+      "results": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_ar_similar_bs8_gnone_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl_results.jsonl"
+    },
+    {
+      "method": "pad",
+      "batch_size": 8,
+      "workload": "similar",
+      "gamma": 4,
+      "repetition": 0,
+      "passed": 118,
+      "total": 160,
+      "pass_at_1": 0.7375,
+      "samples": "/kaggle/working/bass_humaneval_pad_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl",
+      "evaluated_samples": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl",
+      "results": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl_results.jsonl"
+    },
+    {
+      "method": "pad_cache_no_zero_ablation",
+      "batch_size": 8,
+      "workload": "similar",
+      "gamma": 4,
+      "repetition": 0,
+      "passed": 118,
+      "total": 160,
+      "pass_at_1": 0.7375,
+      "samples": "/kaggle/working/bass_humaneval_pad_cache_no_zero_ablation_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl",
+      "evaluated_samples": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_cache_no_zero_ablation_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl",
+      "results": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_cache_no_zero_ablation_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl_results.jsonl"
+    },
+    {
+      "method": "pad_target_cache_holes",
+      "batch_size": 8,
+      "workload": "similar",
+      "gamma": 4,
+      "repetition": 0,
+      "passed": 119,
+      "total": 160,
+      "pass_at_1": 0.74375,
+      "samples": "/kaggle/working/bass_humaneval_pad_target_cache_holes_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl",
+      "evaluated_samples": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_target_cache_holes_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl",
+      "results": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_pad_target_cache_holes_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl_results.jsonl"
+    },
+    {
+      "method": "split_fused_ragged",
+      "batch_size": 8,
+      "workload": "similar",
+      "gamma": 4,
+      "repetition": 0,
+      "passed": 120,
+      "total": 160,
+      "pass_at_1": 0.75,
+      "samples": "/kaggle/working/bass_humaneval_split_fused_ragged_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.jsonl",
+      "evaluated_samples": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl",
+      "results": "/kaggle/working/bass_humaneval_pass1_greedy/bass_humaneval_split_fused_ragged_similar_bs8_g4_rep0_first160_qwen14b_bf16_eager_g4_greedy_256_ar_pad_nozero_holes_fusedsplit_bs8_r1_acceptance.normalized.jsonl_results.jsonl"
+    }
+  ],
+  "table": [
+    {
+      "method": "ar",
+      "draft_length": "n/a",
+      "batch": 8,
+      "e2e": "110.7 tok/s",
+      "first_round": "26.3 tok/s",
+      "later": "113.6 tok/s",
+      "acceptance_length": "n/a",
+      "pass@1": "73.75%"
+    },
+    {
+      "method": "pad",
+      "draft_length": 4,
+      "batch": 8,
+      "e2e": "172.3 tok/s",
+      "first_round": "67.6 tok/s",
+      "later": "179.4 tok/s",
+      "acceptance_length": 3.137479871175523,
+      "pass@1": "73.75%"
+    },
+    {
+      "method": "pad_cache_no_zero_ablation",
+      "draft_length": 4,
+      "batch": 8,
+      "e2e": "175.2 tok/s",
+      "first_round": "68.0 tok/s",
+      "later": "182.5 tok/s",
+      "acceptance_length": 3.137479871175523,
+      "pass@1": "73.75%"
+    },
+    {
+      "method": "pad_target_cache_holes",
+      "draft_length": 4,
+      "batch": 8,
+      "e2e": "174.2 tok/s",
+      "first_round": "68.4 tok/s",
+      "later": "181.3 tok/s",
+      "acceptance_length": 3.096587507483536,
+      "pass@1": "74.38%"
+    },
+    {
+      "method": "split_fused_ragged",
+      "draft_length": 4,
+      "batch": 8,
+      "e2e": "177.7 tok/s",
+      "first_round": "63.9 tok/s",
+      "later": "186.0 tok/s",
+      "acceptance_length": 3.1047151277013754,
+      "pass@1": "75.00%"
+    }
+  ]
+}

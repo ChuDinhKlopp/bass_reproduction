@@ -1,0 +1,5 @@
+method,batch_size,target_forward_calls,accepted_drafts,proposed_drafts,total_cuda_kernel_count,total_cuda_kernel_ms,drafting_cuda_kernel_count,drafting_cuda_kernel_ms,verification_cuda_kernel_count,verification_cuda_kernel_ms
+pad,4,13,93,152,36707,387.066458,23437,157.582896,14,8.612327
+split,4,13,94,151,139497,967.394879,101637,574.897724,31510,354.459668
+pad,8,13,180,302,60394,584.844915,41652,244.813952,12421,303.089785
+split,8,13,180,302,230058,1496.239744,170623,921.308639,53098,533.031984

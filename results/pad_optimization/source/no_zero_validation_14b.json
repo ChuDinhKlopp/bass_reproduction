@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "batch_size": 4,
+  "gamma": 4,
+  "max_new_tokens": 24,
+  "synthetic_invalid_slots": 5,
+  "baseline_rounds": 12,
+  "variant": {
+    "nonzero_invalid_rounds": 12,
+    "poisoned_holes": 90,
+    "rounds": 12
+  },
+  "pack_benchmark_batch": 4,
+  "pack_benchmark_width": 256,
+  "pack_benchmark_layers": 48,
+  "pack_benchmark_ms": {
+    "zero_invalid_ms": 7.051960999994833,
+    "keep_invalid_ms": 2.444513499998635
+  }
+}

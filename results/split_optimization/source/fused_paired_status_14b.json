@@ -1,0 +1,12 @@
+{
+  "run_id": "20261207T111519Z-eager-1394426",
+  "experiments": [
+    "timing_benchmark",
+    "humaneval_pass1"
+  ],
+  "mode": "eager",
+  "requested_gpu": "A100-80GB",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_bytes": 85123137536,
+  "status": "complete"
+}

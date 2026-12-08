@@ -1,0 +1,51 @@
+{
+  "run_id": "20261208T035245Z-eager-1676956",
+  "task_count": 160,
+  "reference": "packed",
+  "token_identical_count": {
+    "packed": 160,
+    "no_zero": 160,
+    "holes": 124
+  },
+  "differing_task_ids": {
+    "no_zero": [],
+    "holes": [
+      "HumanEval/1",
+      "HumanEval/6",
+      "HumanEval/12",
+      "HumanEval/19",
+      "HumanEval/26",
+      "HumanEval/27",
+      "HumanEval/32",
+      "HumanEval/34",
+      "HumanEval/38",
+      "HumanEval/61",
+      "HumanEval/64",
+      "HumanEval/73",
+      "HumanEval/75",
+      "HumanEval/77",
+      "HumanEval/82",
+      "HumanEval/83",
+      "HumanEval/86",
+      "HumanEval/91",
+      "HumanEval/94",
+      "HumanEval/105",
+      "HumanEval/109",
+      "HumanEval/115",
+      "HumanEval/116",
+      "HumanEval/117",
+      "HumanEval/119",
+      "HumanEval/121",
+      "HumanEval/123",
+      "HumanEval/131",
+      "HumanEval/132",
+      "HumanEval/137",
+      "HumanEval/141",
+      "HumanEval/144",
+      "HumanEval/145",
+      "HumanEval/146",
+      "HumanEval/149",
+      "HumanEval/150"
+    ]
+  }
+}

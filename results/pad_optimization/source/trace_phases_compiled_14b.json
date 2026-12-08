@@ -1,0 +1,1039 @@
+{
+  "source_archive": "/home/ducb/repos/bass/modal_runner/output/20261208T040835Z-compiled-1682091/20261208T040835Z-compiled-1682091/bass_torch_traces_humaneval_bs8_first16_qwen14b_bf16_compiled_g4_greedy_256_pad_nozero_holes_bs8_trace.zip",
+  "units": "milliseconds",
+  "interpretation": "host_scope_ms includes CPU launch and synchronization wait; gpu_stream_interval_ms is the GPU annotation span, including stream idle gaps; kernel_execution_ms sums CUDA kernel durations assigned to the narrowest same-stream phase. Concurrent SPLIT stream durations can overlap. Whole speculative-round kernel totals are counted separately from inner phase attribution. First/later kernel fields split each inner round phase by its first GPU instance. SPLIT row-stream kernels are reported in their nested bass.split.* phases. Nested phase rows must not be added together.",
+  "configurations": [
+    {
+      "trace": "similar_pad_bs8_batch01.json",
+      "total_kernel_execution_ms": 3316.517611000022,
+      "total_kernel_count": 226580,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_scope_ms": 624.609763,
+          "gpu_stream_interval_ms": 16.296522,
+          "kernel_execution_ms": 6.690645999999985,
+          "kernel_count": 2192,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 153.71442000000002,
+          "first_gpu_stream_interval_ms": 0.249379,
+          "first_kernel_execution_ms": 0.09916899999999998,
+          "later_kernel_execution_ms": 6.591476999999985
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_scope_ms": 357.056014,
+          "gpu_stream_interval_ms": 350.933435,
+          "kernel_execution_ms": 69.80717499999831,
+          "kernel_count": 12124,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 4.541808,
+          "first_gpu_stream_interval_ms": 4.457368000000001,
+          "first_kernel_execution_ms": 1.1196900000000012,
+          "later_kernel_execution_ms": 68.68748499999832
+        },
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 3892.3832340000004,
+          "gpu_stream_interval_ms": 3885.05094,
+          "kernel_execution_ms": 934.8303429999071,
+          "kernel_count": 122432,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 51.009996,
+          "first_gpu_stream_interval_ms": 50.894779,
+          "first_kernel_execution_ms": 16.91599400000002,
+          "later_kernel_execution_ms": 917.914348999907
+        },
+        "bass.round.candidate_strategy": {
+          "host_scope_ms": 1.301738,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 0.0,
+          "kernel_count": 0,
+          "instances": 0,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.018390999999999998
+        },
+        "bass.round.draft_budget": {
+          "host_scope_ms": 16.07344,
+          "gpu_stream_interval_ms": 13.086946,
+          "kernel_execution_ms": 1.2786230000000005,
+          "kernel_count": 544,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.355931,
+          "first_gpu_stream_interval_ms": 0.27386,
+          "first_kernel_execution_ms": 0.017632000000000002,
+          "later_kernel_execution_ms": 1.2609910000000004
+        },
+        "bass.round.generation_update": {
+          "host_scope_ms": 21.83259,
+          "gpu_stream_interval_ms": 18.438503,
+          "kernel_execution_ms": 2.520979,
+          "kernel_count": 884,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.292764,
+          "first_gpu_stream_interval_ms": 0.24451499999999998,
+          "first_kernel_execution_ms": 0.03536000000000001,
+          "later_kernel_execution_ms": 2.4856190000000002
+        },
+        "bass.round.stopping": {
+          "host_scope_ms": 19.265169999999998,
+          "gpu_stream_interval_ms": 16.880685,
+          "kernel_execution_ms": 2.2616530000000035,
+          "kernel_count": 952,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.266591,
+          "first_gpu_stream_interval_ms": 0.235588,
+          "first_kernel_execution_ms": 0.03171499999999999,
+          "later_kernel_execution_ms": 2.2299380000000033
+        },
+        "bass.round.target_cache_pack": {
+          "host_scope_ms": 650.679745,
+          "gpu_stream_interval_ms": 635.432858,
+          "kernel_execution_ms": 252.1463170000018,
+          "kernel_count": 20258,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 8.20045,
+          "first_gpu_stream_interval_ms": 7.602887,
+          "first_kernel_execution_ms": 2.3586319999999996,
+          "later_kernel_execution_ms": 249.7876850000018
+        },
+        "bass.round.target_input_prep": {
+          "host_scope_ms": 18.74297,
+          "gpu_stream_interval_ms": 12.324478,
+          "kernel_execution_ms": 1.2594270000000003,
+          "kernel_count": 542,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.225899,
+          "first_gpu_stream_interval_ms": 0.135298,
+          "first_kernel_execution_ms": 0.014081,
+          "later_kernel_execution_ms": 1.2453460000000005
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 1663.0270930000001,
+          "gpu_stream_interval_ms": 62.909508,
+          "kernel_execution_ms": 62.908219999999986,
+          "kernel_count": 69,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 20.579486,
+          "first_gpu_stream_interval_ms": 0.953126,
+          "first_kernel_execution_ms": 0.9519719999999999,
+          "later_kernel_execution_ms": 61.95624799999999
+        },
+        "bass.round.token_pack": {
+          "host_scope_ms": 29.762254000000002,
+          "gpu_stream_interval_ms": 26.809559,
+          "kernel_execution_ms": 6.264897000000005,
+          "kernel_count": 1114,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.300984,
+          "first_gpu_stream_interval_ms": 0.246275,
+          "first_kernel_execution_ms": 0.074305,
+          "later_kernel_execution_ms": 6.190592000000004
+        },
+        "bass.round.verification_logits": {
+          "host_scope_ms": 64.435648,
+          "gpu_stream_interval_ms": 18.708276,
+          "kernel_execution_ms": 13.284252000000016,
+          "kernel_count": 2102,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.879236,
+          "first_gpu_stream_interval_ms": 0.275524,
+          "first_kernel_execution_ms": 0.1955540000000001,
+          "later_kernel_execution_ms": 13.088698000000017
+        },
+        "bass.speculative_round.first": {
+          "host_scope_ms": 240.968861,
+          "gpu_stream_interval_ms": 240.898682,
+          "kernel_execution_ms": 191.11013099999983,
+          "kernel_count": 3129,
+          "instances": 1,
+          "host_instances": 1
+        },
+        "bass.speculative_round.later": {
+          "host_scope_ms": 7156.797552,
+          "gpu_stream_interval_ms": 7153.887626,
+          "kernel_execution_ms": 3125.1971449999787,
+          "kernel_count": 223384,
+          "instances": 67,
+          "host_instances": 67
+        },
+        "unattributed": {
+          "host_scope_ms": 0.0,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 1963.265078999964,
+          "kernel_count": 63367,
+          "instances": 0,
+          "host_instances": 0
+        }
+      }
+    },
+    {
+      "trace": "similar_pad_bs8_batch02.json",
+      "total_kernel_execution_ms": 2347.9827449998656,
+      "total_kernel_count": 156555,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_scope_ms": 484.42848200000003,
+          "gpu_stream_interval_ms": 11.883546,
+          "kernel_execution_ms": 4.6488829999999846,
+          "kernel_count": 1510,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 198.605939,
+          "first_gpu_stream_interval_ms": 0.446594,
+          "first_kernel_execution_ms": 0.12073599999999998,
+          "later_kernel_execution_ms": 4.528146999999985
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_scope_ms": 243.346206,
+          "gpu_stream_interval_ms": 239.028394,
+          "kernel_execution_ms": 46.28365299999964,
+          "kernel_count": 8137,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 4.365487,
+          "first_gpu_stream_interval_ms": 4.244098,
+          "first_kernel_execution_ms": 1.0894350000000006,
+          "later_kernel_execution_ms": 45.194217999999644
+        },
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 2751.2291490000002,
+          "gpu_stream_interval_ms": 2746.217064,
+          "kernel_execution_ms": 644.9697330000041,
+          "kernel_count": 84907,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 52.656294,
+          "first_gpu_stream_interval_ms": 52.542131999999995,
+          "first_kernel_execution_ms": 22.095299000000008,
+          "later_kernel_execution_ms": 622.874434000004
+        },
+        "bass.round.candidate_strategy": {
+          "host_scope_ms": 0.943337,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 0.0,
+          "kernel_count": 0,
+          "instances": 0,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.031373
+        },
+        "bass.round.draft_budget": {
+          "host_scope_ms": 13.348047000000001,
+          "gpu_stream_interval_ms": 9.654779000000001,
+          "kernel_execution_ms": 0.9004489999999987,
+          "kernel_count": 376,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.341014,
+          "first_gpu_stream_interval_ms": 0.264098,
+          "first_kernel_execution_ms": 0.022879999999999998,
+          "later_kernel_execution_ms": 0.8775689999999987
+        },
+        "bass.round.generation_update": {
+          "host_scope_ms": 15.460026,
+          "gpu_stream_interval_ms": 13.014493,
+          "kernel_execution_ms": 1.7410619999999999,
+          "kernel_count": 611,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.420553,
+          "first_gpu_stream_interval_ms": 0.346914,
+          "first_kernel_execution_ms": 0.043296999999999995,
+          "later_kernel_execution_ms": 1.697765
+        },
+        "bass.round.stopping": {
+          "host_scope_ms": 13.430506,
+          "gpu_stream_interval_ms": 11.783421,
+          "kernel_execution_ms": 1.5568360000000006,
+          "kernel_count": 658,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.337034,
+          "first_gpu_stream_interval_ms": 0.299106,
+          "first_kernel_execution_ms": 0.040736,
+          "later_kernel_execution_ms": 1.5161000000000004
+        },
+        "bass.round.target_cache_pack": {
+          "host_scope_ms": 446.195736,
+          "gpu_stream_interval_ms": 438.821919,
+          "kernel_execution_ms": 165.74765999999636,
+          "kernel_count": 14006,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 8.180751,
+          "first_gpu_stream_interval_ms": 8.08864,
+          "first_kernel_execution_ms": 3.0901069999999913,
+          "later_kernel_execution_ms": 162.65755299999637
+        },
+        "bass.round.target_input_prep": {
+          "host_scope_ms": 13.750913,
+          "gpu_stream_interval_ms": 9.238549,
+          "kernel_execution_ms": 0.873936,
+          "kernel_count": 374,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.228244,
+          "first_gpu_stream_interval_ms": 0.135298,
+          "first_kernel_execution_ms": 0.01728,
+          "later_kernel_execution_ms": 0.8566560000000001
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 1175.890226,
+          "gpu_stream_interval_ms": 43.502516,
+          "kernel_execution_ms": 43.500949999999996,
+          "kernel_count": 48,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 20.099566,
+          "first_gpu_stream_interval_ms": 0.971875,
+          "first_kernel_execution_ms": 0.9704010000000001,
+          "later_kernel_execution_ms": 42.530549
+        },
+        "bass.round.token_pack": {
+          "host_scope_ms": 20.975672,
+          "gpu_stream_interval_ms": 18.795514999999998,
+          "kernel_execution_ms": 4.267600999999996,
+          "kernel_count": 745,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.415981,
+          "first_gpu_stream_interval_ms": 0.313762,
+          "first_kernel_execution_ms": 0.09248,
+          "later_kernel_execution_ms": 4.175120999999996
+        },
+        "bass.round.verification_logits": {
+          "host_scope_ms": 45.930319000000004,
+          "gpu_stream_interval_ms": 12.997054,
+          "kernel_execution_ms": 9.260543000000016,
+          "kernel_count": 1457,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.8915879999999999,
+          "first_gpu_stream_interval_ms": 0.33395400000000003,
+          "first_kernel_execution_ms": 0.23974400000000004,
+          "later_kernel_execution_ms": 9.020799000000016
+        },
+        "bass.speculative_round.first": {
+          "host_scope_ms": 287.294939,
+          "gpu_stream_interval_ms": 287.22559,
+          "kernel_execution_ms": 240.83777599999968,
+          "kernel_count": 3080,
+          "instances": 1,
+          "host_instances": 1
+        },
+        "bass.speculative_round.later": {
+          "host_scope_ms": 4963.928099999999,
+          "gpu_stream_interval_ms": 4962.133255,
+          "kernel_execution_ms": 2106.94119499973,
+          "kernel_count": 153408,
+          "instances": 46,
+          "host_instances": 46
+        },
+        "unattributed": {
+          "host_scope_ms": 0.0,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 1424.2314389999708,
+          "kernel_count": 43726,
+          "instances": 0,
+          "host_instances": 0
+        }
+      }
+    },
+    {
+      "trace": "similar_pad_cache_no_zero_ablation_bs8_batch01.json",
+      "total_kernel_execution_ms": 3208.6028820000447,
+      "total_kernel_count": 213524,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_scope_ms": 606.976248,
+          "gpu_stream_interval_ms": 16.281574,
+          "kernel_execution_ms": 6.70169599999998,
+          "kernel_count": 2192,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 154.456963,
+          "first_gpu_stream_interval_ms": 0.402434,
+          "first_kernel_execution_ms": 0.09913599999999997,
+          "later_kernel_execution_ms": 6.602559999999979
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_scope_ms": 360.297569,
+          "gpu_stream_interval_ms": 354.228701,
+          "kernel_execution_ms": 69.8614579999981,
+          "kernel_count": 12124,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 4.630589,
+          "first_gpu_stream_interval_ms": 4.517024999999999,
+          "first_kernel_execution_ms": 1.1338869999999999,
+          "later_kernel_execution_ms": 68.7275709999981
+        },
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 3924.008801,
+          "gpu_stream_interval_ms": 3916.5967229999997,
+          "kernel_execution_ms": 934.8662699999063,
+          "kernel_count": 122432,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 50.332933,
+          "first_gpu_stream_interval_ms": 50.222550000000005,
+          "first_kernel_execution_ms": 16.912002000000008,
+          "later_kernel_execution_ms": 917.9542679999063
+        },
+        "bass.round.candidate_strategy": {
+          "host_scope_ms": 1.2510940000000002,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 0.0,
+          "kernel_count": 0,
+          "instances": 0,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.02497
+        },
+        "bass.round.draft_budget": {
+          "host_scope_ms": 15.967356,
+          "gpu_stream_interval_ms": 13.062025,
+          "kernel_execution_ms": 1.2799390000000004,
+          "kernel_count": 544,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.33453,
+          "first_gpu_stream_interval_ms": 0.255554,
+          "first_kernel_execution_ms": 0.017632,
+          "later_kernel_execution_ms": 1.2623070000000003
+        },
+        "bass.round.generation_update": {
+          "host_scope_ms": 22.757469,
+          "gpu_stream_interval_ms": 19.174666000000002,
+          "kernel_execution_ms": 2.523042999999995,
+          "kernel_count": 884,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.35912,
+          "first_gpu_stream_interval_ms": 0.299202,
+          "first_kernel_execution_ms": 0.035616,
+          "later_kernel_execution_ms": 2.487426999999995
+        },
+        "bass.round.stopping": {
+          "host_scope_ms": 20.020623,
+          "gpu_stream_interval_ms": 17.614345,
+          "kernel_execution_ms": 2.2626160000000044,
+          "kernel_count": 952,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.289315,
+          "first_gpu_stream_interval_ms": 0.256098,
+          "first_kernel_execution_ms": 0.032128,
+          "later_kernel_execution_ms": 2.2304880000000042
+        },
+        "bass.round.target_cache_pack": {
+          "host_scope_ms": 242.263379,
+          "gpu_stream_interval_ms": 226.783906,
+          "kernel_execution_ms": 144.04404200000036,
+          "kernel_count": 7202,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 3.4969989999999997,
+          "first_gpu_stream_interval_ms": 2.7927049999999998,
+          "first_kernel_execution_ms": 1.3252179999999993,
+          "later_kernel_execution_ms": 142.71882400000038
+        },
+        "bass.round.target_input_prep": {
+          "host_scope_ms": 18.857002,
+          "gpu_stream_interval_ms": 12.470441999999998,
+          "kernel_execution_ms": 1.2549429999999993,
+          "kernel_count": 542,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.221947,
+          "first_gpu_stream_interval_ms": 0.131298,
+          "first_kernel_execution_ms": 0.013696000000000002,
+          "later_kernel_execution_ms": 1.2412469999999993
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 1685.593888,
+          "gpu_stream_interval_ms": 62.945285,
+          "kernel_execution_ms": 62.943934,
+          "kernel_count": 69,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 19.997591,
+          "first_gpu_stream_interval_ms": 0.9514579999999999,
+          "first_kernel_execution_ms": 0.950241,
+          "later_kernel_execution_ms": 61.993693
+        },
+        "bass.round.token_pack": {
+          "host_scope_ms": 30.006383999999997,
+          "gpu_stream_interval_ms": 26.971946,
+          "kernel_execution_ms": 6.267928999999998,
+          "kernel_count": 1114,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.393949,
+          "first_gpu_stream_interval_ms": 0.297282,
+          "first_kernel_execution_ms": 0.07481600000000001,
+          "later_kernel_execution_ms": 6.1931129999999985
+        },
+        "bass.round.verification_logits": {
+          "host_scope_ms": 65.79954,
+          "gpu_stream_interval_ms": 18.716907,
+          "kernel_execution_ms": 13.291832000000003,
+          "kernel_count": 2102,
+          "instances": 68,
+          "host_instances": 68,
+          "first_host_scope_ms": 0.880207,
+          "first_gpu_stream_interval_ms": 0.27545800000000004,
+          "first_kernel_execution_ms": 0.196029,
+          "later_kernel_execution_ms": 13.095803000000002
+        },
+        "bass.speculative_round.first": {
+          "host_scope_ms": 236.126506,
+          "gpu_stream_interval_ms": 236.049835,
+          "kernel_execution_ms": 190.18884800000012,
+          "kernel_count": 2937,
+          "instances": 1,
+          "host_instances": 1
+        },
+        "bass.speculative_round.later": {
+          "host_scope_ms": 6794.500667,
+          "gpu_stream_interval_ms": 6791.884068,
+          "kernel_execution_ms": 3018.2029299999704,
+          "kernel_count": 210520,
+          "instances": 67,
+          "host_instances": 67
+        },
+        "unattributed": {
+          "host_scope_ms": 0.0,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 1963.3051799999375,
+          "kernel_count": 63367,
+          "instances": 0,
+          "host_instances": 0
+        }
+      }
+    },
+    {
+      "trace": "similar_pad_cache_no_zero_ablation_bs8_batch02.json",
+      "total_kernel_execution_ms": 2277.738769999882,
+      "total_kernel_count": 147531,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_scope_ms": 492.93214,
+          "gpu_stream_interval_ms": 11.167641999999999,
+          "kernel_execution_ms": 4.645903999999988,
+          "kernel_count": 1510,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 198.562008,
+          "first_gpu_stream_interval_ms": 0.28704199999999996,
+          "first_kernel_execution_ms": 0.12044899999999997,
+          "later_kernel_execution_ms": 4.525454999999989
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_scope_ms": 247.20059,
+          "gpu_stream_interval_ms": 242.844571,
+          "kernel_execution_ms": 46.296725999999396,
+          "kernel_count": 8137,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 4.191854999999999,
+          "first_gpu_stream_interval_ms": 4.113985,
+          "first_kernel_execution_ms": 1.0871430000000002,
+          "later_kernel_execution_ms": 45.2095829999994
+        },
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 2713.1589870000003,
+          "gpu_stream_interval_ms": 2708.14225,
+          "kernel_execution_ms": 645.034601999999,
+          "kernel_count": 84907,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 52.702159,
+          "first_gpu_stream_interval_ms": 52.585425,
+          "first_kernel_execution_ms": 22.109311000000027,
+          "later_kernel_execution_ms": 622.925290999999
+        },
+        "bass.round.candidate_strategy": {
+          "host_scope_ms": 0.856112,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 0.0,
+          "kernel_count": 0,
+          "instances": 0,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.017564
+        },
+        "bass.round.draft_budget": {
+          "host_scope_ms": 11.294691,
+          "gpu_stream_interval_ms": 9.070841,
+          "kernel_execution_ms": 0.9009679999999981,
+          "kernel_count": 376,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.334491,
+          "first_gpu_stream_interval_ms": 0.25532900000000003,
+          "first_kernel_execution_ms": 0.022816,
+          "later_kernel_execution_ms": 0.8781519999999982
+        },
+        "bass.round.generation_update": {
+          "host_scope_ms": 16.133236,
+          "gpu_stream_interval_ms": 13.724440000000001,
+          "kernel_execution_ms": 1.7419599999999993,
+          "kernel_count": 611,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.300085,
+          "first_gpu_stream_interval_ms": 0.25309,
+          "first_kernel_execution_ms": 0.043840000000000004,
+          "later_kernel_execution_ms": 1.6981199999999994
+        },
+        "bass.round.stopping": {
+          "host_scope_ms": 13.536144,
+          "gpu_stream_interval_ms": 11.885885,
+          "kernel_execution_ms": 1.5593459999999983,
+          "kernel_count": 658,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.26471,
+          "first_gpu_stream_interval_ms": 0.234786,
+          "first_kernel_execution_ms": 0.041185,
+          "later_kernel_execution_ms": 1.5181609999999985
+        },
+        "bass.round.target_cache_pack": {
+          "host_scope_ms": 164.192174,
+          "gpu_stream_interval_ms": 156.719063,
+          "kernel_execution_ms": 94.79345100000009,
+          "kernel_count": 4982,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 2.857837,
+          "first_gpu_stream_interval_ms": 2.804257,
+          "first_kernel_execution_ms": 1.6862720000000002,
+          "later_kernel_execution_ms": 93.10717900000009
+        },
+        "bass.round.target_input_prep": {
+          "host_scope_ms": 13.356258,
+          "gpu_stream_interval_ms": 8.884120999999999,
+          "kernel_execution_ms": 0.8776330000000002,
+          "kernel_count": 374,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.234117,
+          "first_gpu_stream_interval_ms": 0.134242,
+          "first_kernel_execution_ms": 0.016863999999999997,
+          "later_kernel_execution_ms": 0.8607690000000002
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 1158.3971410000001,
+          "gpu_stream_interval_ms": 43.50744400000001,
+          "kernel_execution_ms": 43.505877999999996,
+          "kernel_count": 48,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 20.009129,
+          "first_gpu_stream_interval_ms": 0.971362,
+          "first_kernel_execution_ms": 0.9698880000000001,
+          "later_kernel_execution_ms": 42.53599
+        },
+        "bass.round.token_pack": {
+          "host_scope_ms": 20.408495,
+          "gpu_stream_interval_ms": 18.207898,
+          "kernel_execution_ms": 4.268166000000003,
+          "kernel_count": 745,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.29155200000000003,
+          "first_gpu_stream_interval_ms": 0.240034,
+          "first_kernel_execution_ms": 0.09228800000000001,
+          "later_kernel_execution_ms": 4.175878000000003
+        },
+        "bass.round.verification_logits": {
+          "host_scope_ms": 45.213992,
+          "gpu_stream_interval_ms": 12.997881,
+          "kernel_execution_ms": 9.26243800000003,
+          "kernel_count": 1457,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.8869130000000001,
+          "first_gpu_stream_interval_ms": 0.332385,
+          "first_kernel_execution_ms": 0.239514,
+          "later_kernel_execution_ms": 9.02292400000003
+        },
+        "bass.speculative_round.first": {
+          "host_scope_ms": 281.237617,
+          "gpu_stream_interval_ms": 281.16013699999996,
+          "kernel_execution_ms": 239.4876520000005,
+          "kernel_count": 2888,
+          "instances": 1,
+          "host_instances": 1
+        },
+        "bass.speculative_round.later": {
+          "host_scope_ms": 4642.003944,
+          "gpu_stream_interval_ms": 4640.272164,
+          "kernel_execution_ms": 2038.0471179997999,
+          "kernel_count": 144576,
+          "instances": 46,
+          "host_instances": 46
+        },
+        "unattributed": {
+          "host_scope_ms": 0.0,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 1424.851697999979,
+          "kernel_count": 43726,
+          "instances": 0,
+          "host_instances": 0
+        }
+      }
+    },
+    {
+      "trace": "similar_pad_target_cache_holes_bs8_batch01.json",
+      "total_kernel_execution_ms": 3154.7090989998387,
+      "total_kernel_count": 222008,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_scope_ms": 577.381624,
+          "gpu_stream_interval_ms": 23.959348000000002,
+          "kernel_execution_ms": 6.581722999999983,
+          "kernel_count": 2157,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 150.688002,
+          "first_gpu_stream_interval_ms": 0.269826,
+          "first_kernel_execution_ms": 0.09881599999999997,
+          "later_kernel_execution_ms": 6.482906999999984
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_scope_ms": 329.408396,
+          "gpu_stream_interval_ms": 323.110733,
+          "kernel_execution_ms": 67.5303809999985,
+          "kernel_count": 11813,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 5.715484,
+          "first_gpu_stream_interval_ms": 5.627579,
+          "first_kernel_execution_ms": 1.1342010000000007,
+          "later_kernel_execution_ms": 66.3961799999985
+        },
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 3803.1966469999998,
+          "gpu_stream_interval_ms": 3794.9361209999997,
+          "kernel_execution_ms": 922.5941939998945,
+          "kernel_count": 121071,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 58.468576,
+          "first_gpu_stream_interval_ms": 58.340693,
+          "first_kernel_execution_ms": 16.91597600000001,
+          "later_kernel_execution_ms": 905.6782179998945
+        },
+        "bass.round.candidate_strategy": {
+          "host_scope_ms": 0.865454,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 0.0,
+          "kernel_count": 0,
+          "instances": 0,
+          "host_instances": 67,
+          "first_host_scope_ms": 0.015464
+        },
+        "bass.round.draft_budget": {
+          "host_scope_ms": 17.484351999999998,
+          "gpu_stream_interval_ms": 14.534682,
+          "kernel_execution_ms": 1.2504419999999994,
+          "kernel_count": 536,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 0.33219600000000005,
+          "first_gpu_stream_interval_ms": 0.255266,
+          "first_kernel_execution_ms": 0.017695999999999996,
+          "later_kernel_execution_ms": 1.2327459999999995
+        },
+        "bass.round.generation_update": {
+          "host_scope_ms": 21.549349,
+          "gpu_stream_interval_ms": 18.411092,
+          "kernel_execution_ms": 2.721028999999995,
+          "kernel_count": 938,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 0.34267899999999996,
+          "first_gpu_stream_interval_ms": 0.295874,
+          "first_kernel_execution_ms": 0.039105999999999995,
+          "later_kernel_execution_ms": 2.6819229999999954
+        },
+        "bass.round.stopping": {
+          "host_scope_ms": 19.551341,
+          "gpu_stream_interval_ms": 17.144650000000002,
+          "kernel_execution_ms": 2.2069970000000025,
+          "kernel_count": 938,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 0.29443400000000003,
+          "first_gpu_stream_interval_ms": 0.260033,
+          "first_kernel_execution_ms": 0.030813000000000004,
+          "later_kernel_execution_ms": 2.1761840000000023
+        },
+        "bass.round.target_cache_pack": {
+          "host_scope_ms": 24.803578,
+          "gpu_stream_interval_ms": 12.856251,
+          "kernel_execution_ms": 2.019421999999999,
+          "kernel_count": 597,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 1.030134,
+          "first_gpu_stream_interval_ms": 0.20710599999999998,
+          "first_kernel_execution_ms": 0.029472,
+          "later_kernel_execution_ms": 1.9899499999999992
+        },
+        "bass.round.target_input_prep": {
+          "host_scope_ms": 21.824946,
+          "gpu_stream_interval_ms": 14.013687,
+          "kernel_execution_ms": 1.2360689999999996,
+          "kernel_count": 534,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 0.246778,
+          "first_gpu_stream_interval_ms": 0.141922,
+          "first_kernel_execution_ms": 0.013664,
+          "later_kernel_execution_ms": 1.2224049999999997
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 1996.6344339999998,
+          "gpu_stream_interval_ms": 720.623605,
+          "kernel_execution_ms": 530.257949999995,
+          "kernel_count": 28964,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 24.212176,
+          "first_gpu_stream_interval_ms": 0.950945,
+          "first_kernel_execution_ms": 0.949855,
+          "later_kernel_execution_ms": 529.3080949999951
+        },
+        "bass.round.token_pack": {
+          "host_scope_ms": 32.009634,
+          "gpu_stream_interval_ms": 28.872035,
+          "kernel_execution_ms": 6.1757640000000125,
+          "kernel_count": 1097,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 0.32853,
+          "first_gpu_stream_interval_ms": 0.275041,
+          "first_kernel_execution_ms": 0.074973,
+          "later_kernel_execution_ms": 6.1007910000000125
+        },
+        "bass.round.verification_logits": {
+          "host_scope_ms": 69.523801,
+          "gpu_stream_interval_ms": 18.809741,
+          "kernel_execution_ms": 13.123889000000002,
+          "kernel_count": 2077,
+          "instances": 67,
+          "host_instances": 67,
+          "first_host_scope_ms": 0.997644,
+          "first_gpu_stream_interval_ms": 0.277537,
+          "first_kernel_execution_ms": 0.19625399999999998,
+          "later_kernel_execution_ms": 12.927635
+        },
+        "bass.speculative_round.first": {
+          "host_scope_ms": 243.296473,
+          "gpu_stream_interval_ms": 243.22176199999998,
+          "kernel_execution_ms": 188.85810899999973,
+          "kernel_count": 2841,
+          "instances": 1,
+          "host_instances": 1
+        },
+        "bass.speculative_round.later": {
+          "host_scope_ms": 6710.373879,
+          "gpu_stream_interval_ms": 6707.571163,
+          "kernel_execution_ms": 2965.640910999841,
+          "kernel_count": 219100,
+          "instances": 66,
+          "host_instances": 66
+        },
+        "unattributed": {
+          "host_scope_ms": 0.0,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 1599.011238999979,
+          "kernel_count": 51286,
+          "instances": 0,
+          "host_instances": 0
+        }
+      }
+    },
+    {
+      "trace": "similar_pad_target_cache_holes_bs8_batch02.json",
+      "total_kernel_execution_ms": 2213.181752999877,
+      "total_kernel_count": 148998,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_scope_ms": 565.672935,
+          "gpu_stream_interval_ms": 13.168239999999999,
+          "kernel_execution_ms": 4.6235459999999895,
+          "kernel_count": 1509,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 185.219986,
+          "first_gpu_stream_interval_ms": 0.410977,
+          "first_kernel_execution_ms": 0.09833699999999998,
+          "later_kernel_execution_ms": 4.52520899999999
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_scope_ms": 204.827219,
+          "gpu_stream_interval_ms": 200.70899400000002,
+          "kernel_execution_ms": 45.56273399999992,
+          "kernel_count": 8089,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 4.369938,
+          "first_gpu_stream_interval_ms": 4.26677,
+          "first_kernel_execution_ms": 0.8868760000000011,
+          "later_kernel_execution_ms": 44.67585799999992
+        },
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 2453.145382,
+          "gpu_stream_interval_ms": 2447.8049300000002,
+          "kernel_execution_ms": 643.0024229999922,
+          "kernel_count": 84907,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 53.865507,
+          "first_gpu_stream_interval_ms": 53.731668,
+          "first_kernel_execution_ms": 22.106638000000043,
+          "later_kernel_execution_ms": 620.8957849999921
+        },
+        "bass.round.candidate_strategy": {
+          "host_scope_ms": 0.560654,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 0.0,
+          "kernel_count": 0,
+          "instances": 0,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.013588
+        },
+        "bass.round.draft_budget": {
+          "host_scope_ms": 11.575179,
+          "gpu_stream_interval_ms": 9.546683,
+          "kernel_execution_ms": 0.8896579999999984,
+          "kernel_count": 376,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.329476,
+          "first_gpu_stream_interval_ms": 0.254755,
+          "first_kernel_execution_ms": 0.022722000000000003,
+          "later_kernel_execution_ms": 0.8669359999999985
+        },
+        "bass.round.generation_update": {
+          "host_scope_ms": 14.050536,
+          "gpu_stream_interval_ms": 12.00261,
+          "kernel_execution_ms": 1.900604999999997,
+          "kernel_count": 658,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.353365,
+          "first_gpu_stream_interval_ms": 0.29785700000000004,
+          "first_kernel_execution_ms": 0.038848,
+          "later_kernel_execution_ms": 1.861756999999997
+        },
+        "bass.round.stopping": {
+          "host_scope_ms": 12.872997,
+          "gpu_stream_interval_ms": 11.295606,
+          "kernel_execution_ms": 1.532586000000002,
+          "kernel_count": 658,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.30362599999999995,
+          "first_gpu_stream_interval_ms": 0.27046499999999996,
+          "first_kernel_execution_ms": 0.031745,
+          "later_kernel_execution_ms": 1.500841000000002
+        },
+        "bass.round.target_cache_pack": {
+          "host_scope_ms": 13.639415,
+          "gpu_stream_interval_ms": 8.476669,
+          "kernel_execution_ms": 1.418494,
+          "kernel_count": 423,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.270473,
+          "first_gpu_stream_interval_ms": 0.219201,
+          "first_kernel_execution_ms": 0.029505000000000003,
+          "later_kernel_execution_ms": 1.3889889999999998
+        },
+        "bass.round.target_input_prep": {
+          "host_scope_ms": 13.085507,
+          "gpu_stream_interval_ms": 8.155812,
+          "kernel_execution_ms": 0.872076,
+          "kernel_count": 374,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.240562,
+          "first_gpu_stream_interval_ms": 0.13536199999999998,
+          "first_kernel_execution_ms": 0.017503,
+          "later_kernel_execution_ms": 0.8545729999999999
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 1157.2518340000001,
+          "gpu_stream_interval_ms": 239.686217,
+          "kernel_execution_ms": 199.53481000000144,
+          "kernel_count": 9776,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 21.362697,
+          "first_gpu_stream_interval_ms": 0.957566,
+          "first_kernel_execution_ms": 0.956604,
+          "later_kernel_execution_ms": 198.57820600000147
+        },
+        "bass.round.token_pack": {
+          "host_scope_ms": 20.724265,
+          "gpu_stream_interval_ms": 18.500097,
+          "kernel_execution_ms": 4.254070000000003,
+          "kernel_count": 745,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.393159,
+          "first_gpu_stream_interval_ms": 0.30550499999999997,
+          "first_kernel_execution_ms": 0.07484800000000001,
+          "later_kernel_execution_ms": 4.179222000000004
+        },
+        "bass.round.verification_logits": {
+          "host_scope_ms": 45.006878,
+          "gpu_stream_interval_ms": 12.961808999999999,
+          "kernel_execution_ms": 9.215485000000012,
+          "kernel_count": 1457,
+          "instances": 47,
+          "host_instances": 47,
+          "first_host_scope_ms": 0.935701,
+          "first_gpu_stream_interval_ms": 0.27619299999999997,
+          "first_kernel_execution_ms": 0.19609199999999996,
+          "later_kernel_execution_ms": 9.019393000000012
+        },
+        "bass.speculative_round.first": {
+          "host_scope_ms": 268.355554,
+          "gpu_stream_interval_ms": 268.283965,
+          "kernel_execution_ms": 224.94517199999996,
+          "kernel_count": 2792,
+          "instances": 1,
+          "host_instances": 1
+        },
+        "bass.speculative_round.later": {
+          "host_scope_ms": 4269.541776,
+          "gpu_stream_interval_ms": 4267.7963119999995,
+          "kernel_execution_ms": 1988.0329969998004,
+          "kernel_count": 146139,
+          "instances": 46,
+          "host_instances": 46
+        },
+        "unattributed": {
+          "host_scope_ms": 0.0,
+          "gpu_stream_interval_ms": 0.0,
+          "kernel_execution_ms": 1300.3752659999616,
+          "kernel_count": 40026,
+          "instances": 0,
+          "host_instances": 0
+        }
+      }
+    }
+  ]
+}

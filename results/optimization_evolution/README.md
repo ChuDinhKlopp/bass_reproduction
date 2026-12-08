@@ -1,5 +1,15 @@
 # PAD and SPLIT optimization evidence
 
+The current main [27-configuration eager run](20261208_27_config_qwen14b_eager_holes/)
+provides the [throughput](../throughput/README.md) and
+[per-token-latency](../per_token_latency/README.md) views. The earlier
+[44-configuration run](20261207_44_config_qwen14b_eager/) retains the
+adaptive-method and batch-size-2 evidence. The stages below document how
+the implementation reached those runs.
+For new AR, cache-holes PAD, and fused SPLIT measurements, use the
+[portable Python benchmark](../../docs/PORTABLE_BENCHMARK.md). Provider names
+below identify where historical evidence was collected.
+
 The local output cleanup removes only extracted profiler JSON when a tested ZIP
 archive containing the same files remains. Logs, timing JSON, executed notebooks,
 frozen inputs, correctness evidence, and compressed traces remain in the original

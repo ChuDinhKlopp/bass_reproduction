@@ -1,0 +1,13 @@
+{
+  "run_id": "20261208T040835Z-compiled-1682091",
+  "attempt": 1,
+  "resume_from": null,
+  "experiments": [
+    "timing_benchmark"
+  ],
+  "mode": "compiled",
+  "requested_gpu": "A100-80GB",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_bytes": 85123137536,
+  "status": "complete"
+}

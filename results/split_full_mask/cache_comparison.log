@@ -1,6 +1,0 @@
-CACHE COMPARISON START baseline
-cache round 0: max_abs=0.71875 max_relative_l2=0.0512087 min_cosine=0.998774290 invalid_max=0
-CACHE COMPARISON RESULT baseline AssertionError assistant K/V relative-L2 error is too large: 0.0512087307870388
-CACHE COMPARISON START full_mask
-cache round 0: max_abs=0.71875 max_relative_l2=0.0512087 min_cosine=0.998774290 invalid_max=0
-CACHE COMPARISON RESULT full_mask AssertionError assistant K/V relative-L2 error is too large: 0.0512087307870388

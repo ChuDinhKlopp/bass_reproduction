@@ -1,0 +1,169 @@
+{
+  "note": "Nested ranges overlap; host and kernel phase durations must not be added together.",
+  "configurations": [
+    {
+      "method": "pad",
+      "batch_size": 4,
+      "output_tokens": 128,
+      "target_forward_calls": 13,
+      "accepted_draft_tokens": 93,
+      "proposed_draft_tokens": 152,
+      "draft_acceptance_rate": 0.6118421052631579,
+      "total_cuda_kernels": 36707,
+      "total_kernel_execution_ms": 387.0664579999939,
+      "phases": {
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 754.272694,
+          "gpu_stream_interval_ms": 752.52996,
+          "kernel_execution_ms": 157.58289599999773,
+          "kernel_count": 23437,
+          "instances": 13,
+          "first_host_scope_ms": 51.452699,
+          "first_gpu_stream_interval_ms": 51.319027,
+          "first_kernel_execution_ms": 15.468811000000036,
+          "later_kernel_execution_ms": 142.1140849999977
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 198.270399,
+          "gpu_stream_interval_ms": 8.613696,
+          "kernel_execution_ms": 8.612326999999999,
+          "kernel_count": 14,
+          "instances": 13,
+          "first_host_scope_ms": 12.410399,
+          "first_gpu_stream_interval_ms": 0.666335,
+          "first_kernel_execution_ms": 0.66499,
+          "later_kernel_execution_ms": 7.947336999999999
+        },
+        "bass.split.row_compaction": null,
+        "bass.split.gqa_expand": null,
+        "bass.split.sdpa": null,
+        "bass.split.stream_submit": null,
+        "bass.split.stream_join": null,
+        "bass.split.output_concat": null
+      }
+    },
+    {
+      "method": "split",
+      "batch_size": 4,
+      "output_tokens": 128,
+      "target_forward_calls": 13,
+      "accepted_draft_tokens": 94,
+      "proposed_draft_tokens": 151,
+      "draft_acceptance_rate": 0.6225165562913907,
+      "total_cuda_kernels": 139497,
+      "total_kernel_execution_ms": 967.3948790000998,
+      "phases": {
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 4302.247396,
+          "gpu_stream_interval_ms": 21119.807467,
+          "kernel_execution_ms": 574.8977240000295,
+          "kernel_count": 101637,
+          "instances": 65,
+          "first_host_scope_ms": 388.04101199999997,
+          "first_gpu_stream_interval_ms": 387.88780699999995,
+          "first_kernel_execution_ms": 19.65381300000009,
+          "later_kernel_execution_ms": 555.2439110000295
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 1299.516759,
+          "gpu_stream_interval_ms": 6278.846076999999,
+          "kernel_execution_ms": 354.45966800000593,
+          "kernel_count": 31510,
+          "instances": 65,
+          "first_host_scope_ms": 130.388155,
+          "first_gpu_stream_interval_ms": 132.004184,
+          "first_kernel_execution_ms": 63.338208,
+          "later_kernel_execution_ms": 291.121460000006
+        },
+        "bass.split.row_compaction": null,
+        "bass.split.gqa_expand": null,
+        "bass.split.sdpa": null,
+        "bass.split.stream_submit": null,
+        "bass.split.stream_join": null,
+        "bass.split.output_concat": null
+      }
+    },
+    {
+      "method": "pad",
+      "batch_size": 8,
+      "output_tokens": 248,
+      "target_forward_calls": 13,
+      "accepted_draft_tokens": 180,
+      "proposed_draft_tokens": 302,
+      "draft_acceptance_rate": 0.5960264900662252,
+      "total_cuda_kernels": 60394,
+      "total_kernel_execution_ms": 584.844915000019,
+      "phases": {
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 1661.461283,
+          "gpu_stream_interval_ms": 1659.9507179999998,
+          "kernel_execution_ms": 244.81395199999528,
+          "kernel_count": 41652,
+          "instances": 13,
+          "first_host_scope_ms": 138.50928299999998,
+          "first_gpu_stream_interval_ms": 138.354677,
+          "first_kernel_execution_ms": 25.80773000000011,
+          "later_kernel_execution_ms": 219.00622199999518
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 474.43355099999997,
+          "gpu_stream_interval_ms": 551.7041350000001,
+          "kernel_execution_ms": 303.0897849999998,
+          "kernel_count": 12421,
+          "instances": 13,
+          "first_host_scope_ms": 37.722014,
+          "first_gpu_stream_interval_ms": 110.073753,
+          "first_kernel_execution_ms": 107.52059300000005,
+          "later_kernel_execution_ms": 195.56919199999976
+        },
+        "bass.split.row_compaction": null,
+        "bass.split.gqa_expand": null,
+        "bass.split.sdpa": null,
+        "bass.split.stream_submit": null,
+        "bass.split.stream_join": null,
+        "bass.split.output_concat": null
+      }
+    },
+    {
+      "method": "split",
+      "batch_size": 8,
+      "output_tokens": 248,
+      "target_forward_calls": 13,
+      "accepted_draft_tokens": 180,
+      "proposed_draft_tokens": 302,
+      "draft_acceptance_rate": 0.5960264900662252,
+      "total_cuda_kernels": 230058,
+      "total_kernel_execution_ms": 1496.2397439999959,
+      "phases": {
+        "bass.round.assistant_drafting": {
+          "host_scope_ms": 6756.618389,
+          "gpu_stream_interval_ms": 59803.861645000005,
+          "kernel_execution_ms": 921.3086390000018,
+          "kernel_count": 170623,
+          "instances": 117,
+          "first_host_scope_ms": 588.67556,
+          "first_gpu_stream_interval_ms": 588.5288850000001,
+          "first_kernel_execution_ms": 23.672298999999906,
+          "later_kernel_execution_ms": 897.636340000002
+        },
+        "bass.round.target_verification": {
+          "host_scope_ms": 2069.765332,
+          "gpu_stream_interval_ms": 17969.943695,
+          "kernel_execution_ms": 533.0319840000017,
+          "kernel_count": 53098,
+          "instances": 117,
+          "first_host_scope_ms": 236.405789,
+          "first_gpu_stream_interval_ms": 239.400788,
+          "first_kernel_execution_ms": 117.80909599999998,
+          "later_kernel_execution_ms": 415.2228880000017
+        },
+        "bass.split.row_compaction": null,
+        "bass.split.gqa_expand": null,
+        "bass.split.sdpa": null,
+        "bass.split.stream_submit": null,
+        "bass.split.stream_join": null,
+        "bass.split.output_concat": null
+      }
+    }
+  ]
+}

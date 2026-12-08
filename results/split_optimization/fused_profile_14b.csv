@@ -1,0 +1,5 @@
+batch_size,variant,total_cuda_kernel_count,total_cuda_kernel_ms,gqa_expand_cuda_kernel_count,gqa_expand_cuda_kernel_ms,sdpa_cuda_kernel_count,sdpa_cuda_kernel_ms,fused_attention_cuda_kernel_count,fused_attention_cuda_kernel_ms
+4,full_mask_single_stream,109925,817.430857,11328,60.245638,30240,165.372260,0,0.000000
+4,fused_ragged,70661,621.469997,576,3.439048,1728,12.294659,1344,23.019900
+8,full_mask_single_stream,153364,1211.608416,23040,126.313147,61440,346.918338,0,0.000000
+8,fused_ragged,73492,747.862903,1152,6.103831,3456,21.586782,1368,31.700122

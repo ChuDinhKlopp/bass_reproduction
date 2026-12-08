@@ -1,0 +1,459 @@
+{
+  "target": "Qwen/Qwen2.5-14B-Instruct",
+  "assistant": "Qwen/Qwen2.5-0.5B-Instruct",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "dtype": "torch.bfloat16",
+  "default": "full_mask_single_stream",
+  "candidate": "fused_ragged",
+  "attention": [
+    {
+      "batch_size": 4,
+      "workload": "similar",
+      "query_length": 1,
+      "mask": "bool",
+      "relative_l2": 0.001744491863064468,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.24685099999999238,
+        "gpu_ms_per_call": 0.24094719886779786
+      },
+      "fused": {
+        "wall_ms_per_call": 0.04737860000005867,
+        "gpu_ms_per_call": 0.0449535995721817
+      },
+      "gpu_speedup": 5.359908909650506
+    },
+    {
+      "batch_size": 4,
+      "workload": "similar",
+      "query_length": 1,
+      "mask": "additive",
+      "relative_l2": 0.001744491863064468,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.18019669999986831,
+        "gpu_ms_per_call": 0.1756160020828247
+      },
+      "fused": {
+        "wall_ms_per_call": 0.04679210000020362,
+        "gpu_ms_per_call": 0.04464640021324158
+      },
+      "gpu_speedup": 3.933486266396437
+    },
+    {
+      "batch_size": 4,
+      "workload": "similar",
+      "query_length": 5,
+      "mask": "bool",
+      "relative_l2": 0.0017669780645519495,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.2241679999997359,
+        "gpu_ms_per_call": 0.21985280513763428
+      },
+      "fused": {
+        "wall_ms_per_call": 0.045594600000242735,
+        "gpu_ms_per_call": 0.04341759979724884
+      },
+      "gpu_speedup": 5.063679387260032
+    },
+    {
+      "batch_size": 4,
+      "workload": "similar",
+      "query_length": 5,
+      "mask": "additive",
+      "relative_l2": 0.0017669927328824997,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.18231730000053403,
+        "gpu_ms_per_call": 0.17756160497665405
+      },
+      "fused": {
+        "wall_ms_per_call": 0.0452517999995905,
+        "gpu_ms_per_call": 0.043007999658584595
+      },
+      "gpu_speedup": 4.12857157706036
+    },
+    {
+      "batch_size": 4,
+      "workload": "similar",
+      "query_length": 17,
+      "mask": "bool",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    },
+    {
+      "batch_size": 4,
+      "workload": "similar",
+      "query_length": 17,
+      "mask": "additive",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    },
+    {
+      "batch_size": 4,
+      "workload": "mixed",
+      "query_length": 1,
+      "mask": "bool",
+      "relative_l2": 0.0018151242984458804,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.23724739999977373,
+        "gpu_ms_per_call": 0.23357439041137695
+      },
+      "fused": {
+        "wall_ms_per_call": 0.044998899999626474,
+        "gpu_ms_per_call": 0.0421887993812561
+      },
+      "gpu_speedup": 5.536407620908758
+    },
+    {
+      "batch_size": 4,
+      "workload": "mixed",
+      "query_length": 1,
+      "mask": "additive",
+      "relative_l2": 0.0018188817193731666,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.17998009999971032,
+        "gpu_ms_per_call": 0.17663999795913696
+      },
+      "fused": {
+        "wall_ms_per_call": 0.044694799999689394,
+        "gpu_ms_per_call": 0.04249599874019623
+      },
+      "gpu_speedup": 4.156626581223428
+    },
+    {
+      "batch_size": 4,
+      "workload": "mixed",
+      "query_length": 5,
+      "mask": "bool",
+      "relative_l2": 0.0017926980508491397,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.233202199999738,
+        "gpu_ms_per_call": 0.22978560924530028
+      },
+      "fused": {
+        "wall_ms_per_call": 0.045496999999983245,
+        "gpu_ms_per_call": 0.04321280121803284
+      },
+      "gpu_speedup": 5.317535609087291
+    },
+    {
+      "batch_size": 4,
+      "workload": "mixed",
+      "query_length": 5,
+      "mask": "additive",
+      "relative_l2": 0.0017926996806636453,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.18071300000030988,
+        "gpu_ms_per_call": 0.17756160497665405
+      },
+      "fused": {
+        "wall_ms_per_call": 0.04568160000033572,
+        "gpu_ms_per_call": 0.04341759979724884
+      },
+      "gpu_speedup": 4.089622775230087
+    },
+    {
+      "batch_size": 4,
+      "workload": "mixed",
+      "query_length": 17,
+      "mask": "bool",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    },
+    {
+      "batch_size": 4,
+      "workload": "mixed",
+      "query_length": 17,
+      "mask": "additive",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    },
+    {
+      "batch_size": 8,
+      "workload": "similar",
+      "query_length": 1,
+      "mask": "bool",
+      "relative_l2": 0.0017905107233673334,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.45096560000033037,
+        "gpu_ms_per_call": 0.4472832202911377
+      },
+      "fused": {
+        "wall_ms_per_call": 0.05966880000016772,
+        "gpu_ms_per_call": 0.05744640231132507
+      },
+      "gpu_speedup": 7.7860962966336995
+    },
+    {
+      "batch_size": 8,
+      "workload": "similar",
+      "query_length": 1,
+      "mask": "additive",
+      "relative_l2": 0.0017906688153743744,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.3486303999999052,
+        "gpu_ms_per_call": 0.3456000089645386
+      },
+      "fused": {
+        "wall_ms_per_call": 0.057182199999772365,
+        "gpu_ms_per_call": 0.05488640069961548
+      },
+      "gpu_speedup": 6.296641874112903
+    },
+    {
+      "batch_size": 8,
+      "workload": "similar",
+      "query_length": 5,
+      "mask": "bool",
+      "relative_l2": 0.0017925617285072803,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.4490630999995915,
+        "gpu_ms_per_call": 0.4454400062561035
+      },
+      "fused": {
+        "wall_ms_per_call": 0.059981500000105825,
+        "gpu_ms_per_call": 0.05775359869003296
+      },
+      "gpu_speedup": 7.712766240711802
+    },
+    {
+      "batch_size": 8,
+      "workload": "similar",
+      "query_length": 5,
+      "mask": "additive",
+      "relative_l2": 0.001792598981410265,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.3495209000000443,
+        "gpu_ms_per_call": 0.3464191913604736
+      },
+      "fused": {
+        "wall_ms_per_call": 0.0660987999999918,
+        "gpu_ms_per_call": 0.06389759778976441
+      },
+      "gpu_speedup": 5.421474411295719
+    },
+    {
+      "batch_size": 8,
+      "workload": "similar",
+      "query_length": 17,
+      "mask": "bool",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    },
+    {
+      "batch_size": 8,
+      "workload": "similar",
+      "query_length": 17,
+      "mask": "additive",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    },
+    {
+      "batch_size": 8,
+      "workload": "mixed",
+      "query_length": 1,
+      "mask": "bool",
+      "relative_l2": 0.0017534763319417834,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.45018610000013837,
+        "gpu_ms_per_call": 0.44707841873168946
+      },
+      "fused": {
+        "wall_ms_per_call": 0.0600472000002128,
+        "gpu_ms_per_call": 0.05775359869003296
+      },
+      "gpu_speedup": 7.741135251695505
+    },
+    {
+      "batch_size": 8,
+      "workload": "mixed",
+      "query_length": 1,
+      "mask": "additive",
+      "relative_l2": 0.0017535057850182056,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.3467089000004364,
+        "gpu_ms_per_call": 0.34344959259033203
+      },
+      "fused": {
+        "wall_ms_per_call": 0.05722120000015707,
+        "gpu_ms_per_call": 0.05488640069961548
+      },
+      "gpu_speedup": 6.257462471805664
+    },
+    {
+      "batch_size": 8,
+      "workload": "mixed",
+      "query_length": 5,
+      "mask": "bool",
+      "relative_l2": 0.0017862521344795823,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.4514553999996451,
+        "gpu_ms_per_call": 0.4478975772857666
+      },
+      "fused": {
+        "wall_ms_per_call": 0.05977839999999901,
+        "gpu_ms_per_call": 0.057548797130584715
+      },
+      "gpu_speedup": 7.782918142831664
+    },
+    {
+      "batch_size": 8,
+      "workload": "mixed",
+      "query_length": 5,
+      "mask": "additive",
+      "relative_l2": 0.001786242239177227,
+      "finite": true,
+      "fallback": false,
+      "reference": {
+        "wall_ms_per_call": 0.34788899999966816,
+        "gpu_ms_per_call": 0.3447808027267456
+      },
+      "fused": {
+        "wall_ms_per_call": 0.06431370000044012,
+        "gpu_ms_per_call": 0.062054401636123656
+      },
+      "gpu_speedup": 5.556105508010229
+    },
+    {
+      "batch_size": 8,
+      "workload": "mixed",
+      "query_length": 17,
+      "mask": "bool",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    },
+    {
+      "batch_size": 8,
+      "workload": "mixed",
+      "query_length": 17,
+      "mask": "additive",
+      "relative_l2": 0.0,
+      "finite": true,
+      "fallback": true
+    }
+  ],
+  "causal_oracle": {
+    "status": "pass",
+    "checked_events": 16
+  },
+  "short_generation": [
+    {
+      "batch_size": 4,
+      "reference_seconds": 1.5749635509999962,
+      "fused_seconds": 1.168873964999996,
+      "reference_generated_tokens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "fused_generated_tokens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "exact_rows": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "differences": [
+        {
+          "row": 0,
+          "first_mismatch": 21,
+          "reference_token": 5692,
+          "fused_token": 70403,
+          "reference_context": " of the operation. Here are several",
+          "fused_context": " of the operation. GPUs are designed"
+        }
+      ]
+    },
+    {
+      "batch_size": 8,
+      "reference_seconds": 2.3075933080000013,
+      "fused_seconds": 1.4386668500000042,
+      "reference_generated_tokens": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "fused_generated_tokens": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "exact_rows": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "differences": [
+        {
+          "row": 5,
+          "first_mismatch": 8,
+          "reference_token": 1181,
+          "fused_token": 279,
+          "reference_context": " Moon are caused by its position in relation to",
+          "fused_context": " Moon are caused by the relative positions of the"
+        }
+      ]
+    }
+  ],
+  "qualified": false,
+  "no_mask_relative_l2": 0.0,
+  "attention_qualified": true,
+  "exact_generation_rows": 10,
+  "generation_rows": 12
+}

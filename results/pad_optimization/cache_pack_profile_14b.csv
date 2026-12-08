@@ -1,0 +1,4 @@
+method,run_id,batch_size,input_batches,output_tokens,elapsed_seconds,target_forward_calls,mean_accepted_draft_length,target_cache_pack_cpu_scope_ms,target_cache_pack_cuda_kernel_ms,target_cache_pack_kernel_count,all_cuda_kernel_ms
+pad,20261208T040835Z-compiled-1682091,8,2,1658,12.659816,115,3.149254,1096.875481,417.893977,34264,5664.500356
+pad_cache_no_zero_ablation,20261208T040835Z-compiled-1682091,8,2,1658,11.965036,115,3.149254,406.455553,238.837493,12184,5486.341652
+pad_target_cache_holes,20261208T040835Z-compiled-1682091,8,2,1740,11.507864,114,3.137116,38.442993,3.437916,1020,5367.890852

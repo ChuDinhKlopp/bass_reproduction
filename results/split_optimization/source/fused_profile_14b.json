@@ -1,0 +1,196 @@
+{
+  "target": "Qwen/Qwen2.5-14B-Instruct",
+  "assistant": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "torch.bfloat16",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "input_file": "experiments/frozen_humaneval_all164_7b.json",
+  "input_sha256": "51fc771c40aa5fc13f4e4afa43f8d16f4c2f55881a8b092c69cd4ac85b4d3a48",
+  "batch_sizes": [
+    4,
+    8
+  ],
+  "max_new_tokens": 32,
+  "draft_length": 4,
+  "compiled": false,
+  "manual_cuda_graph": false,
+  "unprofiled": [
+    {
+      "variant": "full_mask_single_stream",
+      "batch_size": 4,
+      "elapsed_seconds": 2.1672331989999947,
+      "generated_tokens": 128,
+      "output_tokens_per_second": 59.06147989014832,
+      "per_request_generated_tokens": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "source_ids": [
+        "HumanEval/0",
+        "HumanEval/1",
+        "HumanEval/2",
+        "HumanEval/3"
+      ],
+      "prompt_lengths": [
+        161,
+        152,
+        122,
+        156
+      ]
+    },
+    {
+      "variant": "fused_ragged",
+      "batch_size": 4,
+      "elapsed_seconds": 2.044945249999998,
+      "generated_tokens": 128,
+      "output_tokens_per_second": 62.59336282964062,
+      "per_request_generated_tokens": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "source_ids": [
+        "HumanEval/0",
+        "HumanEval/1",
+        "HumanEval/2",
+        "HumanEval/3"
+      ],
+      "prompt_lengths": [
+        161,
+        152,
+        122,
+        156
+      ]
+    },
+    {
+      "variant": "full_mask_single_stream",
+      "batch_size": 8,
+      "elapsed_seconds": 3.8040580700000106,
+      "generated_tokens": 249,
+      "output_tokens_per_second": 65.45641402366903,
+      "per_request_generated_tokens": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        25
+      ],
+      "source_ids": [
+        "HumanEval/0",
+        "HumanEval/1",
+        "HumanEval/2",
+        "HumanEval/3",
+        "HumanEval/4",
+        "HumanEval/5",
+        "HumanEval/6",
+        "HumanEval/7"
+      ],
+      "prompt_lengths": [
+        161,
+        152,
+        122,
+        156,
+        154,
+        129,
+        149,
+        130
+      ]
+    },
+    {
+      "variant": "fused_ragged",
+      "batch_size": 8,
+      "elapsed_seconds": 2.092433933999999,
+      "generated_tokens": 249,
+      "output_tokens_per_second": 119.00017293449234,
+      "per_request_generated_tokens": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        25
+      ],
+      "source_ids": [
+        "HumanEval/0",
+        "HumanEval/1",
+        "HumanEval/2",
+        "HumanEval/3",
+        "HumanEval/4",
+        "HumanEval/5",
+        "HumanEval/6",
+        "HumanEval/7"
+      ],
+      "prompt_lengths": [
+        161,
+        152,
+        122,
+        156,
+        154,
+        129,
+        149,
+        130
+      ]
+    }
+  ],
+  "profiled": [
+    {
+      "variant": "full_mask_single_stream",
+      "batch_size": 4,
+      "elapsed_seconds_with_profiler": 4.479775277999998,
+      "profile_vs_unprofiled_differences": [],
+      "trace_member": "split_full_mask_single_stream_bs4.json"
+    },
+    {
+      "variant": "fused_ragged",
+      "batch_size": 4,
+      "elapsed_seconds_with_profiler": 2.7303448859999975,
+      "profile_vs_unprofiled_differences": [],
+      "trace_member": "split_fused_ragged_bs4.json"
+    },
+    {
+      "variant": "full_mask_single_stream",
+      "batch_size": 8,
+      "elapsed_seconds_with_profiler": 6.5067425759999935,
+      "profile_vs_unprofiled_differences": [],
+      "trace_member": "split_full_mask_single_stream_bs8.json"
+    },
+    {
+      "variant": "fused_ragged",
+      "batch_size": 8,
+      "elapsed_seconds_with_profiler": 2.8445913309999895,
+      "profile_vs_unprofiled_differences": [],
+      "trace_member": "split_fused_ragged_bs8.json"
+    }
+  ],
+  "comparisons": [
+    {
+      "batch_size": 4,
+      "exact_rows": 4,
+      "differences": [],
+      "unprofiled_speedup": 1.0598001090738234
+    },
+    {
+      "batch_size": 8,
+      "exact_rows": 7,
+      "differences": [
+        {
+          "row": 1,
+          "first_mismatch": 18,
+          "current_token": 4210,
+          "fused_token": 37940
+        }
+      ],
+      "unprofiled_speedup": 1.8180062979231022
+    }
+  ],
+  "trace_archive": "/kaggle/working/bass_split_fused_profile_traces.zip",
+  "phase_summary": "/kaggle/working/bass_split_fused_profile_phases.json",
+  "status": "complete"
+}

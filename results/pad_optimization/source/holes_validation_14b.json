@@ -1,0 +1,199 @@
+{
+  "status": "pass",
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "cases": [
+    {
+      "case": "single",
+      "batch_size": 1,
+      "max_new_tokens": 24,
+      "output_equal": true,
+      "first_mismatch": null,
+      "acceptance_equal": true,
+      "baseline_rounds": 10,
+      "variant_rounds": 10,
+      "rounds": [
+        {
+          "round": 0,
+          "target_holes": 0
+        },
+        {
+          "round": 1,
+          "target_holes": 0
+        },
+        {
+          "round": 2,
+          "target_holes": 0
+        },
+        {
+          "round": 3,
+          "target_holes": 0
+        },
+        {
+          "round": 4,
+          "target_holes": 0
+        },
+        {
+          "round": 5,
+          "target_holes": 0
+        },
+        {
+          "round": 6,
+          "target_holes": 0
+        },
+        {
+          "round": 7,
+          "target_holes": 0
+        },
+        {
+          "round": 8,
+          "target_holes": 0
+        },
+        {
+          "round": 9,
+          "target_holes": 0
+        }
+      ],
+      "physical_holes": 0,
+      "nonzero_hole_values": 0,
+      "returned_cache_length": null
+    },
+    {
+      "case": "mixed_batch",
+      "batch_size": 4,
+      "max_new_tokens": 32,
+      "output_equal": true,
+      "first_mismatch": null,
+      "acceptance_equal": true,
+      "baseline_rounds": 14,
+      "variant_rounds": 14,
+      "rounds": [
+        {
+          "round": 0,
+          "target_holes": 2
+        },
+        {
+          "round": 1,
+          "target_holes": 5
+        },
+        {
+          "round": 2,
+          "target_holes": 11
+        },
+        {
+          "round": 3,
+          "target_holes": 14
+        },
+        {
+          "round": 4,
+          "target_holes": 26
+        },
+        {
+          "round": 5,
+          "target_holes": 32
+        },
+        {
+          "round": 6,
+          "target_holes": 37
+        },
+        {
+          "round": 7,
+          "target_holes": 41
+        },
+        {
+          "round": 8,
+          "target_holes": 47
+        },
+        {
+          "round": 9,
+          "target_holes": 56
+        },
+        {
+          "round": 10,
+          "target_holes": 69
+        },
+        {
+          "round": 11,
+          "target_holes": 76
+        },
+        {
+          "round": 12,
+          "target_holes": 86
+        },
+        {
+          "round": 13,
+          "target_holes": 88
+        }
+      ],
+      "physical_holes": 584,
+      "nonzero_hole_values": 597894,
+      "returned_cache_length": null
+    },
+    {
+      "case": "same_prompt_batch",
+      "batch_size": 4,
+      "max_new_tokens": 32,
+      "output_equal": true,
+      "first_mismatch": null,
+      "acceptance_equal": true,
+      "baseline_rounds": 13,
+      "variant_rounds": 13,
+      "rounds": [
+        {
+          "round": 0,
+          "target_holes": 0
+        },
+        {
+          "round": 1,
+          "target_holes": 0
+        },
+        {
+          "round": 2,
+          "target_holes": 0
+        },
+        {
+          "round": 3,
+          "target_holes": 0
+        },
+        {
+          "round": 4,
+          "target_holes": 0
+        },
+        {
+          "round": 5,
+          "target_holes": 0
+        },
+        {
+          "round": 6,
+          "target_holes": 0
+        },
+        {
+          "round": 7,
+          "target_holes": 0
+        },
+        {
+          "round": 8,
+          "target_holes": 0
+        },
+        {
+          "round": 9,
+          "target_holes": 0
+        },
+        {
+          "round": 10,
+          "target_holes": 0
+        },
+        {
+          "round": 11,
+          "target_holes": 0
+        },
+        {
+          "round": 12,
+          "target_holes": 0
+        }
+      ],
+      "physical_holes": 0,
+      "nonzero_hole_values": 0,
+      "returned_cache_length": 41
+    }
+  ]
+}

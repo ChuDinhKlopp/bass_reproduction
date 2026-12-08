@@ -1,0 +1,730 @@
+{
+  "traces": [
+    {
+      "trace": "split_full_mask_single_stream_bs4.json",
+      "total_kernel_execution_ms": 817.4308570000582,
+      "total_kernel_count": 109925,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_ms": 10.099692,
+          "kernel_ms": 1.0098580000000004,
+          "gpu_stream_ms": 8.688863999999999,
+          "host_instances": 10,
+          "kernel_count": 322
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_ms": 69.47603699999999,
+          "kernel_ms": 9.773041,
+          "gpu_stream_ms": 68.38381600000001,
+          "host_instances": 10,
+          "kernel_count": 1766
+        },
+        "bass.round.assistant_drafting": {
+          "host_ms": 2694.280603,
+          "kernel_ms": 192.29805300000874,
+          "gpu_stream_ms": 2692.971952,
+          "host_instances": 10,
+          "kernel_count": 41089
+        },
+        "bass.round.candidate_strategy": {
+          "host_ms": 0.22143200000000002,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 10,
+          "kernel_count": 0
+        },
+        "bass.round.draft_budget": {
+          "host_ms": 3.145488,
+          "kernel_ms": 0.205795,
+          "gpu_stream_ms": 2.43601,
+          "host_instances": 10,
+          "kernel_count": 80
+        },
+        "bass.round.generation_update": {
+          "host_ms": 3.828424,
+          "kernel_ms": 0.336902,
+          "gpu_stream_ms": 3.104272,
+          "host_instances": 10,
+          "kernel_count": 120
+        },
+        "bass.round.stopping": {
+          "host_ms": 3.9145339999999997,
+          "kernel_ms": 0.36720500000000006,
+          "gpu_stream_ms": 3.382899,
+          "host_instances": 10,
+          "kernel_count": 140
+        },
+        "bass.round.target_cache_pack": {
+          "host_ms": 121.88669099999998,
+          "kernel_ms": 21.723754000000312,
+          "gpu_stream_ms": 120.199894,
+          "host_instances": 10,
+          "kernel_count": 2980
+        },
+        "bass.round.target_input_prep": {
+          "host_ms": 3.672842,
+          "kernel_ms": 0.19219500000000006,
+          "gpu_stream_ms": 2.2994630000000003,
+          "host_instances": 10,
+          "kernel_count": 78
+        },
+        "bass.round.target_verification": {
+          "host_ms": 1354.7223470000001,
+          "kernel_ms": 363.26341599999466,
+          "gpu_stream_ms": 1362.567294,
+          "host_instances": 10,
+          "kernel_count": 21313
+        },
+        "bass.round.token_pack": {
+          "host_ms": 4.4596990000000005,
+          "kernel_ms": 0.8592739999999998,
+          "gpu_stream_ms": 3.844244,
+          "host_instances": 10,
+          "kernel_count": 128
+        },
+        "bass.round.verification_logits": {
+          "host_ms": 14.116040000000002,
+          "kernel_ms": 1.681385,
+          "gpu_stream_ms": 5.366597,
+          "host_instances": 10,
+          "kernel_count": 304
+        },
+        "bass.speculative_round.first": {
+          "host_ms": 416.224762,
+          "kernel_ms": 0.005473,
+          "gpu_stream_ms": 0.032291,
+          "host_instances": 1,
+          "kernel_count": 2
+        },
+        "bass.speculative_round.later": {
+          "host_ms": 3869.987473,
+          "kernel_ms": 0.05568,
+          "gpu_stream_ms": 0.265171,
+          "host_instances": 9,
+          "kernel_count": 18
+        },
+        "bass.split.gqa_expand": {
+          "host_ms": 582.3811820000001,
+          "kernel_ms": 60.2456379999992,
+          "gpu_stream_ms": 247.721263,
+          "host_instances": 5664,
+          "kernel_count": 11328
+        },
+        "bass.split.row_compaction": {
+          "host_ms": 112.026536,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 5664,
+          "kernel_count": 0
+        },
+        "bass.split.sdpa": {
+          "host_ms": 1087.2046839999998,
+          "kernel_ms": 165.37225999999208,
+          "gpu_stream_ms": 824.993767,
+          "host_instances": 5664,
+          "kernel_count": 30240
+        }
+      },
+      "top_kernels_by_execution": [
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+          "kernel_execution_ms": 78.45542400000002,
+          "launches": 912
+        },
+        {
+          "name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)",
+          "kernel_execution_ms": 71.43794400000036,
+          "launches": 3744
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_128x256_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 70.40992299999998,
+          "launches": 192
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 69.43811700000076,
+          "launches": 14017
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 63.75184300000003,
+          "launches": 778
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 39.70729300000044,
+          "launches": 8545
+        },
+        {
+          "name": "fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",
+          "kernel_execution_ms": 36.79505799999995,
+          "launches": 1920
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "kernel_execution_ms": 32.0009120000004,
+          "launches": 4272
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+          "kernel_execution_ms": 27.255742999997253,
+          "launches": 16320
+        },
+        {
+          "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+          "kernel_execution_ms": 26.728456999999935,
+          "launches": 2881
+        }
+      ]
+    },
+    {
+      "trace": "split_fused_ragged_bs4.json",
+      "total_kernel_execution_ms": 621.469996999985,
+      "total_kernel_count": 70661,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_ms": 13.891763999999998,
+          "kernel_ms": 0.9450579999999998,
+          "gpu_stream_ms": 8.322576999999999,
+          "host_instances": 10,
+          "kernel_count": 322
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_ms": 63.17675,
+          "kernel_ms": 9.154205000000044,
+          "gpu_stream_ms": 62.022794999999995,
+          "host_instances": 10,
+          "kernel_count": 1766
+        },
+        "bass.round.assistant_drafting": {
+          "host_ms": 1413.254925,
+          "kernel_ms": 180.27295099999608,
+          "gpu_stream_ms": 1412.029536,
+          "host_instances": 10,
+          "kernel_count": 40177
+        },
+        "bass.round.candidate_strategy": {
+          "host_ms": 0.201572,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 10,
+          "kernel_count": 0
+        },
+        "bass.round.draft_budget": {
+          "host_ms": 3.130409,
+          "kernel_ms": 0.19139599999999993,
+          "gpu_stream_ms": 2.4367330000000003,
+          "host_instances": 10,
+          "kernel_count": 80
+        },
+        "bass.round.generation_update": {
+          "host_ms": 3.632984,
+          "kernel_ms": 0.3138870000000001,
+          "gpu_stream_ms": 2.9519349999999998,
+          "host_instances": 10,
+          "kernel_count": 120
+        },
+        "bass.round.stopping": {
+          "host_ms": 3.7334050000000003,
+          "kernel_ms": 0.341562,
+          "gpu_stream_ms": 3.191007,
+          "host_instances": 10,
+          "kernel_count": 140
+        },
+        "bass.round.target_cache_pack": {
+          "host_ms": 118.755803,
+          "kernel_ms": 20.425536000000186,
+          "gpu_stream_ms": 117.022216,
+          "host_instances": 10,
+          "kernel_count": 2980
+        },
+        "bass.round.target_input_prep": {
+          "host_ms": 3.455003,
+          "kernel_ms": 0.179165,
+          "gpu_stream_ms": 2.27257,
+          "host_instances": 10,
+          "kernel_count": 78
+        },
+        "bass.round.target_verification": {
+          "host_ms": 747.5403689999999,
+          "kernel_ms": 368.4269260000042,
+          "gpu_stream_ms": 759.834358,
+          "host_instances": 10,
+          "kernel_count": 20881
+        },
+        "bass.round.token_pack": {
+          "host_ms": 4.4246739999999996,
+          "kernel_ms": 0.7988510000000002,
+          "gpu_stream_ms": 3.7960659999999997,
+          "host_instances": 10,
+          "kernel_count": 128
+        },
+        "bass.round.verification_logits": {
+          "host_ms": 12.992584,
+          "kernel_ms": 1.5686459999999998,
+          "gpu_stream_ms": 4.211008,
+          "host_instances": 10,
+          "kernel_count": 304
+        },
+        "bass.speculative_round.first": {
+          "host_ms": 335.56608,
+          "kernel_ms": 0.005345,
+          "gpu_stream_ms": 0.032867,
+          "host_instances": 1,
+          "kernel_count": 2
+        },
+        "bass.speculative_round.later": {
+          "host_ms": 2054.854539,
+          "kernel_ms": 0.05167999999999999,
+          "gpu_stream_ms": 0.267219,
+          "host_instances": 9,
+          "kernel_count": 18
+        },
+        "bass.split.fused_ragged": {
+          "host_ms": 154.029682,
+          "kernel_ms": 23.019900000000003,
+          "gpu_stream_ms": 23.022588,
+          "host_instances": 1344,
+          "kernel_count": 1344
+        },
+        "bass.split.gqa_expand": {
+          "host_ms": 27.822281,
+          "kernel_ms": 3.4390479999999917,
+          "gpu_stream_ms": 6.886708,
+          "host_instances": 288,
+          "kernel_count": 576
+        },
+        "bass.split.row_compaction": {
+          "host_ms": 5.614803,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 288,
+          "kernel_count": 0
+        },
+        "bass.split.sdpa": {
+          "host_ms": 53.531819000000006,
+          "kernel_ms": 12.29465899999996,
+          "gpu_stream_ms": 24.142679,
+          "host_instances": 288,
+          "kernel_count": 1728
+        }
+      },
+      "top_kernels_by_execution": [
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_128x256_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 82.307704,
+          "launches": 192
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+          "kernel_execution_ms": 77.81441299999993,
+          "launches": 912
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 61.963157999999915,
+          "launches": 778
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 37.90644000000006,
+          "launches": 8545
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "kernel_execution_ms": 30.319221000000205,
+          "launches": 4272
+        },
+        {
+          "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+          "kernel_execution_ms": 25.17484300000008,
+          "launches": 2881
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_relu_f2f_stages_64x5_tn",
+          "kernel_execution_ms": 24.11756200000009,
+          "launches": 2736
+        },
+        {
+          "name": "_fused_ragged_kernel",
+          "kernel_execution_ms": 23.019900000000078,
+          "launches": 1344
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x6_tn",
+          "kernel_execution_ms": 18.14918999999999,
+          "launches": 1824
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8::Params)",
+          "kernel_execution_ms": 17.906932000000022,
+          "launches": 1680
+        }
+      ]
+    },
+    {
+      "trace": "split_full_mask_single_stream_bs8.json",
+      "total_kernel_execution_ms": 1211.6084159997852,
+      "total_kernel_count": 153364,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_ms": 53.807983,
+          "kernel_ms": 1.1580479999999995,
+          "gpu_stream_ms": 9.354968000000001,
+          "host_instances": 10,
+          "kernel_count": 321
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_ms": 61.503741000000005,
+          "kernel_ms": 10.575068999999957,
+          "gpu_stream_ms": 60.291161,
+          "host_instances": 10,
+          "kernel_count": 1718
+        },
+        "bass.round.assistant_drafting": {
+          "host_ms": 3940.180259,
+          "kernel_ms": 211.62481799999588,
+          "gpu_stream_ms": 3938.8709110000004,
+          "host_instances": 10,
+          "kernel_count": 42139
+        },
+        "bass.round.candidate_strategy": {
+          "host_ms": 0.211691,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 10,
+          "kernel_count": 0
+        },
+        "bass.round.draft_budget": {
+          "host_ms": 3.1406579999999997,
+          "kernel_ms": 0.21737800000000004,
+          "gpu_stream_ms": 2.4416599999999997,
+          "host_instances": 10,
+          "kernel_count": 80
+        },
+        "bass.round.generation_update": {
+          "host_ms": 3.94517,
+          "kernel_ms": 0.373567,
+          "gpu_stream_ms": 3.219807,
+          "host_instances": 10,
+          "kernel_count": 120
+        },
+        "bass.round.stopping": {
+          "host_ms": 3.675764,
+          "kernel_ms": 0.386785,
+          "gpu_stream_ms": 3.1518699999999997,
+          "host_instances": 10,
+          "kernel_count": 140
+        },
+        "bass.round.target_cache_pack": {
+          "host_ms": 112.22948600000001,
+          "kernel_ms": 29.825944000000206,
+          "gpu_stream_ms": 110.870556,
+          "host_instances": 10,
+          "kernel_count": 2980
+        },
+        "bass.round.target_input_prep": {
+          "host_ms": 3.659096,
+          "kernel_ms": 0.2044500000000001,
+          "gpu_stream_ms": 2.373757,
+          "host_instances": 10,
+          "kernel_count": 78
+        },
+        "bass.round.target_verification": {
+          "host_ms": 1899.3936600000002,
+          "kernel_ms": 480.7028909999905,
+          "gpu_stream_ms": 1950.259406,
+          "host_instances": 10,
+          "kernel_count": 20833
+        },
+        "bass.round.token_pack": {
+          "host_ms": 4.583755,
+          "kernel_ms": 0.9384030000000002,
+          "gpu_stream_ms": 3.911906,
+          "host_instances": 10,
+          "kernel_count": 128
+        },
+        "bass.round.verification_logits": {
+          "host_ms": 13.864547,
+          "kernel_ms": 2.2547660000000023,
+          "gpu_stream_ms": 4.954631999999999,
+          "host_instances": 10,
+          "kernel_count": 310
+        },
+        "bass.speculative_round.first": {
+          "host_ms": 653.717188,
+          "kernel_ms": 0.006272000000000001,
+          "gpu_stream_ms": 0.031714,
+          "host_instances": 1,
+          "kernel_count": 2
+        },
+        "bass.speculative_round.later": {
+          "host_ms": 5448.712848,
+          "kernel_ms": 0.06281300000000001,
+          "gpu_stream_ms": 0.266738,
+          "host_instances": 9,
+          "kernel_count": 18
+        },
+        "bass.split.gqa_expand": {
+          "host_ms": 1099.89294,
+          "kernel_ms": 126.3131470000012,
+          "gpu_stream_ms": 472.538925,
+          "host_instances": 11520,
+          "kernel_count": 23040
+        },
+        "bass.split.row_compaction": {
+          "host_ms": 212.81037400000002,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 11520,
+          "kernel_count": 0
+        },
+        "bass.split.sdpa": {
+          "host_ms": 2026.4820390000002,
+          "kernel_ms": 346.9183380000888,
+          "gpu_stream_ms": 1533.2697420000002,
+          "host_instances": 11520,
+          "kernel_count": 61440
+        }
+      },
+      "top_kernels_by_execution": [
+        {
+          "name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)",
+          "kernel_execution_ms": 150.91707800000103,
+          "launches": 7680
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 144.85445900000437,
+          "launches": 28273
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 138.075985,
+          "launches": 192
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+          "kernel_execution_ms": 88.6216049999999,
+          "launches": 1728
+        },
+        {
+          "name": "fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",
+          "kernel_execution_ms": 75.90752499999972,
+          "launches": 3840
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+          "kernel_execution_ms": 57.50346399999289,
+          "launches": 33216
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 51.96241099999995,
+          "launches": 442
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 47.323994999999826,
+          "launches": 8690
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, c10::BFloat16, c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, c10::BFloat16, c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, c10::BFloat16, c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, c10::BFloat16, c10::BFloat16)#1} const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 44.32163699999982,
+          "launches": 11520
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "kernel_execution_ms": 43.076106000000095,
+          "launches": 4320
+        }
+      ]
+    },
+    {
+      "trace": "split_fused_ragged_bs8.json",
+      "total_kernel_execution_ms": 747.8629030000023,
+      "total_kernel_count": 73492,
+      "phases": {
+        "bass.round.acceptance": {
+          "host_ms": 36.83879,
+          "kernel_ms": 1.0384309999999994,
+          "gpu_stream_ms": 8.780712,
+          "host_instances": 10,
+          "kernel_count": 321
+        },
+        "bass.round.assistant_cache_sync": {
+          "host_ms": 63.350335,
+          "kernel_ms": 9.665066000000001,
+          "gpu_stream_ms": 62.24809,
+          "host_instances": 10,
+          "kernel_count": 1718
+        },
+        "bass.round.assistant_drafting": {
+          "host_ms": 1522.7183300000002,
+          "kernel_ms": 190.21428699999336,
+          "gpu_stream_ms": 1521.4864510000002,
+          "host_instances": 10,
+          "kernel_count": 41203
+        },
+        "bass.round.candidate_strategy": {
+          "host_ms": 0.2097,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 10,
+          "kernel_count": 0
+        },
+        "bass.round.draft_budget": {
+          "host_ms": 3.906899,
+          "kernel_ms": 0.1937290000000001,
+          "gpu_stream_ms": 3.23671,
+          "host_instances": 10,
+          "kernel_count": 80
+        },
+        "bass.round.generation_update": {
+          "host_ms": 3.8766589999999996,
+          "kernel_ms": 0.33402000000000004,
+          "gpu_stream_ms": 3.20167,
+          "host_instances": 10,
+          "kernel_count": 120
+        },
+        "bass.round.stopping": {
+          "host_ms": 6.146394,
+          "kernel_ms": 0.3440709999999999,
+          "gpu_stream_ms": 5.651185,
+          "host_instances": 10,
+          "kernel_count": 140
+        },
+        "bass.round.target_cache_pack": {
+          "host_ms": 117.431939,
+          "kernel_ms": 26.88992300000005,
+          "gpu_stream_ms": 116.246289,
+          "host_instances": 10,
+          "kernel_count": 2980
+        },
+        "bass.round.target_input_prep": {
+          "host_ms": 3.729248,
+          "kernel_ms": 0.18925099999999997,
+          "gpu_stream_ms": 2.467424,
+          "host_instances": 10,
+          "kernel_count": 78
+        },
+        "bass.round.target_verification": {
+          "host_ms": 825.081081,
+          "kernel_ms": 456.6069459999803,
+          "gpu_stream_ms": 859.9168759999999,
+          "host_instances": 10,
+          "kernel_count": 20401
+        },
+        "bass.round.token_pack": {
+          "host_ms": 4.758640000000001,
+          "kernel_ms": 0.8499559999999996,
+          "gpu_stream_ms": 4.125263,
+          "host_instances": 10,
+          "kernel_count": 128
+        },
+        "bass.round.verification_logits": {
+          "host_ms": 13.584386,
+          "kernel_ms": 2.041593000000002,
+          "gpu_stream_ms": 4.642288,
+          "host_instances": 10,
+          "kernel_count": 310
+        },
+        "bass.speculative_round.first": {
+          "host_ms": 443.734772,
+          "kernel_ms": 0.005888,
+          "gpu_stream_ms": 0.032546,
+          "host_instances": 1,
+          "kernel_count": 2
+        },
+        "bass.speculative_round.later": {
+          "host_ms": 2160.042582,
+          "kernel_ms": 0.05571,
+          "gpu_stream_ms": 0.264561,
+          "host_instances": 9,
+          "kernel_count": 18
+        },
+        "bass.split.fused_ragged": {
+          "host_ms": 160.052548,
+          "kernel_ms": 31.700122000000043,
+          "gpu_stream_ms": 31.702858,
+          "host_instances": 1368,
+          "kernel_count": 1368
+        },
+        "bass.split.gqa_expand": {
+          "host_ms": 55.381368,
+          "kernel_ms": 6.103831000000004,
+          "gpu_stream_ms": 12.654009,
+          "host_instances": 576,
+          "kernel_count": 1152
+        },
+        "bass.split.row_compaction": {
+          "host_ms": 10.342627,
+          "kernel_ms": 0.0,
+          "gpu_stream_ms": 0.0,
+          "host_instances": 576,
+          "kernel_count": 0
+        },
+        "bass.split.sdpa": {
+          "host_ms": 102.30493399999999,
+          "kernel_ms": 21.58678200000039,
+          "gpu_stream_ms": 43.865114999999996,
+          "host_instances": 576,
+          "kernel_count": 3456
+        }
+      },
+      "top_kernels_by_execution": [
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 130.84571999999997,
+          "launches": 192
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+          "kernel_execution_ms": 87.07465999999977,
+          "launches": 1728
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_64x3_tn",
+          "kernel_execution_ms": 51.36079499999995,
+          "launches": 442
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 43.29249199999986,
+          "launches": 8690
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "kernel_execution_ms": 39.35320999999994,
+          "launches": 4320
+        },
+        {
+          "name": "_fused_ragged_kernel",
+          "kernel_execution_ms": 31.700122000000018,
+          "launches": 1368
+        },
+        {
+          "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+          "kernel_execution_ms": 28.20525799999994,
+          "launches": 2930
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_relu_f2f_stages_64x5_tn",
+          "kernel_execution_ms": 24.59872600000003,
+          "launches": 2808
+        },
+        {
+          "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_relu_f2f_stages_64x4_tn",
+          "kernel_execution_ms": 21.035772000000005,
+          "launches": 432
+        },
+        {
+          "name": "void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<false, at::native::OpaqueType<2>, long>::operator()<at::native::TensorAssign>(at::TensorIterator&, long, long, long, at::native::TensorAssign const&)::{lambda(int)#1}>(int, at::native::_cuda_scatter_gather_internal_kernel<false, at::native::OpaqueType<2>, long>::operator()<at::native::TensorAssign>(at::TensorIterator&, long, long, long, at::native::TensorAssign const&)::{lambda(int)#1})",
+          "kernel_execution_ms": 18.918783000000033,
+          "launches": 1440
+        }
+      ]
+    }
+  ]
+}
