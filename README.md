@@ -1,251 +1,184 @@
-# BASS core-systems reproduction
+# BASS reproduction
 
-This repository reproduces the PAD, SPLIT, and adaptive-draft mechanisms from
-Qian et al. (2024) on top of Hugging Face Transformers. The required path is
-decoder-only, greedy generation with static batches. It preserves the upstream
-assisted-decoding flow and replaces only the assisted-decoding control/cache
-logic and, for SPLIT, the attention call.
+This repository implements batched speculative decoding with PAD and SPLIT on
+top of Hugging Face Transformers. It includes an autoregressive (AR) baseline,
+correctness experiments, a standalone benchmark CLI, and the raw measurements
+behind the reported figures. The current PAD path keeps rejected target K/V
+slots masked; the current SPLIT path adds fused ragged attention to that PAD
+pipeline.
 
-## Navigation
+## Start here
 
-- [Presentation deck](<docs/presentation/LV-LAB_ BASS REPRODUCTION.pdf>)
-- [Technical report (PDF)](docs/TECHNICAL_REPORT.pdf)
-- [Technical report source](docs/TECHNICAL_REPORT.md)
-- [Authoritative results, figures, and logs](results/)
-- [PAD/SPLIT optimization run evidence](results/optimization_evolution/README.md)
-- [Human-readable result tables and evidence](docs/results/)
-- [Experiment catalog and correctness checklist](docs/EXPERIMENTS.md)
-- [PAD/SPLIT implementation walkthrough](docs/PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md)
-- [Modal A100 notebook runner](modal_runner/README.md)
+| Goal | File or command |
+| --- | --- |
+| Run a prompt or an exact-token smoke test | [bass_cli.py](bass_cli.py) |
+| Measure AR, PAD, and fused SPLIT on frozen HumanEval inputs | [bass_benchmark.py](bass_benchmark.py) with [configs/humaneval_portable.json](configs/humaneval_portable.json) |
+| See throughput and per-token latency | [Throughput](results/throughput/README.md) and [per-token latency](results/per_token_latency/README.md) |
+| See how PAD and SPLIT were optimized | [PAD optimization](results/pad_optimization/README.md) and [SPLIT optimization](results/split_optimization/README.md) |
+| Read the technical explanation | [Technical report](docs/TECHNICAL_REPORT.pdf), [source](docs/TECHNICAL_REPORT.md), and [implementation walkthrough](docs/PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md) |
+| View the presentation | [Presentation PDF](<docs/presentation/LV-LAB_ BASS REPRODUCTION.pdf>) |
 
-## Models and fixed environment
+## Setup
 
-| Role | Repository | Revision |
-|---|---|---|
-| Target and tokenizer | `Qwen/Qwen2.5-1.5B-Instruct` | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` |
-| Assistant | `Qwen/Qwen2.5-0.5B-Instruct` | `7ae557604adf67be50417f59c2c2f167def9a775` |
+Use Python 3.13. [pyproject.toml](pyproject.toml) specifies the dependencies;
+[uv.lock](uv.lock) pins their versions. The benchmark extra installs the
+official HumanEval evaluator.
 
-The reported main run used one NVIDIA Tesla T4, PyTorch `2.11.0+cu130`,
-Transformers `5.20.2`, BF16, SDPA, and seed `1234`. The complete Python lock is
-in `uv.lock`; Kaggle supplies the CUDA-specific PyTorch build.
+~~~bash
+uv sync --frozen --extra benchmark
+~~~
 
-```bash
-uv sync --extra notebook --extra kaggle
-```
+Model weights download from Hugging Face on first use. The default benchmark
+uses a 14B target and a 0.5B assistant, so choose a machine with sufficient
+GPU memory. The CLI accepts other devices, model pairs, and compatible frozen
+inputs; see the [portable benchmark guide](docs/PORTABLE_BENCHMARK.md). No
+notebook or cloud account is required for the Python CLI.
 
-For a managed GPU image that already contains CUDA PyTorch, avoid replacing its
-CUDA build and install the remaining locked packages around it.
+## Run a prompt or a correctness smoke test
 
-## Architecture
+[bass_cli.py](bass_cli.py) defaults to a pinned Qwen2.5-1.5B target and
+Qwen2.5-0.5B assistant. Choose ar, pad, or split for a prompt:
 
-```text
-Transformers generate()
-  -> upstream AssistedCandidateGenerator
-  -> assistant drafting
-  -> target verification
-  -> BASS per-request acceptance
-  -> token/KV left packing and assistant-cache synchronization
-  -> per-request EOS/output-limit state
-```
+~~~bash
+uv run --frozen python bass_cli.py generate \
+  --method pad --prompt 'Explain speculative decoding.' --max-new-tokens 32
+~~~
 
-- `bass/pad_assisted_decoding.py` implements independent advancement using
-  rectangular packed storage and masked batched SDPA.
-- `bass/split_assisted_decoding.py` reuses PAD state management. Its default
-  `fused_ragged` path runs one Triton attention kernel across batch rows and
-  heads for supported short CUDA queries. Longer queries fall back to per-row
-  full-mask SDPA. `full_mask_single_stream`, compact `baseline`, and
-  `view_slice` remain available for comparison. On the 160-task Qwen2.5-14B
-  HumanEval run, fused and full-mask outputs were not token-identical, while
-  their pass@1 scores were close.
-- `bass/integration.py` temporarily patches only the model class's
-  `_assisted_decoding` method.
-- QKV projection, output projection, and FFN remain batched in both paths.
-- The target and assistant retain separate `DynamicCache` instances.
+The smoke configuration compares AR, PAD, and SPLIT token IDs on four
+requests. It selects CUDA; override the config or flags for another device.
 
-See `docs/PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md` for the upstream-to-PAD/SPLIT
-block-by-block comparison.
+~~~bash
+uv run --frozen python bass_cli.py --config configs/smoke.json
+~~~
 
-The required concise paper overview and implementation design are in
-`docs/PAPER_SUMMARY_AND_DESIGN_NOTE.md`.
+The help for [bass_cli.py](bass_cli.py) lists its generate, smoke, benchmark,
+and adaptive commands. [configs/main.json](configs/main.json) and
+[configs/adaptive.json](configs/adaptive.json) drive the earlier
+CNN/DailyMail timing and adaptive sweeps. They produce JSON under ignored
+results/generated/ and use the 1.5B/0.5B CLI defaults.
 
-## Report build
+Run those earlier protocols and render their JSON figures with:
 
-The repository contains the exported presentation PDF, but intentionally
-excludes local Draw.io source files and slide-editing scratch artifacts.
+~~~bash
+uv run --frozen python bass_cli.py --config configs/main.json
+uv run --frozen python bass_cli.py --config configs/adaptive.json
+uv run --frozen python plot_results.py \
+  --main results/generated/main.json \
+  --adaptive results/generated/adaptive.json
+~~~
 
-Rebuild the technical report with:
+These commands produce the earlier CNN/DailyMail experiment, not the 14B
+HumanEval result shown below.
 
-```bash
-uv sync --extra report
-uv run python build_technical_report.py
-```
+## Reproduce the main HumanEval measurements
 
-## Command interface
+The current [benchmark configuration](configs/humaneval_portable.json) pins
+Qwen2.5-14B-Instruct target revision
+cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8 and Qwen2.5-0.5B-Instruct
+assistant revision 7ae557604adf67be50417f59c2c2f167def9a775. It uses
+the first 160 [frozen HumanEval tasks](experiments/inputs/frozen_humaneval_all164_7b.json),
+greedy decoding, BF16 SDPA, 256 maximum output tokens, batch sizes 4/8/16,
+draft lengths 2/3/4/5, and one timed repetition per configuration. The
+similar input field holds the full HumanEval prompts, which vary in length.
 
-Show all commands:
+Check the input hash and planned 27 configurations without loading models:
 
-```bash
-uv run python bass_cli.py --help
-```
+~~~bash
+uv run --frozen --extra benchmark bass-benchmark \
+  --config configs/humaneval_portable.json --plan
+~~~
 
-Correctness smoke test:
+Run the benchmark locally. Use a new output directory for each run:
 
-```bash
-uv run python bass_cli.py --config configs/smoke.json
-```
+~~~bash
+uv run --frozen --extra benchmark bass-benchmark \
+  --config configs/humaneval_portable.json \
+  --output-dir results/generated/humaneval-local
+~~~
 
-The smoke command compares exact generated token IDs and exits non-zero on any
-AR/PAD/SPLIT difference. BF16 near-tie differences must be investigated, not
-silently accepted.
+The runner saves raw_batches.jsonl with per-request completion times and
+token counts, completions/*.jsonl, scores.json, table_by_method.csv, and
+table_extended.csv. Model loading, warmup, text decoding, and HumanEval
+scoring are outside the timed generation interval. Use --methods,
+--batch-sizes, --gammas, --input-count, and --no-score for a smaller
+local run. All flags and output fields are described in the
+[benchmark guide](docs/PORTABLE_BENCHMARK.md).
 
-The documented smoke command was rerun on a Tesla T4 against packaged source
-commit `60c1006840b3c69f0ae130f67dcc4d7e92f26601`. AR, PAD, and SPLIT matched for
-all four rows over eight generated tokens; see
-`results/smoke/bass_cli_smoke.json`.
+The published [27-configuration run](results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/README.md)
+was measured on an NVIDIA A100-SXM4-80GB with eager model forwards. Its
+[raw batches](results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/raw_batches.jsonl),
+[combined table](results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/table_extended.csv),
+and [HumanEval scores](results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/pass1_report.json)
+are checked in. Results on another machine will have different timing.
 
-Small one-repetition benchmark on the 16 frozen development inputs:
+## Rebuild tables and figures from saved data
 
-```bash
-uv run python bass_cli.py --config configs/main.json \
-  --split dev --workload similar --methods ar,pad,split \
-  --batch-sizes 4 --max-new-tokens 16 --repetitions 1 \
-  --output results/generated/small-benchmark.json
-```
+No GPU is needed to recompute metrics from the archived per-batch records:
 
-Full 18-configuration main experiment using the frozen test inputs:
+~~~bash
+uv run --frozen python -m experiments.timing.aggregate_raw_timing \
+  results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/raw_batches.jsonl \
+  --scores results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/pass1_report.json \
+  --output results/generated/recomputed.csv
+~~~
 
-```bash
-uv run python bass_cli.py --config configs/main.json
-```
+The command writes a paired AR/PAD comparison and
+results/generated/recomputed_by_method.csv. To regenerate the main
+throughput and per-token-latency figures from the archived combined table:
 
-PAD BS8 development sweep and held-out adaptive comparison for both workloads:
+~~~bash
+uv run --frozen python results/plot_metric_results.py \
+  --source results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/table_extended.csv \
+  --output-root results/generated/main-figures
+~~~
 
-```bash
-uv run python bass_cli.py --config configs/adaptive.json
-```
+The plotter expects the full 27-configuration grid. The resulting CSVs and
+PNG/SVG figures are placed in results/generated/main-figures/. For the
+optimization ablation charts, run
+python results/pad_optimization/plot.py or
+python results/split_optimization/plot.py; their READMEs identify the
+source snapshots and commands.
 
-The attention microbenchmark configuration is recorded in
-`configs/microbenchmark.json`; its notebook selector is
-`split_attention_microbenchmark`.
+| Result-producing file | Input → output |
+| --- | --- |
+| [bass_benchmark.py](bass_benchmark.py) | Frozen HumanEval token IDs → raw per-batch JSONL, completions, scores, and tables |
+| [experiments/timing/aggregate_raw_timing.py](experiments/timing/aggregate_raw_timing.py) | Saved raw batch JSONL and scores → recomputed throughput/PTL CSV and Markdown |
+| [results/plot_metric_results.py](results/plot_metric_results.py) | Full 27-row table → throughput and PTL figures, CSVs, and README tables |
+| [results/pad_optimization/plot.py](results/pad_optimization/plot.py) | Saved PAD ablation snapshots → optimization figures and tables |
+| [results/split_optimization/plot.py](results/split_optimization/plot.py) | Saved SPLIT ablation snapshots → optimization figures and tables |
+| [plot_results.py](plot_results.py) | Earlier CNN/DailyMail main/adaptive JSON → assignment figures |
 
-Regenerate report figures from committed result JSON:
+## Repository map
 
-```bash
-uv run python plot_results.py \
-  --main results/main/bass_main_timing_results.json \
-  --adaptive results/adaptive/bass_adaptive_results.json
-```
+| Path | Role |
+| --- | --- |
+| [bass/pad_assisted_decoding.py](bass/pad_assisted_decoding.py) | Per-request draft acceptance, token packing, cache validity, assistant-cache synchronization, stopping, and adaptive draft-length control |
+| [bass/split_assisted_decoding.py](bass/split_assisted_decoding.py) | SPLIT attention dispatch around the shared PAD generation pipeline |
+| [bass/fused_ragged_attention.py](bass/fused_ragged_attention.py) | Fused ragged attention kernel used by the current SPLIT variant |
+| [bass/integration.py](bass/integration.py) | Temporarily patches the assisted-decoding method and validates shared tokenization |
+| [bass/fixed_width_pad_assisted_decoding.py](bass/fixed_width_pad_assisted_decoding.py), [bass/cuda_graph_forward.py](bass/cuda_graph_forward.py) | Experimental fixed-width and CUDA Graph components; excluded from the main benchmark |
+| [experiments/](experiments/README.md) | Frozen inputs, correctness tests, adaptive tests, attention ablations, timing, profiling, and result aggregation; each suite has its own README |
+| [configs/](configs/humaneval_portable.json) | JSON settings for the portable HumanEval run and earlier smoke/main/adaptive CLI runs |
+| [results/](results/README.md) | Curated raw evidence, tables, figures, throughput/PTL views, and optimization history |
+| [docs/](docs/PORTABLE_BENCHMARK.md) | Assignment explanation, technical report, presentation, and detailed benchmark instructions |
+| [hf_transformers_pad_batch_1_4_8_twice_all_diffs.ipynb](hf_transformers_pad_batch_1_4_8_twice_all_diffs.ipynb) | Historical notebook harness; [modal_runner/](modal_runner/README.md) and [run_nb_on_kaggle.sh](run_nb_on_kaggle.sh) submit it to their respective providers |
 
-## Frozen inputs
+## Interpretation and provenance
 
-`experiments/frozen_timing_inputs.json` contains 80 CNN/DailyMail source
-records: 16 development and 64 test records. Every record stores its source ID
-and complete chat-template token IDs for both workloads:
+Throughput is generated output tokens divided by synchronized batch elapsed
+time. First-round throughput includes prompt processing; it is not isolated
+prefill throughput. Per-token latency divides each request's completion time
+by its generated-token count. The [throughput](results/throughput/README.md)
+and [latency](results/per_token_latency/README.md) READMEs define their
+aggregations and show all 27 rows. The main run has one timed repetition, so
+it does not establish run-to-run uncertainty. BF16 execution shapes can also
+change close argmax ties; pass@1 is reported alongside, not in place of,
+exact-token correctness tests.
 
-- similar: approximately 512 tokens;
-- mixed: approximately 128, 256, 640, and 1024 tokens in cyclic order.
-
-Generate separate frozen inputs from XSum or HumanEval without downloading the
-full datasets:
-
-```bash
-uv run --no-project --with transformers==5.20.2 --with jinja2 python \
-  experiments/prepare_frozen_timing_inputs.py --dataset xsum \
-  --output experiments/frozen_xsum_inputs.json
-uv run --no-project --with transformers==5.20.2 --with jinja2 python \
-  experiments/prepare_frozen_timing_inputs.py --dataset humaneval \
-  --output experiments/frozen_humaneval_inputs.json
-```
-
-XSum uses the existing 512-token similar and 128/256/640/1024-token mixed
-profiles. HumanEval preserves complete code prompts and their natural lengths;
-its `similar_ids` and `mixed_ids` are identical solely to fit the frozen-input
-schema. Use HumanEval for the mixed-length workload, not as a length-matched
-similar workload.
-
-To prepare both datasets on Kaggle without allocating a GPU, run:
-
-```bash
-./run_nb_on_kaggle.sh --freeze-inputs
-```
-
-The runner downloads and validates both JSON files, then copies them into
-`experiments/`. To use one in the next full notebook run, embed it into the
-notebook's standard `frozen_timing_inputs.json` slot, then submit normally:
-
-```bash
-python3 experiments/embed_frozen_timing_inputs.py \
-  --input experiments/frozen_xsum_inputs.json
-./run_nb_on_kaggle.sh
-```
-
-Substitute `frozen_humaneval_inputs.json` to use HumanEval. Embedding changes
-only the notebook copy of the input artifact; the original CNN/DailyMail JSON
-remains available. Select the intended timing experiment separately.
-
-The file records the tokenizer, selection rule, and SHA-256 digest. The CLI
-loads `similar_ids` and `mixed_ids` directly; it does not tokenize these inputs
-again.
-
-## Experiments and results
-
-`experiments/` contains the controlled correctness cases, cache-value oracles,
-causal-offset reference, request-isolation checks, adaptive tests, main timing
-harness, attention microbenchmark, and table/figure generator.
-
-`results/` is the curated submission set. It includes:
-
-- the 18 main configurations and three repetitions;
-- PAD/SPLIT/reference attention results;
-- the 32-input first-mismatch evidence;
-- adaptive development/test results;
-- BS8 bottleneck traces;
-- the figures and essential raw logs cited by the report.
-
-The full 744 MB Kaggle download directory is intentionally excluded. See
-`results/manifest.json` for source run IDs, checksums, and code provenance.
-
-## Correctness interpretation
-
-The controlled cache, mask, position, EOS, output-limit, causal-offset,
-permutation, and invalid-tail tests pass. The 32-input evidence collector found
-BF16 near-tie argmax changes between execution shapes. These are retained and
-reported: the repository does not replace exact-token checks with semantic
-metrics. `results/correctness/` contains the first-mismatch logits, geometry,
-cache comparisons, and per-layer float64 attention evidence.
-
-## Supplied, reused, and original code
-
-Supplied/reused infrastructure:
-
-- Hugging Face `GenerationMixin`, `AssistedCandidateGenerator`, generation
-  utilities, stopping criteria, and `DynamicCache`;
-- Qwen2 model layers, RoPE/GQA implementation, model forward functions;
-- PyTorch tensor operations and scaled-dot-product attention.
-
-Original reproduction code:
-
-- PAD independent batch advancement, token/KV packing, logical position and
-  validity handling, assistant-cache synchronization, and per-request stopping;
-- SPLIT attention dispatch and restoration of the common batched layout;
-- BASS Algorithm 1 adaptive draft-length integration;
-- controlled correctness tests, diagnostic oracles, benchmark harnesses,
-  profiler ranges, CLI, result processing, and presentation diagrams.
-
-`legacy/batch_shortest_prefix_diagnostic.py` is a historical diagnostic and is
-not part of the production PAD/SPLIT patch. No copied Transformers
-`generation/utils.py` or candidate-generator source is shipped in `bass/`.
-
-## Reproduction record
-
-- Core implementation commit used to identify the curated runs:
-  `7805631082eeb45aa9125634cbca7daa388e0ab6`.
-- Packaged source commit used by the GPU CLI smoke:
-  `60c1006840b3c69f0ae130f67dcc4d7e92f26601`.
-- New CLI runs record the current Git commit, model/tokenizer revisions,
-  software versions, dtype, GPU, backend, and seed in their output JSON.
-- Kaggle launches inject `BASS_SOURCE_COMMIT` because Kaggle kernel uploads do
-  not include the local `.git` directory.
-- The curated runs predate repository initialization; their immutable raw JSON
-  is associated with the core implementation commit through
-  `results/manifest.json` rather than being rewritten after measurement.
+The reproduction reuses Transformers GenerationMixin, its assistant
+candidate generator and DynamicCache, and the stock Qwen2 model layers.
+The PAD/SPLIT control, cache handling, fused attention, diagnostics, and
+measurement code are implemented here. The
+[paper summary and design note](docs/PAPER_SUMMARY_AND_DESIGN_NOTE.md) and
+[implementation walkthrough](docs/PAD_SPLIT_IMPLEMENTATION_WALKTHROUGH.md)
+explain that boundary in detail.

@@ -14,6 +14,13 @@ From the repository root:
 ./modal_runner/run.sh
 ```
 
+The default mode is `compiled`, which applies `torch.compile` with
+`mode="default"` to both model forwards. Use `--mode eager` for an uncompiled
+comparison. The current notebook selects the first 160 HumanEval tasks,
+batch sizes 2/4/8/16, fixed draft lengths 2/3/4/5 plus adaptive PAD and fused
+SPLIT, greedy generation, and one timed repetition. The scorer writes the
+seven-column timing and pass@1 CSV after generation.
+
 Resume the interrupted 44-configuration eager HumanEval run from its saved
 batch records and completion files:
 
@@ -184,7 +191,7 @@ and token counts.
 After downloading a run, rebuild its timing table locally from the raw file:
 
 ```bash
-python -m experiments.aggregate_raw_timing modal_runner/output/<run-id>/<run-id>
+python -m experiments.timing.aggregate_raw_timing modal_runner/output/<run-id>/<run-id>
 ```
 
 This writes `bass_recomputed_timing.csv` beside the raw file. Its columns are
@@ -205,7 +212,7 @@ To rerun the previous XSum/HumanEval trace selector, use:
 ./modal_runner/run.sh two_dataset_trace
 ```
 
-The run reuses `experiments/frozen_humaneval_all164_7b.json`; the notebook
+The run reuses `experiments/inputs/frozen_humaneval_all164_7b.json`; the notebook
 checks that the Qwen target and assistant tokenizers match before generation.
 
 The command streams cell output and downloads the run to

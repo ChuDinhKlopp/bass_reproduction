@@ -14,9 +14,23 @@ bass/
 └── split_assisted_decoding.py
 ```
 
-Experiment-cell sources live in `experiments/`. The historical shortest-prefix
+Experiment-cell sources are grouped by suite in
+[`experiments/README.md`](../experiments/README.md), with a purpose, results,
+and reproduction command in each suite README. The historical shortest-prefix
 BATCH control lives in `legacy/batch_shortest_prefix_diagnostic.py` and is not
 part of the PAD/SPLIT patch.
+
+## Current target-cache policy
+
+`pad` and `split` now keep rejected target K/V in physical cache slots and
+carry their validity mask across rounds. SPLIT uses the same decoding loop as
+PAD and changes only attention dispatch. The timing method
+`pad_target_cache_holes` is an alias of default PAD; `pad_cache_packed` runs
+the former gather-and-zero layout, and `pad_cache_no_zero_ablation` runs the
+former gather layout without zeroing invalid slots. Earlier result tables
+predate this default change. The 160-task Qwen2.5-14B HumanEval comparison
+found token-level differences between cache holes and packed PAD, so their
+pass@1 and timing should be reported alongside the output comparison.
 
 ## Selecting experiments
 
@@ -43,16 +57,19 @@ ENABLED_EXPERIMENTS = set()
 Each controlled cell prints either `RUN EXPERIMENT: <name>` or
 `SKIP EXPERIMENT: <name>`.
 
-## Current Modal HumanEval run
+## Latest curated Modal HumanEval run
 
-The notebook selects `timing_benchmark` and `humaneval_pass1` for all 164
-frozen HumanEval tasks with Qwen2.5-7B/0.5B on Modal A100. It uses BF16,
-SDPA, temperature 0.2, top-p 0.95, nominal batch sizes 8 and 16, 128 maximum
-output tokens, one repetition, and `torch.compile` default mode for AR and
-PAD. PAD uses adaptive gamma starting at 4; manual CUDA Graph is disabled.
-The scorer writes `bass_humaneval_adaptive_timing_sample.csv` with first-round
-and later-round output throughput, mean accepted draft length, and pass@1.
-Because 164 is not divisible by 8 or 16, the final batch has four requests.
+The main [27-configuration table](../results/optimization_evolution/20261208_27_config_qwen14b_eager_holes/table_extended.csv)
+uses the first 160 frozen HumanEval tasks with Qwen2.5-14B/0.5B on an A100
+SXM4 80GB. It uses greedy BF16 SDPA, batch sizes 4, 8, and 16, fixed
+gamma 2–5 for cache-holes PAD and fused SPLIT, 256 maximum output tokens,
+one repetition, and eager forwards. Manual CUDA Graph and `torch.compile` are
+disabled.
+The timing and HumanEval cells write E2E, first/later round, acceptance,
+per-token-latency, and pass@1 results. The earlier
+[44-configuration eager run](../results/optimization_evolution/20261207_44_config_qwen14b_eager/table_extended.csv)
+includes adaptive methods and batch size 2 on an A100 80GB PCIe. It resumed
+31 complete configurations and measured the remaining 13.
 
 ## Manual CUDA Graph AR/PAD trial
 
